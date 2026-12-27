@@ -1,0 +1,398 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MotionLab 灵感实验室 — 动效 · 组件 · AI提示词</title><meta name="description" content="面向开发者与设计师的中文综合开发资源平台：60个可交互动效、在线参数编辑、源码复制、AI开发提示词、效果组合器、GitHub资源库。">
+<style>
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:-apple-system,"PingFang SC","Microsoft YaHei",Segoe UI,sans-serif;background:#07070d;color:#eceaf6;transition:.3s}
+body.light{background:#f4f4fa;color:#17172a}body.light .card,body.light .panel,body.light aside,body.light header{background:#fff;border-color:#e3e3f0}body.light .muted{color:#666}body.light input,body.light select,body.light textarea{background:#fff;color:#17172a;border-color:#ddd}
+a{color:#8b7cff;text-decoration:none}button{cursor:pointer;font-family:inherit}
+header{position:sticky;top:0;z-index:50;display:flex;gap:14px;align-items:center;padding:12px 20px;background:rgba(10,10,20,.82);backdrop-filter:blur(16px);border-bottom:1px solid #23233a;flex-wrap:wrap}
+.logo{font-size:22px;font-weight:900;background:linear-gradient(90deg,#6ea8ff,#b16cff);-webkit-background-clip:text;color:transparent;white-space:nowrap}
+nav.top{display:flex;gap:4px;flex-wrap:wrap}nav.top button{background:none;border:0;color:inherit;padding:8px 10px;border-radius:10px;font-size:14px}nav.top button.on,nav.top button:hover{background:#26264a;color:#fff}body.light nav.top button.on{background:#6a5cff}
+.layout{display:flex;min-height:calc(100vh - 60px)}aside{width:210px;flex:none;padding:18px 12px;border-right:1px solid #23233a;background:#0a0a15}aside button{display:block;width:100%;text-align:left;background:none;border:0;color:inherit;padding:9px 12px;border-radius:10px}aside button.on,aside button:hover{background:#23234a;color:#fff}body.light aside button.on{background:#6a5cff}
+main{flex:1;padding:24px;max-width:1400px;margin:auto;width:100%}
+.hero{padding:44px 10px 26px;text-align:center}.hero h1{font-size:clamp(34px,6vw,64px);margin:0;line-height:1.1}.hero p{color:#a5a3c0}
+.grad{background:linear-gradient(90deg,#6ea8ff,#b16cff,#ff7ac8);-webkit-background-clip:text;color:transparent}
+.search{max-width:760px;margin:24px auto;display:flex;gap:8px}.search input{flex:1;padding:16px 20px;border-radius:999px;border:1px solid #34345e;background:#111126;color:#fff;font-size:16px;outline:none}
+.btn{background:linear-gradient(90deg,#5b7cff,#9b5cff);color:#fff;border:0;padding:10px 18px;border-radius:12px;font-weight:700}.btn2{background:#1c1c38;color:#e8e6ff;border:1px solid #34345e;padding:9px 14px;border-radius:12px}body.light .btn2{background:#eee;color:#222}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:18px}.card{background:#101022;border:1px solid #26264a;border-radius:18px;overflow:hidden;transition:.25s}.card:hover{transform:translateY(-4px);border-color:#6a5cff;box-shadow:0 16px 40px rgba(90,80,255,.25)}
+.stage{height:170px;position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;background:radial-gradient(600px 200px at 50% 0,#1d1d42,#0b0b18);color:#fff}
+.card .meta{padding:14px}.card h3{margin:0 0 6px;font-size:16px}.muted{color:#9b99b8;font-size:13px;line-height:1.6}
+.tag{display:inline-block;font-size:11px;padding:3px 8px;border:1px solid #3a3a6a;border-radius:999px;margin:2px;color:#bdbaf0}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.sp{justify-content:space-between}
+h2.sec{margin:36px 0 16px;font-size:26px}select,input,textarea{background:#12122a;color:#fff;border:1px solid #34345e;border-radius:10px;padding:9px}
+.panel{background:#101022;border:1px solid #26264a;border-radius:18px;padding:20px}
+.editor{display:grid;grid-template-columns:1fr 320px;gap:18px}.editor .stage{height:420px;border-radius:18px}
+label.ctl{display:block;margin:14px 0;font-size:13px}label.ctl input[type=range]{width:100%}label.ctl input[type=color]{width:60px;height:34px;padding:2px}
+pre{background:#080814;color:#c9f7d4;padding:16px;border-radius:14px;overflow:auto;max-height:420px;font-size:12.5px;line-height:1.6;white-space:pre-wrap;word-break:break-all}
+.phone{width:250px;height:500px;border:10px solid #222;border-radius:38px;overflow:hidden;margin:auto;background:#0d0d1d;color:#fff;position:relative;flex:none}
+.phone .scr{height:100%;overflow:auto;padding:16px}
+.bottomnav{position:absolute;bottom:12px;left:12px;right:12px;display:flex;justify-content:space-around;background:rgba(255,255,255,.14);backdrop-filter:blur(14px);border-radius:999px;padding:10px}
+.bottomtab{display:none}
+@media(max-width:900px){aside{display:none}aside.open{display:block;position:fixed;z-index:60;height:100%}.editor{grid-template-columns:1fr}main{padding:14px 14px 90px}
+.bottomtab{display:flex;position:fixed;bottom:0;left:0;right:0;z-index:55;background:rgba(12,12,26,.94);backdrop-filter:blur(14px);justify-content:space-around;padding:10px;border-top:1px solid #2a2a52}.bottomtab button{background:none;border:0;color:#ddd;font-size:12px}}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}@keyframes spin{to{transform:rotate(360deg)}}@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.15)}}
+.toast{position:fixed;bottom:84px;left:50%;transform:translateX(-50%);background:#22224a;color:#fff;padding:12px 20px;border-radius:999px;z-index:99;display:none}
+</style></head><body>
+<header><div class="logo">MotionLab <span style="font-size:13px">灵感实验室</span></div>
+<nav class="top" id="topnav"></nav><span style="flex:1"></span>
+<button class="btn2" onclick="toggleTheme()">深/浅色</button><button class="btn2" onclick="show('composer')">组合器 <span id="cartn"></span></button></header>
+<div class="layout"><aside id="side"></aside><main id="main"></main></div>
+<div class="bottomtab"><button onclick="show('home')">发现</button><button onclick="show('effects')">动效</button><button onclick="show('tools')">工具</button><button onclick="show('composer')">组合</button><button onclick="show('fav')">收藏</button></div>
+<div class="toast" id="toast"></div>
+<script>
+const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function toast(m){let t=$('#toast');t.textContent=m;t.style.display='block';setTimeout(()=>t.style.display='none',2200)}
+function copyText(t){navigator.clipboard?.writeText(t).then(()=>toast('已复制')).catch(()=>{let a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();document.execCommand('copy');a.remove();toast('已复制')})}
+function toggleTheme(){document.body.classList.toggle('light');localStorage.ml_theme=document.body.classList.contains('light')?'light':'dark'}
+if(localStorage.ml_theme==='light')document.body.classList.add('light');
+const store={get(k,d){try{return JSON.parse(localStorage['ml_'+k])??d}catch(e){return d}},set(k,v){localStorage['ml_'+k]=JSON.stringify(v)}};
+/* ===== 60 effects data ===== */
+const CATS=[['text','文字动画'],['button','按钮微交互'],['card','卡片动画'],['bg','背景特效'],['nav','导航栏'],['trans','页面转场'],['load','加载动画'],['d3','3D视觉']];
+const RAW={
+text:[['typewriter','打字机效果'],['letters','文字逐字出现'],['blurtext','文字模糊浮现'],['bouncetext','文字弹跳'],['marquee','文字滚动'],['decrypt','文字解密'],['gradtext','渐变流光字'],['wavetext','文字波浪'],['followtext','文字鼠标跟随'],['countup','数字滚动']],
+button:[['press','按压缩放'],['ripple','水波纹点击'],['magnetic','磁吸按钮'],['borderflow','流光边框按钮'],['gradbtn','渐变按钮'],['glassbtn','玻璃按钮'],['neonbtn','霓虹按钮'],['loadbtn','加载按钮'],['heart','收藏爱心'],['like','点赞粒子']],
+card:[['tilt','3D倾斜卡片'],['flip','卡片翻转'],['stack','卡片堆叠'],['swipecard','滑动卡片'],['glasscard','玻璃拟态卡片'],['glowcard','发光边框卡片'],['spotcard','聚光灯卡片'],['fancard','扇形展开卡片'],['foldcard','可折叠卡片'],['ticket','票券卡片']],
+bg:[['aurora','极光流动背景'],['stars','星空背景'],['meteors','流星雨'],['plink','粒子连线'],['ripplebg','水波纹背景'],['mesh','动态网格'],['bubbles','柔和气泡'],['wavesbg','动态海浪']],
+nav:[['liquidnav','液态玻璃导航'],['capsulenav','悬浮胶囊导航'],['indicator','动态指示条'],['fabnav','中间突出发布按钮'],['fanmenu','扇形功能菜单'],['tabbar','底部Tab切换']],
+trans:[['fade','页面淡入淡出'],['shared','共享元素转场'],['slidepage','页面左右滑动'],['parallax','视差滚动'],['drawer','底部抽屉'],['spring','弹簧回弹']],
+load:[['skeleton','骨架屏'],['shimmer','流光加载'],['spinner','圆形加载'],['progress','进度条'],['waveload','波浪加载']],
+d3:[['sphere','3D粒子球'],['star3d','3D星空'],['wave3d','3D波浪地形'],['carousel3d','3D轮播'],['globe','3D线框地球']]};
+const SYN={'苹果':'liquidnav','底部导航':'liquidnav tabbar','短视频':'slidepage','星空':'stars star3d','粒子':'plink sphere','商品放大':'shared','小程序发布':'fabnav','玻璃':'glassbtn glasscard liquidnav','爱心':'heart','轮播':'carousel3d'};
+let EFFECTS=[];for(let [cat,items]of Object.entries(RAW))items.forEach(([id,name],i)=>EFFECTS.push({id,name,cat,desc:name+'：原创实现，可在线体验、调参、复制源码并生成AI提示词。',tags:[name,cat,'动效','animation'],platforms:['网页','App','小程序'],diff:i%3+1,added:60-EFFECTS.length}));
+let customFx=store.get('customFx',[]);customFx.forEach(e=>{if(!EFFECTS.find(x=>x.id===e.id))EFFECTS.push(e)});
+let hiddenFx=store.get('hiddenFx',[]),fav=store.get('fav',[]),recent=store.get('recent',[]);
+let projects=store.get('projects',[{name:'我的项目',items:[]}]);let curProj=0;
+const DEF={speed:1,color:'#7c6cff',color2:'#ff7ac8',size:1,radius:18,blur:14,particles:60,bg:'#0b0b18'};
+let P={...DEF},curFx=null,playing=true,slow=false;
+/* ===== render engine: each kind distinct ===== */
+function cleanup(st){(st._t||[]).forEach(clearInterval);(st._r||[]).forEach(cancelAnimationFrame);st._t=[];st._r=[]}
+function every(st,ms,fn){st._t.push(setInterval(fn,ms/(P.speed*(slow?.35:1))))}
+function canvasFx(st,draw){let c=document.createElement('canvas');c.width=st.clientWidth||600;c.height=st.clientHeight||300;c.style.cssText='position:absolute;inset:0;width:100%;height:100%';st.appendChild(c);let x=c.getContext('2d'),t=0;
+ function loop(){if(!playing){st._r.push(requestAnimationFrame(loop));return}t+=.016*P.speed*(slow?.35:1);draw(x,c.width,c.height,t);st._r.push(requestAnimationFrame(loop))}loop();return c}
+function renderFx(st,id){
+ cleanup(st);st.innerHTML='';st.style.background=`radial-gradient(600px 240px at 50% 0,${P.color}33,${P.bg})`;
+ const C=P.color,C2=P.color2,S=P.size,R=P.radius;
+ const el=(h,css)=>{let d=document.createElement('div');d.innerHTML=h;d.style.cssText=css;st.appendChild(d);return d};
+ const txt=(s='MotionLab 灵感')=>el(s,`font-size:${34*S}px;font-weight:900;color:#fff;letter-spacing:1px`);
+ switch(id){
+ case 'typewriter':{let d=txt(''),s='让灵感动起来 MotionLab',i=0;every(st,140,()=>{i=(i+1)%(s.length+8);d.textContent=s.slice(0,Math.min(i,s.length))+'▌'});break}
+ case 'letters':{let d=txt('');'灵感实验室'.split('').forEach((ch,i)=>{let s=document.createElement('span');s.textContent=ch;s.style.cssText=`display:inline-block;opacity:0;transform:translateY(24px);transition:.5s ${i*.12}s`;d.appendChild(s);requestAnimationFrame(()=>{s.style.opacity=1;s.style.transform='none'})});break}
+ case 'blurtext':{let d=txt();d.style.filter='blur(18px)';d.style.opacity=0;d.style.transition='1.2s';requestAnimationFrame(()=>{d.style.filter='blur(0)';d.style.opacity=1});break}
+ case 'bouncetext':{let d=txt('');'跳起来！'.split('').forEach((ch,i)=>{let s=document.createElement('span');s.textContent=ch;s.style.cssText=`display:inline-block;animation:floaty ${.8/P.speed}s ${i*.1}s infinite`;d.appendChild(s)});break}
+ case 'marquee':{let d=el('MotionLab ✦ 灵感实验室 ✦ 动效 ✦ 组件 ✦ '.repeat(3),`white-space:nowrap;font-size:${26*S}px;font-weight:800;color:${C}`);let x=0;every(st,30,()=>{x-=2;d.style.transform=`translateX(${x%400}px)`});break}
+ case 'decrypt':{let d=txt(''),s='DECRYPT 灵感',chars='ABCDEF#$%&*';let i=0;every(st,90,()=>{i++;d.textContent=s.split('').map((ch,j)=>j<i/2?ch:chars[Math.random()*chars.length|0]).join('');if(i>30)i=0});break}
+ case 'gradtext':{let d=txt();d.style.background=`linear-gradient(90deg,${C},${C2},${C})`;d.style.backgroundSize='200%';d.style.webkitBackgroundClip='text';d.style.color='transparent';let x=0;every(st,40,()=>{x+=3;d.style.backgroundPosition=x+'% 0'});break}
+ case 'wavetext':{let d=txt('');'波浪文字 Wave'.split('').forEach((ch,i)=>{let s=document.createElement('span');s.textContent=ch;s.style.display='inline-block';d.appendChild(s);every(st,50,()=>s.style.transform=`translateY(${Math.sin(Date.now()/300/P.speed+i)*10*S}px)`)});break}
+ case 'followtext':{let d=txt('跟随我');st.onmousemove=e=>{let r=st.getBoundingClientRect();d.style.transform=`translate(${(e.clientX-r.left-r.width/2)*.25}px,${(e.clientY-r.top-r.height/2)*.25}px)`};break}
+ case 'countup':{let d=txt('0'),n=0;every(st,30,()=>{n=(n+37)%10000;d.textContent=n.toLocaleString()+' +'});break}
+ case 'press':case 'gradbtn':case 'glassbtn':case 'neonbtn':case 'borderflow':{
+   let b=el('<button>点击体验</button>','');let btn=b.firstChild;
+   btn.style.cssText=`padding:${14*S}px ${34*S}px;border-radius:${R}px;font-size:${17*S}px;font-weight:800;transition:.2s;`+
+   (id==='gradbtn'?`background:linear-gradient(90deg,${C},${C2});color:#fff;border:0`:
+    id==='glassbtn'?`background:rgba(255,255,255,.14);backdrop-filter:blur(${P.blur}px);color:#fff;border:1px solid rgba(255,255,255,.4)`:
+    id==='neonbtn'?`background:#0a0a18;color:${C};border:2px solid ${C};box-shadow:0 0 22px ${C}`:
+    id==='borderflow'?`background:#111126;color:#fff;border:2px solid ${C};box-shadow:0 0 0 0 ${C}`:
+    `background:${C};color:#fff;border:0`);
+   btn.onpointerdown=()=>btn.style.transform='scale(.9)';btn.onpointerup=()=>btn.style.transform='scale(1.05)';
+   if(id==='borderflow')every(st,60,()=>btn.style.boxShadow=`0 0 ${18+Math.sin(Date.now()/300)*14}px ${C}`);
+   break}
+ case 'ripple':{let b=el('<button style="position:relative;overflow:hidden">水波纹</button>','');let btn=b.firstChild;btn.style.cssText=`padding:16px 40px;border-radius:${R}px;background:${C};color:#fff;border:0;font-weight:800`;
+   btn.onclick=e=>{let r=btn.getBoundingClientRect(),s=document.createElement('span');s.style.cssText=`position:absolute;width:20px;height:20px;border-radius:50%;background:#fff8;left:${e.clientX-r.left-10}px;top:${e.clientY-r.top-10}px;transition:.6s`;btn.appendChild(s);requestAnimationFrame(()=>{s.style.transform='scale(12)';s.style.opacity=0});setTimeout(()=>s.remove(),650)};break}
+ case 'magnetic':{let b=el('<button>磁吸按钮</button>','');b.firstChild.style.cssText=`padding:16px 36px;border-radius:999px;background:linear-gradient(90deg,${C},${C2});color:#fff;border:0;font-weight:800`;
+   st.onmousemove=e=>{let r=st.getBoundingClientRect();b.style.transform=`translate(${(e.clientX-r.left-r.width/2)*.35}px,${(e.clientY-r.top-r.height/2)*.35}px)`};st.onmouseleave=()=>b.style.transform='';break}
+ case 'loadbtn':{let b=el('<button>提交</button>','');let btn=b.firstChild;btn.style.cssText=`padding:15px 42px;border-radius:${R}px;background:${C};color:#fff;border:0;font-weight:800`;
+   btn.onclick=()=>{btn.textContent='◌ 加载中…';btn.style.opacity=.7;setTimeout(()=>{btn.textContent='✓ 成功';btn.style.opacity=1},1400/P.speed)};break}
+ case 'heart':case 'like':{let b=el(id==='heart'?'♡':'👍',`font-size:${54*S}px;cursor:pointer;color:${C};user-select:none`);
+   b.onclick=()=>{b.textContent=id==='heart'?'♥':'👍';b.style.animation='pulse .45s';for(let i=0;i<14;i++){let p=el('✦',`position:absolute;left:50%;top:50%;color:${i%2?C:C2};transition:.7s;pointer-events:none`);requestAnimationFrame(()=>{p.style.transform=`translate(${(Math.random()-.5)*180}px,${(Math.random()-.5)*160}px) scale(0)`;p.style.opacity=0});setTimeout(()=>p.remove(),750)}};break}
+ case 'tilt':case 'glasscard':case 'glowcard':case 'spotcard':{
+   let d=el('<b>灵感卡片</b><p style="opacity:.75">移动鼠标体验光影与倾斜</p>',`width:${240*S}px;padding:26px;border-radius:${R}px;color:#fff;transition:transform .15s;`+
+   (id==='glasscard'?`background:rgba(255,255,255,.13);backdrop-filter:blur(${P.blur}px);border:1px solid #fff5`:
+    id==='glowcard'?`background:#14142c;border:1px solid ${C};box-shadow:0 0 28px ${C}88`:
+    `background:linear-gradient(145deg,${C},${C2})`));
+   st.onmousemove=e=>{let r=st.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+     d.style.transform=`perspective(700px) rotateY(${x*24}deg) rotateX(${-y*24}deg)`;
+     if(id==='spotcard')d.style.background=`radial-gradient(240px at ${(x+.5)*100}% ${(y+.5)*100}%,${C2},#14142c)`};
+   st.onmouseleave=()=>d.style.transform='';break}
+ case 'flip':{let d=el('<div style="font-size:22px;font-weight:900">正面 · 点击翻转</div>',`width:240px;height:150px;display:flex;align-items:center;justify-content:center;border-radius:${R}px;background:linear-gradient(145deg,${C},${C2});cursor:pointer;transition:.7s;transform-style:preserve-3d`);
+   let f=false;d.onclick=()=>{f=!f;d.style.transform=`rotateY(${f?180:0}deg)`;d.innerHTML=f?'<div style="transform:rotateY(180deg)">背面内容 ✓</div>':'<div>正面 · 点击翻转</div>'};break}
+ case 'stack':{for(let i=0;i<4;i++)el('卡片 '+(i+1),`position:absolute;width:200px;height:130px;border-radius:${R}px;background:linear-gradient(145deg,${i%2?C2:C},#22224a);display:flex;align-items:center;justify-content:center;font-weight:800;transform:rotate(${(i-1.5)*5}deg) translateY(${i*7}px);transition:.4s;cursor:pointer`).onclick=e=>{e.currentTarget.style.transform='translateX(260px) rotate(14deg)';setTimeout(()=>renderFx(st,id),500)};break}
+ case 'swipecard':{let d=el('← 拖动我 →',`width:230px;height:140px;border-radius:${R}px;background:linear-gradient(145deg,${C},${C2});display:flex;align-items:center;justify-content:center;font-weight:900;cursor:grab;touch-action:none`);
+   let sx=0;d.onpointerdown=e=>{sx=e.clientX;d.setPointerCapture(e.pointerId)};d.onpointermove=e=>{if(sx)d.style.transform=`translateX(${e.clientX-sx}px) rotate(${(e.clientX-sx)/14}deg)`};d.onpointerup=()=>{sx=0;d.style.transition='.4s';d.style.transform=''};break}
+ case 'fancard':{for(let i=0;i<5;i++){let d=el('✦',`position:absolute;width:110px;height:150px;border-radius:${R}px;background:linear-gradient(160deg,${i%2?C2:C},#1b1b3d);display:flex;align-items:center;justify-content:center;font-size:30px;transform-origin:50% 120%;transition:.6s`);requestAnimationFrame(()=>d.style.transform=`rotate(${(i-2)*16}deg)`)}break}
+ case 'foldcard':{let d=el('<b>可折叠卡片（点击）</b><div class="fold" style="max-height:0;overflow:hidden;transition:.5s"><p>展开内容：参数、说明与操作区。</p></div>',`width:260px;padding:20px;border-radius:${R}px;background:#171737;cursor:pointer`);let o=false;d.onclick=()=>{o=!o;d.querySelector('.fold').style.maxHeight=o?'120px':'0'};break}
+ case 'ticket':{el('<b>灵感票券</b><hr style="border:1px dashed #fff7"><p>MotionLab · 2026<br>座位 A-01</p>',`width:260px;padding:22px;border-radius:${R}px;background:linear-gradient(120deg,${C},${C2});color:#fff`);break}
+ case 'aurora':{canvasFx(st,(x,w,h,t)=>{x.fillStyle=P.bg;x.fillRect(0,0,w,h);for(let i=0;i<4;i++){let g=x.createRadialGradient(w*(.25+.18*i)+Math.sin(t+i)*60,h*.4+Math.cos(t*.7+i)*50,10,w/2,h/2,w*.55);g.addColorStop(0,[C,C2,'#37e0c8','#5b7cff'][i]+'aa');g.addColorStop(1,'transparent');x.fillStyle=g;x.fillRect(0,0,w,h)}});break}
+ case 'stars':case 'star3d':{let pts=Array.from({length:P.particles*3},()=>({x:Math.random(),y:Math.random(),z:Math.random()}));
+   canvasFx(st,(x,w,h,t)=>{x.fillStyle='#050510';x.fillRect(0,0,w,h);pts.forEach(p=>{let z=id==='star3d'?((p.z+t*.08)%1):p.z;let px=id==='star3d'?w/2+(p.x-.5)*w/(1.1-z):p.x*w,py=id==='star3d'?h/2+(p.y-.5)*h/(1.1-z):p.y*h;x.fillStyle=`rgba(255,255,255,${.35+z*.65})`;x.beginPath();x.arc(px,py,1+z*2.2,0,7);x.fill()})});break}
+ case 'meteors':{let ms=Array.from({length:14},()=>({x:Math.random(),y:Math.random()*.5,s:.4+Math.random()}));
+   canvasFx(st,(x,w,h,t)=>{x.fillStyle='#060614';x.fillRect(0,0,w,h);ms.forEach(m=>{let px=((m.x+t*.12*m.s)%1.2)*w,py=((m.y+t*.18*m.s)%1)*h;let g=x.createLinearGradient(px,py,px-90,py-45);g.addColorStop(0,'#fff');g.addColorStop(1,'transparent');x.strokeStyle=g;x.lineWidth=2;x.beginPath();x.moveTo(px,py);x.lineTo(px-90,py-45);x.stroke()})});break}
+ case 'plink':{let pts=Array.from({length:Math.min(P.particles,90)},()=>({x:Math.random(),y:Math.random(),vx:(Math.random()-.5)*.0016,vy:(Math.random()-.5)*.0016}));
+   canvasFx(st,(x,w,h)=>{x.fillStyle='#070716';x.fillRect(0,0,w,h);pts.forEach(p=>{p.x+=p.vx*P.speed;p.y+=p.vy*P.speed;if(p.x<0||p.x>1)p.vx*=-1;if(p.y<0||p.y>1)p.vy*=-1});
+   pts.forEach((a,i)=>pts.slice(i+1).forEach(b=>{let d=Math.hypot(a.x-b.x,a.y-b.y);if(d<.22){x.strokeStyle=C+Math.floor((1-d/.22)*160).toString(16).padStart(2,'0');x.beginPath();x.moveTo(a.x*w,a.y*h);x.lineTo(b.x*w,b.y*h);x.stroke()}}));
+   pts.forEach(p=>{x.fillStyle='#fff';x.beginPath();x.arc(p.x*w,p.y*h,2,0,7);x.fill()})});break}
+ case 'ripplebg':{canvasFx(st,(x,w,h,t)=>{x.fillStyle='#081226';x.fillRect(0,0,w,h);for(let i=0;i<6;i++){let r=((t*45+i*55)%330);x.strokeStyle=C+Math.max(0,200-r*.55|0).toString(16).padStart(2,'0');x.beginPath();x.arc(w/2,h/2,r,0,7);x.stroke()}});break}
+ case 'mesh':{canvasFx(st,(x,w,h,t)=>{x.fillStyle='#070716';x.fillRect(0,0,w,h);x.strokeStyle=C+'66';for(let i=0;i<=14;i++){x.beginPath();for(let j=0;j<=20;j++){let px=j/20*w,py=i/14*h+Math.sin(t+j*.5+i)*7;j?x.lineTo(px,py):x.moveTo(px,py)}x.stroke()}});break}
+ case 'bubbles':{for(let i=0;i<Math.min(P.particles,40);i++){let s=8+Math.random()*42;let d=el('',`position:absolute;bottom:-60px;left:${Math.random()*96}%;width:${s}px;height:${s}px;border-radius:50%;background:radial-gradient(circle at 32% 30%,#fff9,${C}33);transition:transform ${5+Math.random()*5}s linear`);requestAnimationFrame(()=>d.style.transform='translateY(-560px)')}every(st,6000,()=>renderFx(st,id));break}
+ case 'wavesbg':case 'wave3d':{canvasFx(st,(x,w,h,t)=>{x.fillStyle='#06101f';x.fillRect(0,0,w,h);for(let k=0;k<(id==='wave3d'?16:4);k++){x.strokeStyle=(k%2?C:C2)+'aa';x.beginPath();for(let i=0;i<=60;i++){let px=i/60*w,py=h*(.28+k*.045)+Math.sin(i*.32+t*2+k*.55)*(id==='wave3d'?16:24);i?x.lineTo(px,py):x.moveTo(px,py)}x.stroke()}});break}
+ case 'liquidnav':case 'capsulenav':case 'tabbar':case 'indicator':case 'fabnav':{
+   let wrap=el('',`position:absolute;bottom:26px;left:50%;transform:translateX(-50%);display:flex;gap:6px;padding:8px;border-radius:999px;${id==='liquidnav'?`background:rgba(255,255,255,.14);backdrop-filter:blur(${P.blur}px);border:1px solid #fff5`:'background:#171737;border:1px solid #34345e'}`);
+   ['首页','发现','发布','消息','我的'].forEach((n,i)=>{let b=document.createElement('button');b.textContent=id==='fabnav'&&i===2?'＋':n;
+     b.style.cssText=`border:0;border-radius:999px;padding:${id==='fabnav'&&i===2?'14px 18px':'9px 15px'};background:${i===0?C:'transparent'};color:#fff;font-weight:700;transition:.35s;${id==='fabnav'&&i===2?'transform:translateY(-16px);background:'+C2+';font-size:20px':''}`;
+     b.onclick=()=>{[...wrap.children].forEach(x=>{if(x.textContent!=='＋')x.style.background='transparent'});if(b.textContent!=='＋')b.style.background=C;b.style.transform+=' scale(1.12)';setTimeout(()=>b.style.transform=b.style.transform.replace(' scale(1.12)',''),220)};
+     wrap.appendChild(b)});el('点击切换导航',`position:absolute;top:34px;color:#bbb`);break}
+ case 'fanmenu':{let c=el('＋',`position:absolute;bottom:34px;left:50%;width:58px;height:58px;border-radius:50%;background:${C};display:flex;align-items:center;justify-content:center;font-size:28px;cursor:pointer;transition:.4s;z-index:3`);
+   let items=['✎','▣','♡','♪','⌂'].map((n,i)=>el(n,`position:absolute;bottom:40px;left:50%;width:46px;height:46px;border-radius:50%;background:#23234d;display:flex;align-items:center;justify-content:center;transition:.45s ${i*.05}s`));
+   let o=false;c.onclick=()=>{o=!o;c.style.transform=`translateX(-50%) rotate(${o?45:0}deg)`;items.forEach((d,i)=>{let a=Math.PI*(.12+.19*i);d.style.transform=o?`translate(${Math.cos(a)*105-23}px,${-Math.sin(a)*105}px)`:'translateX(-23px)'})};c.style.transform='translateX(-50%)';break}
+ case 'fade':case 'slidepage':case 'shared':case 'parallax':{
+   let d=el('<b>页面 A</b><p>点击切换</p>',`position:absolute;width:190px;height:150px;border-radius:${R}px;background:linear-gradient(145deg,${C},#1b1b3d);display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;transition:.65s cubic-bezier(.2,.9,.25,1.2)`);
+   let a=true;d.onclick=()=>{a=!a;
+     if(id==='fade'){d.style.opacity=0;setTimeout(()=>{d.innerHTML=a?'<b>页面 A</b>':'<b>页面 B</b>';d.style.opacity=1},320)}
+     else if(id==='slidepage'){d.style.transform=`translateX(${a?0:130}px)`;d.innerHTML=a?'<b>页面 A</b>':'<b>页面 B →</b>'}
+     else if(id==='shared'){d.style.width=a?'190px':'300px';d.style.height=a?'150px':'230px';d.innerHTML=a?'<b>商品卡片</b>':'<b>商品详情（共享元素放大）</b>'}
+     else{d.style.transform=`translateY(${a?0:-34}px) scale(${a?1:1.12})`}};break}
+ case 'drawer':{let d=el('<b>底部抽屉</b><p>点击展开 / 收起</p>',`position:absolute;bottom:0;left:12%;right:12%;height:72px;border-radius:${R}px ${R}px 0 0;background:#1d1d42;padding:18px;cursor:pointer;transition:.55s cubic-bezier(.2,.9,.3,1.15)`);let o=false;d.onclick=()=>{o=!o;d.style.height=o?'230px':'72px'};break}
+ case 'spring':{let d=el('弹簧',`width:110px;height:110px;border-radius:${R}px;background:linear-gradient(145deg,${C},${C2});display:flex;align-items:center;justify-content:center;font-weight:900;cursor:pointer`);d.onclick=()=>{d.animate([{transform:'scale(.7)'},{transform:'scale(1.25)'},{transform:'scale(.92)'},{transform:'scale(1.06)'},{transform:'scale(1)'}],{duration:750/P.speed,easing:'ease-out'})};break}
+ case 'skeleton':case 'shimmer':{let d=el('',`width:270px`);for(let i=0;i<4;i++){let s=document.createElement('div');s.style.cssText=`height:${i?16:110}px;margin:12px 0;border-radius:${R}px;background:linear-gradient(90deg,#23234a 25%,#3d3d78 50%,#23234a 75%);background-size:200%;animation:none`;d.appendChild(s);let x=0;every(st,50,()=>{x+=4;s.style.backgroundPosition=x+'% 0'})}break}
+ case 'spinner':{el('',`width:${64*S}px;height:${64*S}px;border-radius:50%;border:7px solid #2a2a55;border-top-color:${C};animation:spin ${.9/P.speed}s linear infinite`);break}
+ case 'progress':{let wrap=el('',`width:280px;height:16px;border-radius:999px;background:#23234a;overflow:hidden`);let bar=document.createElement('div');bar.style.cssText=`height:100%;width:0;background:linear-gradient(90deg,${C},${C2});border-radius:999px`;wrap.appendChild(bar);let n=0;every(st,45,()=>{n=(n+2)%104;bar.style.width=n+'%'});break}
+ case 'waveload':{let d=el('','display:flex;gap:7px;align-items:center');for(let i=0;i<7;i++){let s=document.createElement('div');s.style.cssText=`width:11px;height:34px;border-radius:99px;background:${i%2?C:C2}`;d.appendChild(s);every(st,50,()=>s.style.height=(18+Math.abs(Math.sin(Date.now()/260/P.speed+i*.7))*44)+'px')}break}
+ case 'sphere':case 'globe':{let pts=[];let N=Math.min(P.particles*4,420);for(let i=0;i<N;i++){let y=1-(i/(N-1))*2,r=Math.sqrt(1-y*y),th=i*2.39996;pts.push([Math.cos(th)*r,y,Math.sin(th)*r])}
+   canvasFx(st,(x,w,h,t)=>{x.fillStyle='#050510';x.fillRect(0,0,w,h);let Rr=Math.min(w,h)*.36*S;
+     if(id==='globe'){x.strokeStyle=C+'55';for(let i=0;i<7;i++){x.beginPath();x.ellipse(w/2,h/2,Rr*Math.abs(Math.cos(t+i*.45)),Rr,0,0,7);x.stroke();x.beginPath();x.ellipse(w/2,h/2,Rr,Rr*Math.abs(Math.cos(i*.45)),0,0,7);x.stroke()}}
+     pts.forEach(p=>{let ca=Math.cos(t),sa=Math.sin(t),px=p[0]*ca-p[2]*sa,pz=p[0]*sa+p[2]*ca;x.fillStyle=pz>0?'#fff':C;x.globalAlpha=.35+Math.max(0,pz)*.65;x.beginPath();x.arc(w/2+px*Rr,h/2+p[1]*Rr,1.7,0,7);x.fill()});x.globalAlpha=1});break}
+ case 'carousel3d':{let wrap=el('',`position:relative;width:100%;height:100%;perspective:900px`);let cards=[];
+   for(let i=0;i<7;i++){let d=document.createElement('div');d.textContent='作品 '+(i+1);d.style.cssText=`position:absolute;left:50%;top:50%;width:130px;height:160px;margin:-80px 0 0 -65px;border-radius:${R}px;background:linear-gradient(160deg,${i%2?C2:C},#1b1b3d);display:flex;align-items:center;justify-content:center;font-weight:900;transition:.15s`;wrap.appendChild(d);cards.push(d)}
+   let drag=0,base=0;wrap.onpointerdown=e=>{drag=e.clientX};wrap.onpointermove=e=>{if(drag)base=(e.clientX-drag)/160};wrap.onpointerup=()=>drag=0;
+   every(st,40,()=>{let t=Date.now()/2600*P.speed+base;cards.forEach((d,i)=>{let a=t+i/7*Math.PI*2;d.style.transform=`translateX(${Math.sin(a)*190}px) translateZ(${Math.cos(a)*170-170}px) rotateY(${-Math.sin(a)*38}deg)`;d.style.opacity=.45+Math.max(0,Math.cos(a))*.55;d.style.zIndex=Math.round(Math.cos(a)*10+10)})});break}
+ default:txt();
+ }
+}
+/* ===== code & prompt generation ===== */
+function codeFor(fx,lang){
+ const p=P;
+ if(lang==='react')return `// ${fx.name} · React 版（原创实现）\nimport {useState} from 'react';\nexport default function ${fx.id.replace(/^\w/,c=>c.toUpperCase())}(){\n  const [active,setActive]=useState(false);\n  return <div onClick={()=>setActive(!active)} style={{\n    color:'${p.color}',borderRadius:${p.radius},backdropFilter:'blur(${p.blur}px)',\n    transform:active?'scale(1.06)':'scale(1)',\n    transition:'all ${Math.round(450/p.speed)}ms cubic-bezier(.2,.9,.3,1.2)'\n  }}>${fx.name}</div>;\n}`;
+ if(lang==='mini')return `<!-- ${fx.name} · 微信小程序 WXML -->\n<view class="fx" bindtap="toggle">${fx.name}</view>\n/* WXSS */\n.fx{color:${p.color};border-radius:${p.radius}rpx;backdrop-filter:blur(${p.blur}px);transition:all ${Math.round(450/p.speed)}ms cubic-bezier(.2,.9,.3,1.2)}\n// JS\nPage({toggle(){wx.vibrateShort({type:'light'})}})`;
+ if(lang==='vue')return `<!-- ${fx.name} · Vue 版 -->\n<template><div class="fx" @click="on=!on">${fx.name}</div></template>\n<script setup>import {ref} from 'vue';const on=ref(false)</scr'+'ipt>\n<style>.fx{color:${p.color};border-radius:${p.radius}px;transition:all ${Math.round(450/p.speed)}ms}</style>`;
+ return `<!-- ${fx.name} · HTML/CSS/JS 原创实现，参数已同步当前编辑器 -->\n<div class="fx" id="fx">${fx.name}</div>\n<style>\n.fx{color:${p.color};background:linear-gradient(90deg,${p.color},${p.color2});\n border-radius:${p.radius}px;backdrop-filter:blur(${p.blur}px);\n font-size:${Math.round(20*p.size)}px;padding:16px 28px;cursor:pointer;\n transition:all ${Math.round(450/p.speed)}ms cubic-bezier(.2,.9,.3,1.2)}\n.fx:hover{transform:translateY(-4px) scale(1.04)}\n</style>\n<script>document.getElementById('fx').onclick=e=>e.target.animate(\n [{transform:'scale(.92)'},{transform:'scale(1.06)'},{transform:'scale(1)'}],\n {duration:${Math.round(500/p.speed)}});<\/script>`;
+}
+const PLATFORMS=['微信原生小程序','iOS SwiftUI','Android Jetpack Compose','Flutter','React Native','uni-app','React网站','Vue网站','普通HTML网站','桌面应用'];
+function promptFor(fx,platform,ver){
+ const p=P,base=`效果名称：${fx.name}\n视觉描述：${fx.desc} 主色 ${p.color}，辅色 ${p.color2}，圆角 ${p.radius}px，背景模糊 ${p.blur}px，缩放 ${p.size}。\n使用场景：${platform} 的核心页面交互。\n交互动作：点击/悬停/滑动触发，带弹性回弹。\n动画参数：速度倍率 ${p.speed}，单次时长约 ${Math.round(450/p.speed)}ms，缓动 cubic-bezier(.2,.9,.3,1.2)，粒子数 ${p.particles}。\n结束状态：回到稳定状态，无布局跳动。`;
+ if(ver==='简洁版')return `用${platform}实现「${fx.name}」：${base}`;
+ if(ver==='英文版')return `Build "${fx.name}" for ${platform}. ${base}\nRequirements: 60fps, reduced-motion support, no layout shift. Acceptance: interaction works on touch and mouse, parameters above are exact.`;
+ let extra=`\n触发条件：用户主动交互或进入可视区时播放，离开可视区暂停。\n技术要求：优先原生动画 API，避免逐帧改布局属性；组件可复用、参数可配置。\n兼容性：${platform} 主流版本；低性能设备自动降级粒子与模糊。\n性能优化：transform/opacity 优先，离屏暂停，资源及时释放。\nGitHub参考：见 MotionLab GitHub 资源库对应分类（原创实现，不直接复制受限代码）。\n验收标准：动画流畅、参数准确、触摸与鼠标均可用、刷新后状态正确、无控制台报错。`;
+ if(ver==='完整项目版')extra+=`\n项目结构：页面/组件/样式/状态分层，给出完整目录、依赖安装、运行与测试步骤，并逐项自检后交付。`;
+ return `请用${platform}开发以下效果，完整可运行：\n${base}${extra}`;
+}
+/* ===== views ===== */
+const VIEWS=[['home','发现'],['effects','动态效果'],['components','UI组件'],['app','App专区'],['mini','小程序专区'],['features','功能源码'],['templates','网站模板'],['github','GitHub资源'],['tools','设计工具箱'],['fav','我的收藏'],['admin','管理后台']];
+let view='home',catFilter='all',query='',platFilter='all';
+function navRender(){$('#topnav').innerHTML=VIEWS.map(([k,n])=>`<button class="${view===k?'on':''}" onclick="show('${k}')">${n}</button>`).join('');
+ $('#side').innerHTML='<h3 style="padding:0 12px">分类</h3>'+[['all','全部效果'],...CATS].map(([k,n])=>`<button class="${catFilter===k?'on':''}" onclick="catFilter='${k}';show('effects')">${n}</button>`).join('')+
+ `<h3 style="padding:0 12px">平台</h3>`+['all','网页','App','小程序'].map(p=>`<button class="${platFilter===p?'on':''}" onclick="platFilter='${p}';show('effects')">${p==='all'?'全部平台':p}</button>`).join('');
+ $('#cartn').textContent=projects[curProj].items.length?`(${projects[curProj].items.length})`:''}
+function show(v){view=v;navRender();window.scrollTo(0,0);
+ ({home:vHome,effects:vEffects,components:vComponents,app:()=>vZone('app'),mini:()=>vZone('mini'),features:vFeatures,templates:vTemplates,github:vGithub,tools:vTools,fav:vFav,composer:vComposer,admin:vAdmin,editor:vEditor}[v]||vHome)();
+ observeStages()}
+function fxCard(fx){return `<div class="card"><div class="stage" data-fx="${fx.id}" onclick="openFx('${fx.id}')"></div>
+ <div class="meta"><h3>${fx.name}</h3><div class="muted">${fx.desc}</div>
+ <div>${fx.platforms.map(p=>`<span class="tag">${p}</span>`).join('')}<span class="tag">难度 ${'●'.repeat(fx.diff)}</span></div>
+ <div class="row" style="margin-top:10px"><button class="btn" onclick="openFx('${fx.id}')">体验编辑</button>
+ <button class="btn2" onclick="toggleFav('${fx.id}')">${fav.includes(fx.id)?'♥ 已收藏':'♡ 收藏'}</button>
+ <button class="btn2" onclick="addToProj('${fx.id}')">＋组合</button></div></div></div>`}
+function observeStages(){let io=new IntersectionObserver(es=>es.forEach(e=>{let st=e.target;
+ if(e.isIntersecting){if(!st._on){st._on=1;renderFx(st,st.dataset.fx)}}else if(st._on){st._on=0;cleanup(st)}}),{threshold:.15});
+ document.querySelectorAll('.stage[data-fx]').forEach(st=>{io.observe(st);
+  st.onmouseenter=()=>{if(!st._on){st._on=1;renderFx(st,st.dataset.fx)}}})}
+function matchFx(fx,q){if(!q)return true;q=q.toLowerCase();let extra='';for(let k in SYN)if(q.includes(k))extra+=SYN[k];
+ return (fx.name+fx.id+fx.tags.join(' ')+fx.desc).toLowerCase().includes(q)||extra.includes(fx.id)||
+ q.split(/\s+/).some(w=>w.length>1&&(fx.name+fx.desc).includes(w))||
+ ['导航','星空','粒子','玻璃','卡片','按钮','文字','加载','轮播','地球'].some(w=>q.includes(w)&&fx.name.includes(w))}
+function filteredFx(){return EFFECTS.filter(f=>!hiddenFx.includes(f.id)&&(catFilter==='all'||f.cat===catFilter)&&(platFilter==='all'||f.platforms.includes(platFilter))&&matchFx(f,query))}
+function vHome(){$('#main').innerHTML=`<div class="hero"><h1>让每一个想法<br><span class="grad">动起来</span></h1>
+ <p>60 个真实可交互动效 · 在线调参 · 复制源码 · AI 开发提示词 · 效果组合器</p>
+ <div class="search"><input id="q" placeholder="搜索你想实现的效果，例如液态玻璃、卡片转场、3D轮播、粒子星空……" value="${esc(query)}" onkeydown="if(event.key==='Enter')doSearch()"><button class="btn" onclick="doSearch()">搜索</button></div>
+ <div class="row" style="justify-content:center">${['液态玻璃导航','星空粒子','3D轮播','爱心收藏','打字机'].map(s=>`<button class="btn2" onclick="query='${s}';show('effects')">${s}</button>`).join('')}</div></div>
+ <h2 class="sec">精选交互效果</h2><div class="grid">${EFFECTS.slice(0,9).map(fxCard).join('')}</div>
+ <h2 class="sec">最近新增</h2><div class="grid">${[...EFFECTS].sort((a,b)=>b.added-a.added).slice(0,6).map(fxCard).join('')}</div>
+ <h2 class="sec">App / 小程序推荐</h2><div class="grid">${EFFECTS.filter(f=>['liquidnav','shared','tabbar','fabnav','drawer','swipecard'].includes(f.id)).map(fxCard).join('')}</div>
+ <h2 class="sec">高级视觉特效</h2><div class="grid">${EFFECTS.filter(f=>f.cat==='d3'||f.cat==='bg').slice(0,6).map(fxCard).join('')}</div>
+ <div class="panel" style="margin-top:30px"><h3>设计工具箱 · GitHub 资源 · 完整模板</h3><p class="muted">渐变/玻璃/阴影/缓动等 12 个工具，57 个已核实 GitHub 项目，8 个完整页面模板。</p>
+ <div class="row"><button class="btn" onclick="show('tools')">打开工具箱</button><button class="btn2" onclick="show('github')">GitHub资源</button><button class="btn2" onclick="show('templates')">网站模板</button></div></div>`}
+function doSearch(){query=$('#q').value;show('effects')}
+function vEffects(){let list=filteredFx();$('#main').innerHTML=`<h2 class="sec">动态效果（${list.length}）</h2>
+ <div class="row"><input placeholder="中文/英文/自然语言搜索，如：苹果风格底部导航" value="${esc(query)}" style="flex:1;min-width:240px" oninput="query=this.value;vEffects();observeStages();this.focus();this.setSelectionRange(this.value.length,this.value.length)">
+ <select onchange="catFilter=this.value;show('effects')"><option value="all">全部分类</option>${CATS.map(([k,n])=>`<option value="${k}" ${catFilter===k?'selected':''}>${n}</option>`).join('')}</select></div>
+ <div class="grid" style="margin-top:18px">${list.map(fxCard).join('')||'<p class="muted">没有匹配效果，换个关键词试试。</p>'}</div>`}
+function toggleFav(id){fav=fav.includes(id)?fav.filter(x=>x!==id):[...fav,id];store.set('fav',fav);toast(fav.includes(id)?'已收藏':'已取消收藏');show(view)}
+function addToProj(id){if(!projects[curProj].items.includes(id))projects[curProj].items.push(id);store.set('projects',projects);navRender();toast('已加入组合器项目')}
+function openFx(id){curFx=EFFECTS.find(f=>f.id===id);P={...DEF,...store.get('cfg_'+id,{})};playing=true;slow=false;
+ recent=[id,...recent.filter(x=>x!==id)].slice(0,12);store.set('recent',recent);
+ history.replaceState(null,'','#fx='+id);show('editor')}
+function vEditor(){let fx=curFx;if(!fx)return show('effects');
+ $('#main').innerHTML=`<button class="btn2" onclick="show('effects')">← 返回效果库</button>
+ <h2 class="sec">${fx.name} <span class="tag">${CATS.find(c=>c[0]===fx.cat)?.[1]||fx.cat}</span>${fx.platforms.map(p=>`<span class="tag">${p}</span>`).join('')}</h2>
+ <p class="muted">${fx.desc} 原创实现，参数实时生效，源码与提示词同步更新。</p>
+ <div class="editor"><div><div class="stage" id="edstage" style="height:420px;border-radius:18px"></div>
+ <div class="row" style="margin-top:12px">
+ <button class="btn" onclick="playing=!playing;this.textContent=playing?'暂停':'播放'">暂停</button>
+ <button class="btn2" onclick="renderFx($('#edstage'),'${fx.id}')">重新播放</button>
+ <button class="btn2" onclick="slow=!slow;renderFx($('#edstage'),'${fx.id}');toast(slow?'慢速播放':'正常速度')">慢速</button>
+ <button class="btn2" onclick="$('#edstage').requestFullscreen()">全屏体验</button>
+ <button class="btn2" onclick="P={...DEF};vEditor()">恢复默认</button>
+ <button class="btn2" onclick="store.set('cfg_${fx.id}',P);toast('配置已保存')">保存配置</button>
+ <button class="btn2" onclick="toggleFav('${fx.id}')">${fav.includes(fx.id)?'♥ 已收藏':'♡ 收藏'}</button>
+ <button class="btn2" onclick="addToProj('${fx.id}')">＋加入组合器</button></div></div>
+ <div class="panel"><h3>参数控制</h3><div id="ctls"></div></div></div>
+ <div class="panel" style="margin-top:18px"><div class="row sp"><h3>源码（参数同步）</h3><div class="row">
+ <select id="lang" onchange="updCode()"><option value="html">HTML/CSS/JS</option><option value="react">React</option><option value="vue">Vue</option><option value="mini">微信小程序</option></select>
+ <button class="btn" onclick="copyText($('#code').textContent)">复制代码</button>
+ <button class="btn2" onclick="download('${fx.id}.html',codeFor(curFx,'html'))">下载示例</button></div></div>
+ <pre id="code"></pre></div>
+ <div class="panel" style="margin-top:18px"><div class="row sp"><h3>AI 开发提示词生成器</h3><div class="row">
+ <select id="plat" onchange="updPrompt()">${PLATFORMS.map(p=>`<option>${p}</option>`).join('')}</select>
+ <select id="ver" onchange="updPrompt()"><option>专业版</option><option>简洁版</option><option>完整项目版</option><option>英文版</option></select>
+ <button class="btn" onclick="copyText($('#prompt').textContent)">复制提示词</button></div></div>
+ <pre id="prompt"></pre></div>`;
+ const ctls=[['speed','动画速度',.2,3,.1],['size','大小缩放',.5,2,.05],['radius','圆角 px',0,48,1],['blur','模糊 px',0,40,1],['particles','粒子数量',10,160,5]];
+ $('#ctls').innerHTML=ctls.map(([k,n,a,b,s])=>`<label class="ctl">${n}：<b id="v_${k}">${P[k]}</b><input type="range" min="${a}" max="${b}" step="${s}" value="${P[k]}" oninput="setP('${k}',+this.value)"></label>`).join('')+
+ `<label class="ctl">主色 <input type="color" value="${P.color}" oninput="setP('color',this.value)"></label>
+  <label class="ctl">辅色 <input type="color" value="${P.color2}" oninput="setP('color2',this.value)"></label>
+  <label class="ctl">背景色 <input type="color" value="${P.bg}" oninput="setP('bg',this.value)"></label>
+  <button class="btn2" onclick="download('${fx.id}-config.json',JSON.stringify(P,null,2))">导出配置 JSON</button>`;
+ renderFx($('#edstage'),fx.id);updCode();updPrompt()}
+function setP(k,v){P[k]=v;let e=$('#v_'+k);if(e)e.textContent=v;renderFx($('#edstage'),curFx.id);updCode();updPrompt()}
+function updCode(){let e=$('#code');if(e)e.textContent=codeFor(curFx,$('#lang').value)}
+function updPrompt(){let e=$('#prompt');if(e)e.textContent=promptFor(curFx,$('#plat').value,$('#ver').value)}
+function download(name,text){let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:'text/plain'}));a.download=name;a.click()}
+const COMPONENTS=['按钮','输入框','搜索框','导航栏','标签栏','弹窗','提示消息','进度条','加载动画','下拉菜单','开关','滑块','评分','日期选择','颜色选择','轮播图','商品卡片','价格卡片','用户头像','聊天气泡','时间轴','数据图表','表格','分页','骨架屏','文件上传','二维码','空状态'];
+function vComponents(){$('#main').innerHTML=`<h2 class="sec">UI 组件库（${COMPONENTS.length} 类，可切换状态体验）</h2>
+ <div class="row" style="margin-bottom:16px">${['normal','hover','loading','disabled','success','error'].map(s=>`<button class="btn2" onclick="compState='${s}';vComponents()">${{normal:'正常',hover:'悬停',loading:'加载',disabled:'禁用',success:'成功',error:'错误'}[s]}</button>`).join('')}</div>
+ <div class="grid">${COMPONENTS.map((n,i)=>`<div class="card"><div class="stage">${compDemo(n,i)}</div><div class="meta"><h3>${n}</h3>
+ <div class="row"><button class="btn2" onclick="copyText(compCode('${n}'))">复制代码</button><button class="btn2" onclick="copyText(promptFor({name:'${n}组件',desc:'${n}组件，含正常/点击/加载/禁用/成功/错误状态'},'React网站','专业版'))">AI提示词</button></div></div></div>`).join('')}</div>`}
+let compState='normal';
+function compDemo(n,i){let dis=compState==='disabled'?'opacity:.4;pointer-events:none':'';
+ let col=compState==='error'?'#ff5c7a':compState==='success'?'#37e0a0':'#7c6cff';
+ if(n.includes('按钮'))return `<button style="padding:13px 32px;border-radius:14px;background:${col};color:#fff;border:0;font-weight:800;${dis}">${compState==='loading'?'◌ 加载中':compState==='success'?'✓ 成功':n}</button>`;
+ if(n.includes('输入')||n.includes('搜索'))return `<input placeholder="${n}…" style="padding:13px 18px;border-radius:999px;width:75%;border:2px solid ${col};${dis}">`;
+ if(n.includes('开关'))return `<div onclick="this.firstChild.style.left=this.firstChild.style.left==='34px'?'4px':'34px'" style="width:72px;height:38px;border-radius:99px;background:${col};position:relative;cursor:pointer;${dis}"><div style="position:absolute;top:4px;left:4px;width:30px;height:30px;border-radius:50%;background:#fff;transition:.3s"></div></div>`;
+ if(n.includes('滑块'))return `<input type="range" style="width:75%" ${compState==='disabled'?'disabled':''}>`;
+ if(n.includes('评分'))return `<div style="font-size:34px;color:${col};cursor:pointer" onclick="this.textContent='★★★★★'">★★★☆☆</div>`;
+ if(n.includes('进度'))return `<div style="width:75%;height:14px;background:#26264a;border-radius:99px"><div style="width:68%;height:100%;background:${col};border-radius:99px"></div></div>`;
+ if(n.includes('聊天气泡'))return `<div style="background:${col};color:#fff;padding:12px 18px;border-radius:18px 18px 4px 18px">你好，这是气泡消息</div>`;
+ if(n.includes('头像'))return `<div style="width:74px;height:74px;border-radius:50%;background:linear-gradient(145deg,${col},#ff7ac8);display:flex;align-items:center;justify-content:center;font-size:28px;font-weight:900;color:#fff">M</div>`;
+ if(n.includes('二维码'))return `<div style="width:104px;height:104px;background:repeating-conic-gradient(#fff 0 25%,#111 0 50%) 0 0/26px 26px;border:8px solid #fff"></div>`;
+ if(n.includes('图表'))return `<div style="display:flex;gap:8px;align-items:flex-end;height:100px">${[40,70,52,92,64].map(h=>`<div style="width:26px;height:${h}px;background:${col};border-radius:6px 6px 0 0"></div>`).join('')}</div>`;
+ if(n.includes('骨架'))return `<div style="width:75%"><div style="height:70px;background:#2a2a55;border-radius:12px;margin-bottom:10px"></div><div style="height:14px;background:#2a2a55;border-radius:7px"></div></div>`;
+ return `<div style="padding:18px 26px;border-radius:16px;background:#1b1b3d;border:1px solid ${col};color:#fff;font-weight:700;${dis}">${n} · ${compState}</div>`}
+function compCode(n){return `<!-- ${n} 组件（原创） -->\n<div class="ml-comp">${n}</div>\n<style>.ml-comp{padding:14px 22px;border-radius:14px;background:#7c6cff;color:#fff}</style>`}
+const APP_CASES=['应用启动动画','登录注册页面','动态底部导航','商品卡片转场','滑动返回','聊天消息','短视频上下切换','商品详情','购物车','动态个人中心'];
+const MINI_CASES=['商品共享元素动画','高级底部导航栏','商品瀑布流','图片拖拽排序','聊天消息列表','半屏弹窗','滑动删除','双击收藏','订单进度','签到系统'];
+function vZone(kind){let cases=kind==='app'?APP_CASES:MINI_CASES;
+ $('#main').innerHTML=`<h2 class="sec">${kind==='app'?'App 开发专区':'微信小程序专区'}（网页模拟，非原生验证）</h2>
+ <p class="muted">${kind==='app'?'框架：SwiftUI / Jetpack Compose / Flutter / React Native / uni-app。以下为网页交互模拟，标注平台与实现说明。':'技术：WXML / WXSS / JS / TS / Skyline / Canvas / 云开发 / uni-app / Taro。详情含原生代码示例与开发者工具说明。'}</p>
+ <div class="row" style="margin:14px 0">${['iPhone竖屏','Android手机','iPad','电脑浏览器'].map((s,i)=>`<button class="btn2" onclick="document.querySelectorAll('.phone').forEach(p=>p.style.width='${[250,250,340,520][i]}px')">${s}</button>`).join('')}</div>
+ <div class="grid">${cases.map((n,i)=>`<div class="card"><div style="padding:18px"><div class="phone"><div class="scr">
+   <h3>${n}</h3><p class="muted">网页模拟 · ${kind==='app'?'App':'小程序'}</p>
+   ${[1,2,3].map(j=>`<div style="background:linear-gradient(135deg,#${['6a5cff','ff7ac8','37e0c8'][j-1]},#1b1b3d);border-radius:16px;padding:18px;margin:12px 0;color:#fff" onclick="this.style.transform='scale(1.04)';setTimeout(()=>this.style.transform='',260)">内容卡片 ${j}<br><small>点击体验转场反馈</small></div>`).join('')}
+   <button class="btn" style="width:100%" onclick="toast('${n}：模拟操作成功')">主要操作</button></div>
+   <div class="bottomnav"><span>首页</span><span>发现</span><span style="font-size:20px">＋</span><span>消息</span><span>我的</span></div></div></div>
+   <div class="meta"><h3>${n}</h3><div class="row">
+   <button class="btn2" onclick="copyText(zoneCode('${kind}','${n}'))">${kind==='mini'?'复制WXML/WXSS/JS':'复制实现说明'}</button>
+   <button class="btn2" onclick="copyText(promptFor({name:'${n}',desc:'${n}，网页模拟转${kind==='app'?'原生App':'微信小程序'}实现'},'${kind==='app'?'Flutter':'微信原生小程序'}','专业版'))">AI提示词</button>
+   <button class="btn2" onclick="addNamedToProj('${n}')">＋组合</button></div></div></div>`).join('')}</div>`}
+function zoneCode(kind,n){return kind==='mini'?`<!-- ${n} · WXML -->\n<view class="page"><view class="card" bindtap="open">${n}</view></view>\n/* WXSS */ .card{border-radius:24rpx;padding:32rpx;background:linear-gradient(135deg,#6a5cff,#ff7ac8);color:#fff;transition:all .35s}\n// JS（微信开发者工具导入，基础库 3.x，Skyline 可选）\nPage({open(){wx.navigateTo({url:'/pages/detail/detail'})}})\n// JSON: {"navigationBarTitleText":"${n}"}`:
+`// ${n} · App 实现说明（网页模拟，非原生已验证代码）\n// SwiftUI: withAnimation(.spring()) { } / Flutter: AnimatedContainer / RN: Reanimated withSpring\n// 目标帧率 60fps，手势与转场参数见 MotionLab 编辑器。`}
+function addNamedToProj(n){let id='custom-'+n;if(!EFFECTS.find(f=>f.id===id))EFFECTS.push({id,name:n,cat:'card',desc:n,tags:[n],platforms:['App','小程序'],diff:2,added:0});addToProj(id)}
+const FEATURES=[['用户系统',['微信登录','邮箱登录','验证码机制','个人主页','权限管理']],['电商系统',['商品发布','商品搜索','购物车','订单管理','优惠券','模拟支付']],['社交系统',['即时聊天','好友关系','消息通知','评论回复','点赞收藏']],['实用功能',['图片压缩','二维码生成','地图定位','日历预约','倒计时','PDF导出']],['AI功能',['AI聊天界面','流式输出','语音输入','智能搜索','多模型切换']]];
+function vFeatures(){$('#main').innerHTML=`<h2 class="sec">功能源码资源库</h2><p class="muted">支付/登录/外部API均为模拟演示，正式接入需自备资质与密钥。</p>`+
+ FEATURES.map(([g,items])=>`<h3 style="margin-top:26px">${g}</h3><div class="grid">${items.map(n=>`<div class="card"><div class="meta"><h3>${n}</h3>
+ <p class="muted">技术方案：前端状态 + 接口层 + 本地缓存；含示例代码与依赖说明。</p>
+ <div class="row"><button class="btn2" onclick="copyText(featureCode('${n}'))">复制示例代码</button>
+ <button class="btn2" onclick="copyText(promptFor({name:'${n}',desc:'${n}功能模块，含页面、状态、接口与异常处理'},'微信原生小程序','完整项目版'))">AI提示词</button>
+ <button class="btn2" onclick="addNamedToProj('${n}')">＋组合</button></div></div></div>`).join('')}</div>`).join('')}
+function featureCode(n){return `// ${n} 示例（模拟数据）\nasync function ${'demo'}(){ return {ok:true,module:'${n}',data:[]}; }\n// 正式接入：替换为真实接口，密钥放服务端，切勿写进前端。`}
+const TEMPLATES=['校园交易','电商商城','AI工具','社交聊天','摄影作品','情侣纪念','旅游攻略','餐饮点单','个人博客','企业官网','课程学习','健身运动','音乐播放器','短视频平台','任务管理','记账软件','数据后台','3D科技官网','游戏社区','个人作品集'];
+function vTemplates(){$('#main').innerHTML=`<h2 class="sec">完整模板展示中心（${TEMPLATES.length}）</h2><div class="grid">`+
+ TEMPLATES.slice(0,8).map((n,i)=>`<div class="card"><div class="stage" data-fx="${['aurora','liquidnav','gradtext','carousel3d','plink','heart','stars','sphere'][i]}"></div>
+ <div class="meta"><h3>${n}模板</h3><p class="muted">桌面/手机/平板预览 · 含导航、卡片、转场组件清单</p>
+ <div class="row"><button class="btn" onclick="toast('${n}模板预览：组件清单已生成')">预览</button>
+ <button class="btn2" onclick="['liquidnav','glasscard','heart','shared'].forEach(addToProj);toast('模板组件已全部加入组合器')">组件全部加入项目</button></div></div></div>`).join('')+
+ TEMPLATES.slice(8).map(n=>`<div class="card"><div class="meta"><h3>${n}模板</h3><p class="muted">完整页面结构与组件清单（预览图待扩充）</p><button class="btn2" onclick="addNamedToProj('${n}模板')">＋组合</button></div></div>`).join('')+'</div>'}
+let REPOS=[];REPOS=[{"full_name": "DavidHDev/react-bits", "description": "The largest open-source library of animated, interactive, and customizable React & Next.js components for building standout web products and experiences. Built for humans and AI agents.", "language": "JavaScript", "stargazers_count": 55166, "license": "NOASSERTION", "updated_at": "2026-12-27T13:48:08Z", "homepage": "https://reactbits.dev", "html_url": "https://github.com/DavidHDev/react-bits"}, {"full_name": "magicuidesign/magicui", "description": "UI Library for Design Engineers. Animated components and effects you can copy and paste into your apps. Free. Open Source.", "language": "MDX", "stargazers_count": 24595, "license": "MIT", "updated_at": "2026-12-27T11:40:51Z", "homepage": "https://magicui.design", "html_url": "https://github.com/magicuidesign/magicui"}, {"full_name": "motiondivision/motion", "description": "A modern animation library for React and JavaScript", "language": "TypeScript", "stargazers_count": 37495, "license": "MIT", "updated_at": "2026-12-27T13:52:30Z", "homepage": "https://motion.dev", "html_url": "https://github.com/motiondivision/motion"}, {"full_name": "juliangarnier/anime", "description": "JavaScript animation engine", "language": "JavaScript", "stargazers_count": 76571, "license": "MIT", "updated_at": "2026-12-27T13:55:18Z", "homepage": "https://animejs.com", "html_url": "https://github.com/juliangarnier/anime"}, {"full_name": "animate-css/animate.css", "description": "🍿 A cross-browser library of CSS animations. As easy to use as an easy thing.", "language": "CSS", "stargazers_count": 83174, "license": "NOASSERTION", "updated_at": "2026-12-27T13:56:18Z", "homepage": "https://animate.style/", "html_url": "https://github.com/animate-css/animate.css"}, {"full_name": "mrdoob/three.js", "description": "JavaScript 3D Library.", "language": "JavaScript", "stargazers_count": 122925, "license": "MIT", "updated_at": "2026-12-27T13:56:42Z", "homepage": "https://threejs.org/", "html_url": "https://github.com/mrdoob/three.js"}, {"full_name": "gskinner/flutter_animate", "description": "Add beautiful animated effects & builders in Flutter, via an easy, highly customizable unified API.", "language": "Dart", "stargazers_count": 1123, "license": "BSD-3-Clause", "updated_at": "2026-12-23T22:27:29Z", "homepage": "", "html_url": "https://github.com/gskinner/flutter_animate"}, {"full_name": "gskinnerTeam/flutter-wonderous-app", "description": "A showcase app for the Flutter SDK. Wonderous will educate and entertain as you uncover information about some of the most famous structures in the world.", "language": "Dart", "stargazers_count": 4523, "license": "MIT", "updated_at": "2026-12-27T12:13:30Z", "homepage": null, "html_url": "https://github.com/gskinnerTeam/flutter-wonderous-app"}, {"full_name": "software-mansion/react-native-reanimated", "description": "React Native's Animated library reimplemented", "language": "TypeScript", "stargazers_count": 11173, "license": "MIT", "updated_at": "2026-12-27T10:54:14Z", "homepage": "http://docs.swmansion.com/react-native-reanimated/", "html_url": "https://github.com/software-mansion/react-native-reanimated"}, {"full_name": "dohooo/react-native-reanimated-carousel", "description": "🎠 A performant, customizable carousel for React Native, powered by Reanimated and Gesture Handler. Works on iOS, Android and Web.", "language": "TypeScript", "stargazers_count": 3440, "license": "MIT", "updated_at": "2026-12-24T11:25:07Z", "homepage": "https://rn-carousel.dev", "html_url": "https://github.com/dohooo/react-native-reanimated-carousel"}, {"full_name": "amosgyamfi/open-swiftui-animations", "description": "You don't need an animation library to add a simple effect to your SwiftUI app. Create it yourself with SwiftUI. This repo inspires you to add helpful and expressive SwiftUI animations like loading/progress, looping, on-off, enter, exit, fade, spin, and background animations to your next project. The repo also contains tremendous spring animations.", "language": "Swift", "stargazers_count": 5715, "license": "Unlicense", "updated_at": "2026-12-26T19:47:47Z", "homepage": "https://twitter.com/amos_gyamfi", "html_url": "https://github.com/amosgyamfi/open-swiftui-animations"}, {"full_name": "android/compose-samples", "description": "Official Jetpack Compose samples.", "language": "Kotlin", "stargazers_count": 23617, "license": "Apache-2.0", "updated_at": "2026-12-27T12:29:54Z", "homepage": "https://developer.android.com/jetpack/compose", "html_url": "https://github.com/android/compose-samples"}, {"full_name": "wechat-miniprogram/awesome-skyline", "description": null, "language": null, "stargazers_count": 199, "license": "MIT", "updated_at": "2026-12-10T09:40:23Z", "homepage": null, "html_url": "https://github.com/wechat-miniprogram/awesome-skyline"}, {"full_name": "wechat-miniprogram/miniprogram-demo", "description": "微信小程序组件 / API / 云开发示例", "language": "JavaScript", "stargazers_count": 7278, "license": "MIT", "updated_at": "2026-12-27T13:58:52Z", "homepage": "https://developers.weixin.qq.com/miniprogram/dev/index.html", "html_url": "https://github.com/wechat-miniprogram/miniprogram-demo"}, {"full_name": "Tencent/tdesign-miniprogram", "description": "Wechat MiniProgram and Uniapp UI components lib for TDesign", "language": "Vue", "stargazers_count": 1824, "license": "MIT", "updated_at": "2026-12-26T12:57:08Z", "homepage": "https://tdesign.tencent.com/miniprogram", "html_url": "https://github.com/Tencent/tdesign-miniprogram"}, {"full_name": "wechat-miniprogram/lottie-miniprogram", "description": "lottie for miniprogram", "language": "JavaScript", "stargazers_count": 435, "license": "MIT", "updated_at": "2026-12-21T03:37:37Z", "homepage": null, "html_url": "https://github.com/wechat-miniprogram/lottie-miniprogram"}, {"full_name": "wechat-miniprogram/threejs-miniprogram", "description": "WeChat MiniProgram adapted version of Three.js", "language": "JavaScript", "stargazers_count": 804, "license": "MIT", "updated_at": "2026-12-23T11:46:44Z", "homepage": null, "html_url": "https://github.com/wechat-miniprogram/threejs-miniprogram"}, {"full_name": "greensock/GSAP", "description": "GSAP (GreenSock Animation Platform): high-performance JavaScript animation for anything JavaScript can touch. 100% free, including every plugin.", "language": "JavaScript", "stargazers_count": 33147, "license": null, "updated_at": "2026-12-27T13:50:07Z", "homepage": "https://gsap.com", "html_url": "https://github.com/greensock/GSAP"}, {"full_name": "airbnb/lottie-web", "description": "Render After Effects animations natively on Web, Android and iOS, and React Native. http://airbnb.io/lottie/", "language": "JavaScript", "stargazers_count": 33457, "license": "MIT", "updated_at": "2026-12-27T13:54:07Z", "homepage": "", "html_url": "https://github.com/airbnb/lottie-web"}, {"full_name": "shadcn-ui/ui", "description": "Composable, accessible components with thoughtful defaults. Build your own component library with code you can customize, extend, and make your own.", "language": "TypeScript", "stargazers_count": 131748, "license": "MIT", "updated_at": "2026-12-27T13:58:18Z", "homepage": "https://ui.shadcn.com", "html_url": "https://github.com/shadcn-ui/ui"}, {"full_name": "radix-ui/primitives", "description": "Radix Primitives is an open-source UI component library for building high-quality, accessible design systems and web apps. Maintained by @workos.", "language": "TypeScript", "stargazers_count": 19880, "license": "MIT", "updated_at": "2026-12-26T21:48:44Z", "homepage": "https://radix-ui.com/primitives", "html_url": "https://github.com/radix-ui/primitives"}, {"full_name": "ant-design/ant-design", "description": "An enterprise-class UI design language and React UI library", "language": "TypeScript", "stargazers_count": 100798, "license": "MIT", "updated_at": "2026-12-27T13:40:52Z", "homepage": "https://ant.design", "html_url": "https://github.com/ant-design/ant-design"}, {"full_name": "element-plus/element-plus", "description": "🎉 A Vue.js 3 UI Library made by Element team", "language": "TypeScript", "stargazers_count": 27912, "license": "MIT", "updated_at": "2026-12-27T12:47:18Z", "homepage": "https://element-plus.org", "html_url": "https://github.com/element-plus/element-plus"}, {"full_name": "youzan/vant", "description": "A lightweight, customizable Vue UI library for mobile web apps.", "language": "TypeScript", "stargazers_count": 24428, "license": "MIT", "updated_at": "2026-12-27T03:14:25Z", "homepage": "https://vant.pro/vant/", "html_url": "https://github.com/youzan/vant"}, {"full_name": "dcloudio/uni-app", "description": "A cross-platform framework using Vue.js", "language": "JavaScript", "stargazers_count": 41712, "license": "Apache-2.0", "updated_at": "2026-12-27T03:53:51Z", "homepage": "https://uniapp.dcloud.io", "html_url": "https://github.com/dcloudio/uni-app"}, {"full_name": "NervJS/taro", "description": "开放式跨端跨框架解决方案，支持使用 React/Vue 等框架来开发微信/京东/百度/支付宝/字节跳动/ QQ 小程序/H5/React Native 等应用。", "language": "TypeScript", "stargazers_count": 37781, "license": "NOASSERTION", "updated_at": "2026-12-27T13:53:47Z", "homepage": "https://docs.taro.zone/", "html_url": "https://github.com/NervJS/taro"}, {"full_name": "flutter/flutter", "description": "Flutter makes it easy and fast to build beautiful apps for mobile and beyond", "language": "Dart", "stargazers_count": 181877, "license": "BSD-3-Clause", "updated_at": "2026-12-27T13:55:35Z", "homepage": "https://flutter.dev", "html_url": "https://github.com/flutter/flutter"}, {"full_name": "react/react-native", "description": "A framework for building native applications using React", "language": "C++", "stargazers_count": 127247, "license": "MIT", "updated_at": "2026-12-27T13:36:01Z", "homepage": "https://reactnative.dev", "html_url": "https://github.com/react/react-native"}, {"full_name": "ionic-team/capacitor", "description": "Build cross-platform Native Progressive Web Apps for iOS, Android, and the Web ⚡️", "language": "TypeScript", "stargazers_count": 17374, "license": "MIT", "updated_at": "2026-12-27T12:43:11Z", "homepage": "https://capacitorjs.com", "html_url": "https://github.com/ionic-team/capacitor"}, {"full_name": "electron/electron", "description": ":electron: Build cross-platform desktop apps with JavaScript, HTML, and CSS", "language": "C++", "stargazers_count": 124679, "license": "MIT", "updated_at": "2026-12-27T13:40:58Z", "homepage": "https://electronjs.org", "html_url": "https://github.com/electron/electron"}, {"full_name": "tauri-apps/tauri", "description": "Build smaller, faster, and more secure desktop and mobile applications with a web frontend.", "language": "Rust", "stargazers_count": 114292, "license": "Apache-2.0", "updated_at": "2026-12-27T13:50:36Z", "homepage": "https://tauri.app", "html_url": "https://github.com/tauri-apps/tauri"}, {"full_name": "vitejs/vite", "description": "Next generation frontend tooling. It's fast!", "language": "TypeScript", "stargazers_count": 85079, "license": "MIT", "updated_at": "2026-12-27T13:27:37Z", "homepage": "http://vite.dev", "html_url": "https://github.com/vitejs/vite"}, {"full_name": "apache/echarts", "description": "Apache ECharts is a powerful, interactive charting and data visualization library for browser", "language": "TypeScript", "stargazers_count": 68056, "license": "Apache-2.0", "updated_at": "2026-12-27T10:43:35Z", "homepage": "https://echarts.apache.org", "html_url": "https://github.com/apache/echarts"}, {"full_name": "d3/d3", "description": "Bring data to life with SVG, Canvas and HTML. :bar_chart::chart_with_upwards_trend::tada:", "language": "Shell", "stargazers_count": 114282, "license": "ISC", "updated_at": "2026-12-27T13:46:16Z", "homepage": "https://d3js.org", "html_url": "https://github.com/d3/d3"}, {"full_name": "chartjs/Chart.js", "description": "Simple HTML5 Charts using the <canvas> tag", "language": "JavaScript", "stargazers_count": 67925, "license": "MIT", "updated_at": "2026-12-27T11:41:56Z", "homepage": "https://www.chartjs.org/", "html_url": "https://github.com/chartjs/Chart.js"}, {"full_name": "nolimits4web/swiper", "description": "Most modern mobile touch slider with hardware accelerated transitions", "language": "TypeScript", "stargazers_count": 41931, "license": "MIT", "updated_at": "2026-12-27T13:56:40Z", "homepage": "https://swiperjs.com", "html_url": "https://github.com/nolimits4web/swiper"}, {"full_name": "michalsnik/aos", "description": "Animate on scroll library", "language": "JavaScript", "stargazers_count": 28052, "license": "MIT", "updated_at": "2026-12-24T02:37:47Z", "homepage": null, "html_url": "https://github.com/michalsnik/aos"}, {"full_name": "IanLunn/Hover", "description": "A collection of CSS3 powered hover effects to be applied to links, buttons, logos, SVG, featured images and so on. Easily apply to your own elements, modify or just use for inspiration. Available in CSS, Sass, and LESS.", "language": "SCSS", "stargazers_count": 29423, "license": "NOASSERTION", "updated_at": "2026-12-27T13:55:15Z", "homepage": "http://ianlunn.github.io/Hover/", "html_url": "https://github.com/IanLunn/Hover"}, {"full_name": "catdad/canvas-confetti", "description": "🎉 performant confetti animation in the browser", "language": "JavaScript", "stargazers_count": 12894, "license": "ISC", "updated_at": "2026-12-27T02:18:00Z", "homepage": "https://catdad.github.io/canvas-confetti/", "html_url": "https://github.com/catdad/canvas-confetti"}, {"full_name": "mattboldt/typed.js", "description": "A JavaScript Typing Animation Library", "language": "JavaScript", "stargazers_count": 16308, "license": "NOASSERTION", "updated_at": "2026-12-27T04:11:48Z", "homepage": "http://www.mattboldt.com/demos/typed-js/", "html_url": "https://github.com/mattboldt/typed.js"}, {"full_name": "inorganik/countUp.js", "description": "Animates a numerical value by counting to it", "language": "TypeScript", "stargazers_count": 8143, "license": "MIT", "updated_at": "2026-12-27T12:37:34Z", "homepage": "https://inorganik.github.io/countUp.js", "html_url": "https://github.com/inorganik/countUp.js"}, {"full_name": "micku7zu/vanilla-tilt.js", "description": "A smooth 3D tilt javascript library.", "language": "JavaScript", "stargazers_count": 4014, "license": "MIT", "updated_at": "2026-12-27T13:55:31Z", "homepage": "https://micku7zu.github.io/vanilla-tilt.js/index.html", "html_url": "https://github.com/micku7zu/vanilla-tilt.js"}, {"full_name": "tsparticles/tsparticles", "description": "tsParticles - Easily create highly customizable JavaScript particles effects, confetti explosions and fireworks animations and use them as animated backgrounds for your website. Ready to use components available for React.js, Vue.js (2.x and 3.x), Angular, Svelte, jQuery, Preact, Inferno, Solid, Riot and Web Components.", "language": "TypeScript", "stargazers_count": 9199, "license": "MIT", "updated_at": "2026-12-27T12:43:21Z", "homepage": "https://particles.js.org", "html_url": "https://github.com/tsparticles/tsparticles"}, {"full_name": "maxwellito/vivus", "description": "JavaScript library to make drawing animation on SVG", "language": "JavaScript", "stargazers_count": 15510, "license": "MIT", "updated_at": "2026-12-26T22:54:16Z", "homepage": null, "html_url": "https://github.com/maxwellito/vivus"}, {"full_name": "rough-stuff/rough-notation", "description": "Create and animate hand-drawn annotations on a web page", "language": "TypeScript", "stargazers_count": 9799, "license": "MIT", "updated_at": "2026-12-25T08:22:01Z", "homepage": "https://roughnotation.com/", "html_url": "https://github.com/rough-stuff/rough-notation"}, {"full_name": "atomiks/tippyjs", "description": "Tooltip, popover, dropdown, and menu library", "language": "JavaScript", "stargazers_count": 12215, "license": "MIT", "updated_at": "2026-12-27T12:05:33Z", "homepage": "https://atomiks.github.io/tippyjs/", "html_url": "https://github.com/atomiks/tippyjs"}, {"full_name": "nilbuild/driver.js", "description": "A lightweight, dependency-free JavaScript library for guiding user focus across the page.", "language": "TypeScript", "stargazers_count": 27410, "license": "MIT", "updated_at": "2026-12-27T12:16:52Z", "homepage": "https://driverjs.com", "html_url": "https://github.com/nilbuild/driver.js"}, {"full_name": "usablica/intro.js", "description": "Lightweight, user-friendly onboarding tour library", "language": "TypeScript", "stargazers_count": 23464, "license": "NOASSERTION", "updated_at": "2026-12-27T13:56:34Z", "homepage": "http://introjs.com", "html_url": "https://github.com/usablica/intro.js"}, {"full_name": "shipshapecode/shepherd", "description": "Guide your users through a tour of your app", "language": "JavaScript", "stargazers_count": 13850, "license": "NOASSERTION", "updated_at": "2026-12-27T10:12:36Z", "homepage": "https://shepherdjs.dev", "html_url": "https://github.com/shipshapecode/shepherd"}, {"full_name": "locomotivemtl/locomotive-scroll", "description": "🛤 Detection of elements in viewport & smooth scrolling with parallax.", "language": "TypeScript", "stargazers_count": 8912, "license": "MIT", "updated_at": "2026-12-26T15:08:10Z", "homepage": "https://scroll.locomotive.ca", "html_url": "https://github.com/locomotivemtl/locomotive-scroll"}, {"full_name": "tailwindlabs/tailwindcss", "description": "A utility-first CSS framework for rapid UI development.", "language": "TypeScript", "stargazers_count": 99279, "license": "MIT", "updated_at": "2026-12-27T13:07:03Z", "homepage": "https://tailwindcss.com/", "html_url": "https://github.com/tailwindlabs/tailwindcss"}, {"full_name": "vuejs/core", "description": "🖖 Vue.js is a progressive, incrementally-adoptable JavaScript framework for building UI on the web.", "language": "TypeScript", "stargazers_count": 55555, "license": "MIT", "updated_at": "2026-12-27T12:12:07Z", "homepage": "https://vuejs.org/", "html_url": "https://github.com/vuejs/core"}, {"full_name": "react/react", "description": "The library for web and native user interfaces.", "language": "JavaScript", "stargazers_count": 251668, "license": "MIT", "updated_at": "2026-12-27T13:52:09Z", "homepage": "https://react.dev", "html_url": "https://github.com/react/react"}, {"full_name": "vercel/next.js", "description": "The React Framework", "language": "JavaScript", "stargazers_count": 144119, "license": "MIT", "updated_at": "2026-12-27T13:51:10Z", "homepage": "https://nextjs.org", "html_url": "https://github.com/vercel/next.js"}, {"full_name": "Tencent/tdesign-react", "description": "A React UI components lib for TDesign.", "language": "TypeScript", "stargazers_count": 995, "license": "MIT", "updated_at": "2026-12-27T02:03:31Z", "homepage": "https://tdesign.tencent.com/react", "html_url": "https://github.com/Tencent/tdesign-react"}, {"full_name": "arco-design/arco-design", "description": "A comprehensive React UI components library based on Arco Design", "language": "TypeScript", "stargazers_count": 5794, "license": "MIT", "updated_at": "2026-12-27T04:48:52Z", "homepage": "https://arco.design", "html_url": "https://github.com/arco-design/arco-design"}, {"full_name": "quasarframework/quasar", "description": "Quasar Framework - Build high-performance VueJS user interfaces in record time", "language": "JavaScript", "stargazers_count": 27200, "license": "MIT", "updated_at": "2026-12-27T09:31:24Z", "homepage": "https://quasar.dev", "html_url": "https://github.com/quasarframework/quasar"}];
+function vGithub(){$('#main').innerHTML=`<h2 class="sec">GitHub 优质开源项目（${REPOS.length}，API核实于 2026-12-27）</h2>
+ <div class="row"><input placeholder="筛选项目…" style="flex:1" oninput="document.querySelectorAll('.repo').forEach(e=>e.style.display=e.textContent.toLowerCase().includes(this.value.toLowerCase())?'':'none')"></div>
+ <div class="grid" style="margin-top:16px">${REPOS.map(r=>`<div class="card repo"><div class="meta">
+ <h3><a href="${r.html_url}" target="_blank" rel="noopener">${r.full_name}</a></h3>
+ <p class="muted">${esc(r.description||'暂未获取')}</p>
+ <div><span class="tag">★ ${r.stargazers_count?.toLocaleString()??'暂未获取'}</span><span class="tag">${r.language||'暂未获取'}</span><span class="tag">${r.license||'许可证暂未获取'}</span><span class="tag">更新 ${r.updated_at?.slice(0,10)||'暂未获取'}</span></div>
+ <div class="row" style="margin-top:10px">${r.homepage?`<a class="btn2" href="${r.homepage}" target="_blank" rel="noopener">官方演示</a>`:''}
+ <button class="btn2" onclick="copyText('参考开源项目 ${r.full_name}（${r.html_url}，许可证 ${r.license||'暂未获取'}），按其文档集成，不要复制受限代码。')">AI调用提示词</button></div>
+ </div></div>`).join('')}</div>`}
+const TOOLS=[['gradient','渐变色生成器'],['glass','玻璃拟态生成器'],['shadow','阴影生成器'],['radius','圆角生成器'],['border','流光边框'],['palette','颜色搭配'],['easing','缓动曲线编辑器'],['springtool','弹簧参数调节'],['cssanim','CSS动画生成器'],['type','字体排版预览'],['screen','屏幕尺寸模拟'],['svg','SVG预览']];
+function vTools(){$('#main').innerHTML=`<h2 class="sec">设计工具箱（${TOOLS.length}）</h2><div class="grid">`+
+ TOOLS.map(([id,n])=>`<div class="card"><div class="meta"><h3>${n}</h3>
+ <label class="ctl">参数 <input type="range" min="0" max="100" value="50" oninput="toolUpd('${id}',this.value)"></label>
+ <label class="ctl">颜色 <input type="color" value="#7c6cff" oninput="toolUpd('${id}',null,this.value)"></label>
+ <div id="tool_${id}" style="height:90px;border-radius:16px;background:linear-gradient(135deg,#7c6cff,#ff7ac8);display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800">预览</div>
+ <pre id="toolcode_${id}" style="max-height:110px"></pre>
+ <button class="btn2" onclick="copyText(document.getElementById('toolcode_${id}').textContent)">复制代码</button></div></div>`).join('')+'</div>';
+ TOOLS.forEach(([id])=>toolUpd(id,50,'#7c6cff'))}
+function toolUpd(id,v,c){let box=document.getElementById('tool_'+id),code=document.getElementById('toolcode_'+id);if(!box)return;
+ v=v??50;c=c||'#7c6cff';let css='';
+ if(id==='gradient')css=`background:linear-gradient(${v*3.6}deg,${c},#ff7ac8)`;
+ else if(id==='glass')css=`background:${c}44;backdrop-filter:blur(${v/3}px);border:1px solid #ffffff66`;
+ else if(id==='shadow')css=`background:${c};box-shadow:0 ${v/3}px ${v}px ${c}88`;
+ else if(id==='radius')css=`background:${c};border-radius:${v}px`;
+ else if(id==='border')css=`background:#14142c;border:2px solid ${c};box-shadow:0 0 ${v/2}px ${c}`;
+ else if(id==='palette')css=`background:linear-gradient(90deg,${c} 33%,#37e0c8 33% 66%,#ffb35c 66%)`;
+ else if(id==='easing'){css=`background:${c};transition:transform 1s cubic-bezier(.${v},0,.2,1)`;box.style.transform='scale(1.05)';setTimeout(()=>box.style.transform='',600)}
+ else if(id==='springtool')css=`background:${c};transition:all ${.4+v/100}s cubic-bezier(.2,1.6,.3,1)`;
+ else if(id==='cssanim')css=`background:${c};animation:floaty ${.6+v/50}s infinite`;
+ else if(id==='type'){css=`background:#14142c;font-size:${16+v/3}px;letter-spacing:${v/25}px`;box.textContent='排版预览 Aa'}
+ else if(id==='screen'){css=`background:${c};width:${120+v*2}px;margin:auto`}
+ else css=`background:${c};clip-path:circle(${20+v/2}% at 50% 50%)`;
+ box.style.cssText='height:90px;border-radius:16px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;'+css;
+ code.textContent='.'+id+'{'+css+'}'}
+function vComposer(){let pr=projects[curProj];
+ $('#main').innerHTML=`<h2 class="sec">效果组合器</h2>
+ <div class="row">${projects.map((p,i)=>`<button class="btn2" onclick="curProj=${i};show('composer')">${esc(p.name)}（${p.items.length}）</button>`).join('')}
+ <button class="btn" onclick="projects.push({name:'新项目'+(projects.length+1),items:[]});curProj=projects.length-1;store.set('projects',projects);show('composer')">新建项目</button></div>
+ <div class="panel" style="margin-top:16px"><div class="row"><input value="${esc(pr.name)}" onchange="projects[curProj].name=this.value;store.set('projects',projects)">
+ <select id="cplat">${PLATFORMS.map(p=>`<option>${p}</option>`).join('')}</select>
+ <button class="btn2" onclick="projects.splice(curProj,1);curProj=0;if(!projects.length)projects=[{name:'我的项目',items:[]}];store.set('projects',projects);show('composer')">删除项目</button></div>
+ <div style="margin:16px 0">${pr.items.map((id,i)=>{let f=EFFECTS.find(x=>x.id===id)||{name:id};return `<div class="row sp" style="padding:10px;border:1px solid #2c2c55;border-radius:12px;margin:8px 0"><span>${i+1}. ${f.name}</span>
+ <span class="row"><button class="btn2" onclick="moveItem(${i},-1)">↑</button><button class="btn2" onclick="moveItem(${i},1)">↓</button>
+ <button class="btn2" onclick="projects[curProj].items.splice(${i},1);store.set('projects',projects);show('composer')">移除</button></span></div>`}).join('')||'<p class="muted">暂无组件，去效果库点「＋组合」添加。</p>'}</div>
+ <div class="row"><button class="btn" onclick="genReq()">生成完整开发需求</button>
+ <button class="btn2" onclick="copyText($('#req').textContent)">复制完整AI指令</button>
+ <button class="btn2" onclick="download('project.md',$('#req').textContent)">导出Markdown</button>
+ <button class="btn2" onclick="download('project.json',JSON.stringify(projects[curProj],null,2))">导出JSON</button></div>
+ <pre id="req">点击「生成完整开发需求」</pre></div>`}
+function moveItem(i,d){let a=projects[curProj].items,j=i+d;if(j<0||j>=a.length)return;[a[i],a[j]]=[a[j],a[i]];store.set('projects',projects);show('composer')}
+function genReq(){let pr=projects[curProj],plat=$('#cplat').value;
+ let names=pr.items.map(id=>(EFFECTS.find(x=>x.id===id)||{name:id}).name);
+ $('#req').textContent=`# ${pr.name} 开发需求\n\n项目定位：${plat} 应用，整合以下 ${names.length} 个动效/组件/功能。\n页面结构：首页、列表、详情、个人中心（按组件增删）。\n技术架构：${plat}，组件化、状态分层、离屏暂停动画。\n\n组件清单：\n${names.map((n,i)=>`${i+1}. ${n}`).join('\n')}\n\n动画效果：统一缓动 cubic-bezier(.2,.9,.3,1.2)，60fps，支持减少动态效果。\n兼容性检查：${plat==='微信原生小程序'?'注意 Skyline/基础库版本，Canvas 与 backdrop-filter 需真机验证。':'注意低性能设备降级粒子与模糊。'}\n开发流程：搭骨架→逐个组件→联调转场→真机测试→性能优化。\n测试标准：核心流程可用、动画流畅、无控制台报错、收藏/状态刷新保留。\nGitHub参考：见 MotionLab GitHub 资源库（原创实现，遵守各项目许可证）。`}
+function vFav(){let list=EFFECTS.filter(f=>fav.includes(f.id));
+ $('#main').innerHTML=`<h2 class="sec">我的收藏（${list.length}）</h2><div class="grid">${list.map(fxCard).join('')||'<p class="muted">暂无收藏。</p>'}</div>
+ <h2 class="sec">最近浏览</h2><div class="grid">${recent.map(id=>EFFECTS.find(f=>f.id===id)).filter(Boolean).map(fxCard).join('')}</div>
+ <div class="panel" style="margin-top:20px"><h3>数据导入导出</h3><div class="row">
+ <button class="btn2" onclick="download('motionlab-data.json',JSON.stringify({fav,projects,recent},null,2))">导出数据</button>
+ <button class="btn2" onclick="if(confirm('清理本地缓存？')){Object.keys(localStorage).filter(k=>k.startsWith('ml_')).forEach(k=>localStorage.removeItem(k));location.reload()}">清理缓存</button></div></div>`}
+function vAdmin(){if(sessionStorage.ml_admin!=='1'){$('#main').innerHTML=`<div class="panel" style="max-width:420px;margin:60px auto"><h3>管理后台（本地版）</h3>
+ <p class="muted">演示密码见 README。本地权限控制，数据存浏览器。</p>
+ <input type="password" id="apw" placeholder="管理员密码" style="width:100%"><button class="btn" style="margin-top:12px" onclick="if($('#apw').value==='motionlab-admin'){sessionStorage.ml_admin='1';vAdmin()}else toast('密码错误')">登录</button></div>`;return}
+ $('#main').innerHTML=`<h2 class="sec">管理后台</h2><div class="panel"><h3>新增效果</h3>
+ <div class="row"><input id="an" placeholder="效果名称"><select id="ac">${CATS.map(([k,n])=>`<option value="${k}">${n}</option>`).join('')}</select>
+ <button class="btn" onclick="adminAdd()">新增</button></div>
+ <p class="muted">新增效果复用所选分类的渲染引擎并可编辑参数；上下架与推荐即时生效并存本地。</p></div>
+ <div class="panel" style="margin-top:16px"><h3>资源管理（${EFFECTS.length}）</h3>
+ ${EFFECTS.slice(0,60).map(f=>`<div class="row sp" style="padding:8px 0;border-bottom:1px solid #26264a"><span>${f.name} <span class="tag">${f.cat}</span></span>
+ <button class="btn2" onclick="toggleHide('${f.id}')">${hiddenFx.includes(f.id)?'上架':'下架'}</button></div>`).join('')}</div>`}
+function adminAdd(){let n=$('#an').value.trim();if(!n)return toast('请输入名称');
+ let base=EFFECTS.find(f=>f.cat===$('#ac').value);let e={id:base.id,name:n,cat:base.cat,desc:n+'（后台新增）',tags:[n],platforms:['网页'],diff:1,added:99};
+ customFx.push(e);store.set('customFx',customFx);EFFECTS.push(e);toast('已新增');vAdmin()}
+function toggleHide(id){hiddenFx=hiddenFx.includes(id)?hiddenFx.filter(x=>x!==id):[...hiddenFx,id];store.set('hiddenFx',hiddenFx);vAdmin()}
+show('home');
+if(location.hash.startsWith('#fx='))openFx(location.hash.slice(4));
+</script>
+</body></html>

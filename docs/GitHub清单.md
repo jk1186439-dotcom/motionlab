@@ -1,0 +1,59 @@
+# GitHub 参考项目清单（API核实 2026-12-27）
+
+- [DavidHDev/react-bits](https://github.com/DavidHDev/react-bits) ★55166 · NOASSERTION · 更新2026-12-27 · The largest open-source library of animated, interactive, and customizable React & Next.js components for building standout web products and experiences. Built for humans and AI agents.
+- [magicuidesign/magicui](https://github.com/magicuidesign/magicui) ★24595 · MIT · 更新2026-12-27 · UI Library for Design Engineers. Animated components and effects you can copy and paste into your apps. Free. Open Source.
+- [motiondivision/motion](https://github.com/motiondivision/motion) ★37495 · MIT · 更新2026-12-27 · A modern animation library for React and JavaScript
+- [juliangarnier/anime](https://github.com/juliangarnier/anime) ★76571 · MIT · 更新2026-12-27 · JavaScript animation engine
+- [animate-css/animate.css](https://github.com/animate-css/animate.css) ★83174 · NOASSERTION · 更新2026-12-27 · 🍿 A cross-browser library of CSS animations. As easy to use as an easy thing.
+- [mrdoob/three.js](https://github.com/mrdoob/three.js) ★122925 · MIT · 更新2026-12-27 · JavaScript 3D Library.
+- [gskinner/flutter_animate](https://github.com/gskinner/flutter_animate) ★1123 · BSD-3-Clause · 更新2026-12-23 · Add beautiful animated effects & builders in Flutter, via an easy, highly customizable unified API.
+- [gskinnerTeam/flutter-wonderous-app](https://github.com/gskinnerTeam/flutter-wonderous-app) ★4523 · MIT · 更新2026-12-27 · A showcase app for the Flutter SDK. Wonderous will educate and entertain as you uncover information about some of the most famous structures in the world.
+- [software-mansion/react-native-reanimated](https://github.com/software-mansion/react-native-reanimated) ★11173 · MIT · 更新2026-12-27 · React Native's Animated library reimplemented
+- [dohooo/react-native-reanimated-carousel](https://github.com/dohooo/react-native-reanimated-carousel) ★3440 · MIT · 更新2026-12-24 · 🎠 A performant, customizable carousel for React Native, powered by Reanimated and Gesture Handler. Works on iOS, Android and Web.
+- [amosgyamfi/open-swiftui-animations](https://github.com/amosgyamfi/open-swiftui-animations) ★5715 · Unlicense · 更新2026-12-26 · You don't need an animation library to add a simple effect to your SwiftUI app. Create it yourself with SwiftUI. This repo inspires you to add helpful and expressive SwiftUI animations like loading/progress, looping, on-off, enter, exit, fade, spin, and background animations to your next project. The repo also contains tremendous spring animations.
+- [android/compose-samples](https://github.com/android/compose-samples) ★23617 · Apache-2.0 · 更新2026-12-27 · Official Jetpack Compose samples.
+- [wechat-miniprogram/awesome-skyline](https://github.com/wechat-miniprogram/awesome-skyline) ★199 · MIT · 更新2026-12-10 · 
+- [wechat-miniprogram/miniprogram-demo](https://github.com/wechat-miniprogram/miniprogram-demo) ★7278 · MIT · 更新2026-12-27 · 微信小程序组件 / API / 云开发示例
+- [Tencent/tdesign-miniprogram](https://github.com/Tencent/tdesign-miniprogram) ★1824 · MIT · 更新2026-12-26 · Wechat MiniProgram and Uniapp UI components lib for TDesign
+- [wechat-miniprogram/lottie-miniprogram](https://github.com/wechat-miniprogram/lottie-miniprogram) ★435 · MIT · 更新2026-12-21 · lottie for miniprogram
+- [wechat-miniprogram/threejs-miniprogram](https://github.com/wechat-miniprogram/threejs-miniprogram) ★804 · MIT · 更新2026-12-23 · WeChat MiniProgram adapted version of Three.js
+- [greensock/GSAP](https://github.com/greensock/GSAP) ★33147 · 许可证暂未获取 · 更新2026-12-27 · GSAP (GreenSock Animation Platform): high-performance JavaScript animation for anything JavaScript can touch. 100% free, including every plugin.
+- [airbnb/lottie-web](https://github.com/airbnb/lottie-web) ★33457 · MIT · 更新2026-12-27 · Render After Effects animations natively on Web, Android and iOS, and React Native. http://airbnb.io/lottie/
+- [shadcn-ui/ui](https://github.com/shadcn-ui/ui) ★131748 · MIT · 更新2026-12-27 · Composable, accessible components with thoughtful defaults. Build your own component library with code you can customize, extend, and make your own.
+- [radix-ui/primitives](https://github.com/radix-ui/primitives) ★19880 · MIT · 更新2026-12-26 · Radix Primitives is an open-source UI component library for building high-quality, accessible design systems and web apps. Maintained by @workos.
+- [ant-design/ant-design](https://github.com/ant-design/ant-design) ★100798 · MIT · 更新2026-12-27 · An enterprise-class UI design language and React UI library
+- [element-plus/element-plus](https://github.com/element-plus/element-plus) ★27912 · MIT · 更新2026-12-27 · 🎉 A Vue.js 3 UI Library made by Element team
+- [youzan/vant](https://github.com/youzan/vant) ★24428 · MIT · 更新2026-12-27 · A lightweight, customizable Vue UI library for mobile web apps.
+- [dcloudio/uni-app](https://github.com/dcloudio/uni-app) ★41712 · Apache-2.0 · 更新2026-12-27 · A cross-platform framework using Vue.js
+- [NervJS/taro](https://github.com/NervJS/taro) ★37781 · NOASSERTION · 更新2026-12-27 · 开放式跨端跨框架解决方案，支持使用 React/Vue 等框架来开发微信/京东/百度/支付宝/字节跳动/ QQ 小程序/H5/React Native 等应用。
+- [flutter/flutter](https://github.com/flutter/flutter) ★181877 · BSD-3-Clause · 更新2026-12-27 · Flutter makes it easy and fast to build beautiful apps for mobile and beyond
+- [react/react-native](https://github.com/react/react-native) ★127247 · MIT · 更新2026-12-27 · A framework for building native applications using React
+- [ionic-team/capacitor](https://github.com/ionic-team/capacitor) ★17374 · MIT · 更新2026-12-27 · Build cross-platform Native Progressive Web Apps for iOS, Android, and the Web ⚡️
+- [electron/electron](https://github.com/electron/electron) ★124679 · MIT · 更新2026-12-27 · :electron: Build cross-platform desktop apps with JavaScript, HTML, and CSS
+- [tauri-apps/tauri](https://github.com/tauri-apps/tauri) ★114292 · Apache-2.0 · 更新2026-12-27 · Build smaller, faster, and more secure desktop and mobile applications with a web frontend.
+- [vitejs/vite](https://github.com/vitejs/vite) ★85079 · MIT · 更新2026-12-27 · Next generation frontend tooling. It's fast!
+- [apache/echarts](https://github.com/apache/echarts) ★68056 · Apache-2.0 · 更新2026-12-27 · Apache ECharts is a powerful, interactive charting and data visualization library for browser
+- [d3/d3](https://github.com/d3/d3) ★114282 · ISC · 更新2026-12-27 · Bring data to life with SVG, Canvas and HTML. :bar_chart::chart_with_upwards_trend::tada:
+- [chartjs/Chart.js](https://github.com/chartjs/Chart.js) ★67925 · MIT · 更新2026-12-27 · Simple HTML5 Charts using the <canvas> tag
+- [nolimits4web/swiper](https://github.com/nolimits4web/swiper) ★41931 · MIT · 更新2026-12-27 · Most modern mobile touch slider with hardware accelerated transitions
+- [michalsnik/aos](https://github.com/michalsnik/aos) ★28052 · MIT · 更新2026-12-24 · Animate on scroll library
+- [IanLunn/Hover](https://github.com/IanLunn/Hover) ★29423 · NOASSERTION · 更新2026-12-27 · A collection of CSS3 powered hover effects to be applied to links, buttons, logos, SVG, featured images and so on. Easily apply to your own elements, modify or just use for inspiration. Available in CSS, Sass, and LESS.
+- [catdad/canvas-confetti](https://github.com/catdad/canvas-confetti) ★12894 · ISC · 更新2026-12-27 · 🎉 performant confetti animation in the browser
+- [mattboldt/typed.js](https://github.com/mattboldt/typed.js) ★16308 · NOASSERTION · 更新2026-12-27 · A JavaScript Typing Animation Library
+- [inorganik/countUp.js](https://github.com/inorganik/countUp.js) ★8143 · MIT · 更新2026-12-27 · Animates a numerical value by counting to it
+- [micku7zu/vanilla-tilt.js](https://github.com/micku7zu/vanilla-tilt.js) ★4014 · MIT · 更新2026-12-27 · A smooth 3D tilt javascript library.
+- [tsparticles/tsparticles](https://github.com/tsparticles/tsparticles) ★9199 · MIT · 更新2026-12-27 · tsParticles - Easily create highly customizable JavaScript particles effects, confetti explosions and fireworks animations and use them as animated backgrounds for your website. Ready to use components available for React.js, Vue.js (2.x and 3.x), Angular, Svelte, jQuery, Preact, Inferno, Solid, Riot and Web Components.
+- [maxwellito/vivus](https://github.com/maxwellito/vivus) ★15510 · MIT · 更新2026-12-26 · JavaScript library to make drawing animation on SVG
+- [rough-stuff/rough-notation](https://github.com/rough-stuff/rough-notation) ★9799 · MIT · 更新2026-12-25 · Create and animate hand-drawn annotations on a web page
+- [atomiks/tippyjs](https://github.com/atomiks/tippyjs) ★12215 · MIT · 更新2026-12-27 · Tooltip, popover, dropdown, and menu library
+- [nilbuild/driver.js](https://github.com/nilbuild/driver.js) ★27410 · MIT · 更新2026-12-27 · A lightweight, dependency-free JavaScript library for guiding user focus across the page.
+- [usablica/intro.js](https://github.com/usablica/intro.js) ★23464 · NOASSERTION · 更新2026-12-27 · Lightweight, user-friendly onboarding tour library
+- [shipshapecode/shepherd](https://github.com/shipshapecode/shepherd) ★13850 · NOASSERTION · 更新2026-12-27 · Guide your users through a tour of your app
+- [locomotivemtl/locomotive-scroll](https://github.com/locomotivemtl/locomotive-scroll) ★8912 · MIT · 更新2026-12-26 · 🛤 Detection of elements in viewport & smooth scrolling with parallax.
+- [tailwindlabs/tailwindcss](https://github.com/tailwindlabs/tailwindcss) ★99279 · MIT · 更新2026-12-27 · A utility-first CSS framework for rapid UI development.
+- [vuejs/core](https://github.com/vuejs/core) ★55555 · MIT · 更新2026-12-27 · 🖖 Vue.js is a progressive, incrementally-adoptable JavaScript framework for building UI on the web.
+- [react/react](https://github.com/react/react) ★251668 · MIT · 更新2026-12-27 · The library for web and native user interfaces.
+- [vercel/next.js](https://github.com/vercel/next.js) ★144119 · MIT · 更新2026-12-27 · The React Framework
+- [Tencent/tdesign-react](https://github.com/Tencent/tdesign-react) ★995 · MIT · 更新2026-12-27 · A React UI components lib for TDesign.
+- [arco-design/arco-design](https://github.com/arco-design/arco-design) ★5794 · MIT · 更新2026-12-27 · A comprehensive React UI components library based on Arco Design
+- [quasarframework/quasar](https://github.com/quasarframework/quasar) ★27200 · MIT · 更新2026-12-27 · Quasar Framework - Build high-performance VueJS user interfaces in record time
