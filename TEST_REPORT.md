@@ -31,3 +31,10 @@
 - 组合器HTML导出、ZIP打包（208字节测试包）、首页粒子核心、编辑器、实验室/GitHub/我的空间/工具/组合/效果/组件视图渲染均ok。
 - 本地HTTP curl 200（252KB）。
 - 未测：真实浏览器/手机真机/录屏（环境限制）；宽度320-1920为断点代码审查（≤430/≤900/桌面三档），非截图验证。
+
+## MotionLab 2.1 测试（2026-12-27）
+- 动效总数303（213+90），id与名称均303个无重复；分类：文字35/按钮34/卡片34/背景16/导航19/转场27/加载18/3D 16/宇宙22/科技23/流体22/AI 19/移动端18。
+- Node假DOM全量：303动效逐个渲染0失败；303个导出HTML逐个语法检查+含renderFx与效果id 0失败。
+- 新增效果导出独立执行抽查12个（pulsar/flame/attention/textcircle/btncharge/cardcompare/navpill/mobilerating/mobius/transpixel/loadbattery/agentsteps）均运行ok。
+- 搜索「星空粒子」top4仍为stars/plink/sphere/star3d，点赞粒子第5。
+- 未测：真实浏览器/手机真机（环境限制），为假DOM+断点代码审查结论。
