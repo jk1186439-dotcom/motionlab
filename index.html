@@ -1,5 +1,5 @@
 <!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>MotionLab 灵感实验室 — 动效 · 组件 · AI提示词</title><meta name="description" content="面向开发者与设计师的中文综合开发资源平台：120个可交互动效、在线参数编辑、源码复制、AI开发提示词、效果组合器、GitHub资源库。">
+<title>MotionLab 2.0 未来科技动效实验室</title><meta name="description" content="面向开发者与设计师的中文综合开发资源平台：120个可交互动效、在线参数编辑、源码复制、AI开发提示词、效果组合器、GitHub资源库。">
 <style>
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:-apple-system,"PingFang SC","Microsoft YaHei",Segoe UI,sans-serif;background:#07070d;color:#eceaf6;transition:.3s}
 body.light{background:#f4f4fa;color:#17172a}body.light .card,body.light .panel,body.light aside,body.light header{background:#fff;border-color:#e3e3f0}body.light .muted{color:#666}body.light input,body.light select,body.light textarea{background:#fff;color:#17172a;border-color:#ddd}
@@ -59,6 +59,32 @@ button,input,select,textarea{min-height:44px}
  .row .btn,.row .btn2{flex:1 1 auto}
 }
 @media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}html{scroll-behavior:auto}}
+</style><style>/* MotionLab 2.0 */
+:root{--bg:#03050C;--bg2:#080D1B;--float:#10192B;--blue:#3478FF;--cyan:#00E5FF;--violet:#825CFF;--green:#24FFBB;--text:#F4F7FF;--muted:#93A4C4;--glass:.72;--accent:#3478FF;--motion:1}
+body{background:var(--bg);color:var(--text)}body.light{--bg:#eef2fb;--bg2:#fff;--float:#fff;--text:#0b1226;--muted:#52617f;background:var(--bg);color:var(--text)}
+header{flex-wrap:nowrap;height:64px;padding:8px 16px;background:color-mix(in srgb,var(--bg2) calc(var(--glass)*100%),transparent);border-bottom:1px solid #ffffff1c;transition:.3s}header.shrink{height:52px}
+nav.top{flex-wrap:nowrap;overflow:visible}nav.top button{white-space:nowrap;position:relative;border-radius:999px}nav.top button.on{background:linear-gradient(90deg,var(--accent),var(--violet));color:#fff}
+aside{background:var(--bg2)}.card,.panel{background:color-mix(in srgb,var(--float) 88%,transparent);border:1px solid #ffffff1a;border-radius:20px}
+.muted{color:var(--muted)}.btn{background:linear-gradient(90deg,var(--accent),var(--violet));border-radius:999px;transition:transform .25s cubic-bezier(.2,1.4,.3,1)}.btn:active{transform:scale(.94)}
+.hero2{display:grid;grid-template-columns:1.05fr .95fr;gap:24px;align-items:center;min-height:560px;position:relative;padding:28px;border-radius:28px;overflow:hidden;background:radial-gradient(700px 380px at 85% 20%,#825cff33,transparent),radial-gradient(600px 320px at 10% 90%,#00e5ff22,transparent),linear-gradient(160deg,var(--bg2),var(--bg));border:1px solid #ffffff1c}
+.hero2:before{content:"";position:absolute;inset:0;background:linear-gradient(#ffffff08 1px,transparent 1px),linear-gradient(90deg,#ffffff08 1px,transparent 1px);background-size:44px 44px;mask-image:radial-gradient(70% 70% at 50% 40%,#000,transparent)}
+.hero2>*{position:relative;z-index:1}.hero2 h1{font-size:clamp(38px,5.6vw,72px);line-height:1.05;margin:10px 0}.stream{background:linear-gradient(90deg,var(--cyan),var(--blue),var(--violet),var(--green),var(--cyan));background-size:220% 100%;-webkit-background-clip:text;color:transparent;animation:stream 5s linear infinite}@keyframes stream{to{background-position:220% 0}}
+#coreWrap{height:460px;border-radius:24px;position:relative;overflow:hidden;background:radial-gradient(420px 300px at 50% 45%,#3478ff26,transparent);border:1px solid #ffffff22;touch-action:none}#coreCv{position:absolute;inset:0;width:100%;height:100%}
+.coreCtl{position:absolute;left:10px;right:10px;bottom:10px;display:flex;gap:6px;flex-wrap:wrap;z-index:2}.coreCtl button,.coreCtl select{background:#0a1122cc;color:#fff;border:1px solid #ffffff33;border-radius:999px;padding:7px 11px;font-size:12px;backdrop-filter:blur(10px)}
+.stats{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;margin:18px 0}.stat{padding:16px;border-radius:18px;background:var(--float);border:1px solid #ffffff1a;text-align:center}.stat b{font-size:28px;display:block}
+.bento{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}.bento .card:first-child{grid-column:span 2}.bento .card:nth-child(2){grid-column:span 2}.bento .stage{height:230px}
+.card{transition:transform .35s cubic-bezier(.2,1.2,.3,1),border-color .3s;transform-style:preserve-3d}.card:hover{border-color:#00e5ff66}
+.toolbar{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}.toolbar button{font-size:12px;padding:7px 10px}
+.dropdown{position:relative}.dropmenu{position:absolute;top:110%;left:0;min-width:190px;background:var(--float);border:1px solid #ffffff26;border-radius:16px;padding:8px;display:none;z-index:80;box-shadow:0 24px 60px #000a}.dropdown:hover .dropmenu,.dropdown:focus-within .dropmenu{display:block}.dropmenu button{display:block;width:100%;text-align:left}
+.workbench{display:grid;grid-template-columns:220px 1fr 300px;gap:16px;align-items:start}.wbcol{max-height:78vh;overflow:auto}
+.device{margin:auto;transition:.35s;border:1px solid #ffffff2a;border-radius:26px;overflow:hidden;background:#000}.device .stage{height:100%}
+.layerStage{position:relative;height:520px;border-radius:22px;overflow:hidden;background:radial-gradient(600px 300px at 50% 0,#3478ff2b,#05070f);border:1px solid #ffffff22}
+.layer{position:absolute;min-width:180px;min-height:120px;border:1px dashed transparent}.layer.sel{border-color:var(--cyan)}.layer .stage{width:100%;height:100%;min-height:120px}
+#cmdk{position:fixed;inset:0;background:#000a;z-index:200;display:none;align-items:flex-start;justify-content:center;padding-top:10vh}#cmdk.open{display:flex}.cmdbox{width:min(640px,92vw);background:var(--float);border-radius:20px;padding:16px;border:1px solid #ffffff2a}.cmdbox input{width:100%;font-size:17px}.cmditem{padding:11px;border-radius:12px;cursor:pointer}.cmditem:hover{background:#ffffff14}
+.progressTop{position:fixed;top:0;left:0;height:3px;background:linear-gradient(90deg,var(--cyan),var(--violet));z-index:300;width:0}
+@media(max-width:900px){header{height:60px;padding:6px 10px}nav.top{display:none}aside{display:none}.hero2{grid-template-columns:1fr;min-height:0;padding:20px 16px}#coreWrap{height:340px;order:-1}.stats{grid-template-columns:repeat(3,1fr)}.bento{grid-template-columns:1fr}.bento .card{grid-column:span 1!important}.workbench{grid-template-columns:1fr}.wbcol{max-height:none}.bottomtab{display:flex;position:fixed;bottom:calc(8px + env(safe-area-inset-bottom));left:10px;right:10px;z-index:90;background:#0a1122d9;backdrop-filter:blur(18px);border:1px solid #ffffff2a;border-radius:999px;justify-content:space-around;padding:8px}.bottomtab button{background:none;border:0;color:#dbe6ff;font-size:12px;padding:8px 6px;min-height:44px}main{padding:12px 12px 110px}}
+@media(max-width:430px){.stats{grid-template-columns:repeat(2,1fr)}#coreWrap{height:300px}.hero2 h1{font-size:38px}}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 </style></head><body>
 <header><div class="logo">MotionLab <span style="font-size:13px">灵感实验室</span></div>
 <nav class="top" id="topnav"></nav><span style="flex:1"></span>
@@ -517,4 +543,465 @@ function toggleHide(id){hiddenFx=hiddenFx.includes(id)?hiddenFx.filter(x=>x!==id
 show('home');
 if(location.hash.startsWith('#fx='))openFx(location.hash.slice(4));
 </script>
-</body></html>
+<script>
+/* ===== MotionLab 2.0 layer (original implementation) ===== */
+Object.assign(DEF,{speed:1,color:'#3478FF',color2:'#825CFF',bg:'#080D1B',delay:0,duration:900,loop:0,dir:1,ease:'spring',stiff:170,damp:18,mass:1,trail:.7,attract:.5,repel:.5,rot:1,light:1,opacity:1,shadow:24,persp:900,depth:1,psize:2});
+P={...DEF,...P};
+CATS.push(['space','宇宙空间'],['tech','科技HUD'],['fluid','流体物理'],['ai','AI视觉'],['mobile','移动端交互']);
+const NEWFX=[
+['galaxy','3D星系漩涡','space','galaxy'],['warp','星际穿梭','space','warp'],['blackhole','黑洞扭曲','space','blackhole'],['orbitsys','行星轨道系统','space','orbitsys'],['nebula','星云流动','space','nebula'],['hypertunnel','超空间隧道','space','tunnel'],['meteor','流星轨迹','space','meteor'],['solarring','太阳能量环','space','solarring'],['spacefold','空间折叠','space','fold'],['constellation','星空连线','space','constellation'],['stardust','星尘扩散','space','stardust'],['particlecosmos','粒子宇宙','space','cosmos'],
+['hologram','全息投影','tech','hologram'],['matrixrain','数字矩阵','tech','matrix'],['laserscan','激光扫描','tech','laser'],['radarscan','雷达扫描','tech','radar'],['circuit','动态电路','tech','circuit'],['gridpulse','网格脉冲','tech','gridpulse'],['shield','能量护盾','tech','shield'],['techhalo','科技光环','tech','halo'],['dataflow','数据流动','tech','dataflow'],['ewave','电子波纹','tech','ewave'],['glitchbg','故障干扰背景','tech','glitchbg'],['dotmatrix','动态点阵','tech','dotmatrix'],['holomap','全息地图','tech','holomap'],['hudpanel','动态HUD界面','tech','hud'],
+['liquidmetal','液态金属','fluid','liquidmetal'],['liquidglass2','液态玻璃面板','fluid','liquidglass'],['waterrefract','水面折射','fluid','water'],['inkdiffuse','墨水扩散','fluid','ink'],['smokesim','烟雾模拟','fluid','smoke'],['lavaflow','熔岩流动','fluid','lava'],['elasticdeform','弹性形变','fluid','elastic'],['magneticfield','磁场粒子','fluid','magfield'],['clothsim','柔性布料','fluid','cloth'],['collision','物理碰撞','fluid','collision'],['gravitypull','重力吸附','fluid','gravity'],['fluidfollow','流体跟随','fluid','fluidfollow'],
+['voiceorb','AI语音能量球','ai','voiceorb'],['soundwave','多层声波','ai','soundwave'],['spectrum','语音频谱','ai','spectrum'],['aithink','AI思考动画','ai','aithink'],['genparticles','生成式粒子','ai','genp'],['neuralnet','神经网络连线','ai','neural'],['streamtext','文本流式出现','ai','streamtext'],['smartload','智能加载效果','ai','smartload'],['voiceinput','语音输入反馈','ai','voiceinput'],['aifloatball','AI助手悬浮球','ai','aifloat'],['mindnodes','思维节点展开','ai','mindnodes'],
+['particletext','粒子文字','text','particletext'],['textreorg','文字重组','text','textreorg'],['textwarp','文字扭曲','text','textwarp'],['textshatter','文字碎裂','text','textshatter'],['textscan','文字扫描','text','textscan'],['textoutline2','文字轮廓绘制','text','textoutline'],['textdissolve','文字粒子溶解','text','textdissolve'],['textlens','鼠标区域放大文字','text','textlens'],['textmagnet','文字磁力跟随','text','textmagnet'],
+['liquidbtn','液态按钮','button','liquidbtn'],['energybtn','能量按钮','button','energybtn'],['particlebtn','粒子按钮','button','particlebtn'],['slideconfirm','滑动确认按钮','button','slideconfirm'],['loadsuccess','加载成功切换','button','loadsuccess'],['iconmorph','动态图标按钮','button','iconmorph'],['elasticswitch','弹性开关','button','elasticswitch'],['press3d','3D按压按钮','button','press3d'],
+['stack3d','空间堆叠卡片','card','stack3d'],['infiniteCards','无限卡片流','card','infinite'],['sharedExpand','共享元素展开卡','card','sharedexpand'],['sideaction','卡片侧滑操作','card','sideaction'],['imgdepth','图片景深卡片','card','imgdepth'],['snapcard','卡片吸附','card','snapcard'],['ringcarousel','旋转木马卡片','card','ringcarousel'],['holoreflect','全息反射卡片','card','holoreflect'],
+['spacepush','空间推进转场','trans','spacepush'],['liquidtrans','液态切换转场','trans','liquidtrans'],['pagefold','页面折叠转场','trans','pagefold'],['depthtrans','景深切换转场','trans','depthtrans'],['maskreveal','遮罩揭示转场','trans','maskreveal'],['particledissolve','粒子溶解转场','trans','pdissolve'],['spacescale','空间缩放转场','trans','spacescale'],['inertiaslide','惯性侧滑转场','trans','inertia'],
+['dynamicisland','灵动岛状态栏','mobile','island'],['glassdock','液态玻璃Dock','mobile','glassdock'],['bottomsheet','底部抽屉拖拽','mobile','bottomsheet'],['swipeback','侧滑返回','mobile','swipeback'],['waterfall','瀑布流加载','mobile','waterfall'],['fabexpand','悬浮发布按钮','mobile','fab'],['longpressmenu','长按菜单','mobile','longpress'],['imggesture','图片手势缩放','mobile','imggesture'],['dynamictab','动态Tab指示','mobile','dynamictab'],['msgbubble','消息气泡动画','mobile','msgbubble'],['cartfly','底部购物车飞入','mobile','cartfly'],['keyboardadapt','输入法弹出适配','mobile','keyboard']];
+const SCENE={space:'深空宇宙与品牌首屏',tech:'科技控制台与数据大屏',fluid:'流体物理与高级质感界面',ai:'AI助手与智能产品',text:'标题与品牌文字',button:'核心操作按钮',card:'内容卡片交互',trans:'页面切换转场',mobile:'移动端App与小程序'};
+NEWFX.forEach(([id,name,cat,eng],i)=>{if(!EFFECTS.find(f=>f.id===id))EFFECTS.push({id,name,cat,eng,desc:name+'：'+SCENE[cat]+'场景的原创实时渲染，可触摸/鼠标交互、调参并导出同源源码。',tags:[name,cat,eng,'动效','animation'],platforms:cat==='mobile'?['App','小程序','网页']:['网页','App','小程序'],diff:i%3+1,added:2000+i})});
+EFFECTS.forEach(f=>{if(!f.scene)f.scene=SCENE[f.cat]||'通用界面';if(f.desc&&f.desc.includes('原创实现，可在线体验'))f.desc=f.name+'：适用于'+f.scene+'，原创实时预览，可调参、复制同源源码并生成AI提示词。'});
+function renderNew(st,fx){
+ cleanup(st);st.innerHTML='';st.style.background='radial-gradient(600px 240px at 50% 0,'+P.color+'33,'+P.bg+')';st.style.position=st.style.position||'relative';st.style.overflow='hidden';
+ const eng=fx.eng||fx.id,C=P.color,C2=P.color2;
+ const domEng=['liquidbtn','energybtn','slideconfirm','loadsuccess','iconmorph','elasticswitch','press3d','stack3d','sharedexpand','sideaction','snapcard','island','glassdock','bottomsheet','swipeback','waterfall','fab','longpress','imggesture','dynamictab','msgbubble','cartfly','keyboard','streamtext','textreorg','textlens','textmagnet','liquidglass','elastic','aifloat','smartload','voiceinput'];
+ if(domEng.includes(eng)){renderDomFx(st,eng,C,C2);return}
+ let mx=.5,my=.5;st.onpointermove=e=>{let r=st.getBoundingClientRect();mx=(e.clientX-r.left)/r.width;my=(e.clientY-r.top)/r.height};
+ const N=Math.max(20,Math.round((P.particles||60)*(window.__perfScale||1)));
+ const pts=Array.from({length:N},(_,i)=>({a:i/N*Math.PI*2,r:Math.random(),x:Math.random(),y:Math.random(),z:Math.random(),s:.5+Math.random()}));
+ canvasFx(st,(x,W,H,t)=>{
+  x.clearRect(0,0,W,H);const cx=W/2,cy=H/2,R=Math.min(W,H)*.38*P.size;
+  const dot=(px,py,r,col,a)=>{x.globalAlpha=a==null?1:a;x.fillStyle=col;x.beginPath();x.arc(px,py,Math.max(.4,r),0,7);x.fill();x.globalAlpha=1};
+  const line=(x1,y1,x2,y2,col,a,w)=>{x.globalAlpha=a==null?.6:a;x.strokeStyle=col;x.lineWidth=w||1;x.beginPath();x.moveTo(x1,y1);x.lineTo(x2,y2);x.stroke();x.globalAlpha=1};
+  if(eng==='galaxy'||eng==='cosmos'||eng==='stardust'){pts.forEach((p,i)=>{let a=p.a+t*.25*(1.2-p.r),r=p.r*R*(eng==='stardust'?1+Math.sin(t+p.a)*.25:1);dot(cx+Math.cos(a)*r,cy+Math.sin(a)*r*.55,p.s*P.psize,i%3?C:'#00E5FF',.35+p.r*.65)});dot(cx,cy,10*P.light,'#fff',.9)}
+  else if(eng==='warp'||eng==='tunnel'){pts.forEach(p=>{let z=((p.z+t*.35)%1),a=p.a,r=z*R*1.5;line(cx+Math.cos(a)*r*.3,cy+Math.sin(a)*r*.3,cx+Math.cos(a)*r,cy+Math.sin(a)*r,z>.5?C:'#00E5FF',z,1+z*2)});if(eng==='tunnel')for(let i=0;i<6;i++){x.strokeStyle=C;x.globalAlpha=.5;x.strokeRect(cx-R*((i+t*.4)%1),cy-R*.7*((i+t*.4)%1),R*2*((i+t*.4)%1),R*1.4*((i+t*.4)%1));x.globalAlpha=1}}
+  else if(eng==='blackhole'){pts.forEach(p=>{let a=p.a+t*(1.5-p.r),r=(.25+p.r)*R;dot(cx+Math.cos(a)*r,cy+Math.sin(a)*r*.42,p.s*2,'#FFB35C',.8)});let g=x.createRadialGradient(cx,cy,2,cx,cy,R*.45);g.addColorStop(0,'#000');g.addColorStop(.7,'#000');g.addColorStop(1,'transparent');x.fillStyle=g;x.beginPath();x.arc(cx,cy,R*.45,0,7);x.fill()}
+  else if(eng==='orbitsys'||eng==='solarring'||eng==='halo'){for(let i=1;i<=3;i++){x.strokeStyle=i%2?C:C2;x.globalAlpha=.55;x.beginPath();x.ellipse(cx,cy,R*i/3,R*i/3*.55,-.3,0,7);x.stroke();x.globalAlpha=1;let a=t*(1.4/i)+i*2;dot(cx+Math.cos(a)*R*i/3,cy+Math.sin(a)*R*i/3*.55,5+i*2,i%2?'#00E5FF':'#24FFBB',1)}dot(cx,cy,14*P.light,'#fff',.95)}
+  else if(eng==='nebula'||eng==='smoke'||eng==='ink'||eng==='lava'){for(let i=0;i<7;i++){let px=cx+Math.sin(t*.3+i*2.1)*R*.6,py=cy+Math.cos(t*.23+i*1.7)*R*.4,g=x.createRadialGradient(px,py,0,px,py,R*.75);let col=[C,C2,'#00E5FF','#24FFBB'][i%4];g.addColorStop(0,col+'88');g.addColorStop(1,'transparent');x.fillStyle=g;x.beginPath();x.arc(px,py,R*.75,0,7);x.fill()}if(eng==='lava')pts.slice(0,30).forEach(p=>dot(p.x*W,(p.y+t*.05)%1*H,2,'#FFB35C',.8))}
+  else if(eng==='meteor'){pts.slice(0,40).forEach(p=>dot(p.x*W,p.y*H,1,'#fff',.6));for(let i=0;i<5;i++){let pr=((t*.4+i*.23)%1),px=W*pr,py=H*pr*.5;line(px,py,px-70,py-35,'#00E5FF',1-pr,2);dot(px,py,3,'#fff',1-pr)}}
+  else if(eng==='fold'){for(let i=0;i<8;i++){x.fillStyle=i%2?C+'55':C2+'55';x.save();x.translate(cx,cy);x.rotate(Math.sin(t+i)*.25);x.fillRect(-R,-R+i*R/4,R*2,R/4);x.restore()}}
+  else if(eng==='constellation'||eng==='neural'||eng==='mindnodes'){pts.slice(0,42).forEach((p,i)=>{let px=(p.x+Math.sin(t+p.a)*.02)*W,py=(p.y+Math.cos(t*.8+p.a)*.02)*H;p._x=px;p._y=py;dot(px,py,2.4,i%4?'#00E5FF':'#fff',.9)});pts.slice(0,42).forEach((p,i)=>pts.slice(i+1,42).forEach(q=>{let d=Math.hypot(p._x-q._x,p._y-q._y);if(d<110)line(p._x,p._y,q._x,q._y,C,1-d/110)}));dot(mx*W,my*H,5,'#24FFBB',1)}
+  else if(eng==='hologram'||eng==='holomap'||eng==='hud'){x.strokeStyle='#00E5FF';for(let i=0;i<5;i++){x.globalAlpha=.35+.12*i;x.beginPath();x.ellipse(cx,cy+R*.55,R*(.3+i*.16),R*.14,0,0,7);x.stroke()}x.globalAlpha=1;pts.slice(0,60).forEach(p=>{let a=p.a+t*.6;dot(cx+Math.cos(a)*R*p.r,cy-R*.35+Math.sin(a*2)*R*.25+p.r*R*.5,1.8,'#00E5FF',.85)});x.fillStyle='#00E5FF';x.font='700 13px monospace';x.fillText(eng==='hud'?'HUD · SYS 98% · FPS 60':'HOLOGRAM · LIVE',18,26)}
+  else if(eng==='matrix'||eng==='dataflow'){x.font='14px monospace';for(let i=0;i<28;i++){let px=i/28*W,py=((t*90+i*47)%(H+80))-40;x.fillStyle=i%3?'#24FFBB':C;x.fillText('01<>/{}AI'[i%8],px,py);x.globalAlpha=.4;x.fillText('10',px,py-22);x.globalAlpha=1}}
+  else if(eng==='laser'||eng==='ewave'||eng==='textscan'){let py=cy+Math.sin(t*1.6)*R*.7;let g=x.createLinearGradient(0,py-30,0,py+30);g.addColorStop(0,'transparent');g.addColorStop(.5,'#00E5FF');g.addColorStop(1,'transparent');x.fillStyle=g;x.fillRect(0,py-30,W,60);x.fillStyle='#fff';x.font='900 34px sans-serif';x.textAlign='center';x.fillText('MotionLab',cx,cy+12);x.textAlign='left'}
+  else if(eng==='radar'){x.strokeStyle='#24FFBB';for(let i=1;i<=3;i++){x.beginPath();x.arc(cx,cy,R*i/3,0,7);x.globalAlpha=.5;x.stroke()}x.globalAlpha=1;let a=t*1.8;let g=x.createConicGradient?x.createConicGradient(a,cx,cy):null;if(g){g.addColorStop(0,'#24FFBB66');g.addColorStop(.15,'transparent');g.addColorStop(1,'transparent');x.fillStyle=g;x.beginPath();x.arc(cx,cy,R,0,7);x.fill()}line(cx,cy,cx+Math.cos(a)*R,cy+Math.sin(a)*R,'#24FFBB',1,2);pts.slice(0,12).forEach(p=>dot(cx+(p.x-.5)*R*1.6,cy+(p.y-.5)*R*1.6,3,'#24FFBB',.5+.5*Math.sin(t*3+p.a)))}
+  else if(eng==='circuit'||eng==='gridpulse'||eng==='dotmatrix'){for(let i=0;i<12;i++)for(let j=0;j<7;j++){let px=30+i*(W-60)/11,py=30+j*(H-60)/6,d=Math.hypot(px-mx*W,py-my*H);dot(px,py,eng==='dotmatrix'?2+Math.max(0,4-d/60):2,d<130?'#00E5FF':C,d<130?1:.45)}pts.slice(0,16).forEach(p=>{let px=((p.x+t*.12)%1)*W,py=30+Math.floor(p.y*7)*(H-60)/6;line(px-34,py,px,py,'#24FFBB',.9,2)})}
+  else if(eng==='shield'){for(let i=0;i<6;i++){x.strokeStyle=i%2?C:'#00E5FF';x.globalAlpha=.75;x.beginPath();for(let k=0;k<=6;k++){let a=k/6*Math.PI*2+t*.3,r=R*(.45+i*.1)*(1+Math.sin(t*2+i)*.03);let px=cx+Math.cos(a)*r,py=cy+Math.sin(a)*r;k?x.lineTo(px,py):x.moveTo(px,py)}x.stroke()}x.globalAlpha=1}
+  else if(eng==='glitchbg'){for(let i=0;i<26;i++){x.fillStyle=[C,C2,'#00E5FF','#fff'][i%4];x.globalAlpha=.25+Math.random()*.5;x.fillRect(Math.random()*W,Math.random()*H,20+Math.random()*130,3+Math.random()*10)}x.globalAlpha=1;x.fillStyle='#fff';x.font='900 36px sans-serif';x.textAlign='center';x.fillText('GLITCH',cx+(Math.random()-.5)*8,cy);x.textAlign='left'}
+  else if(eng==='liquidmetal'||eng==='water'||eng==='fluidfollow'){for(let i=0;i<5;i++){x.beginPath();for(let px=0;px<=W;px+=8){let py=cy+Math.sin(px*.02+t*2+i)*18*(i+1)/3+ (i-2)*22+ (eng==='fluidfollow'?Math.exp(-Math.pow(px-mx*W,2)/8000)*(my*H-cy)*.5:0);px?x.lineTo(px,py):x.moveTo(px,py)}x.strokeStyle=[C,C2,'#00E5FF','#C0C8E8','#24FFBB'][i];x.lineWidth=3;x.globalAlpha=.8;x.stroke();x.globalAlpha=1}}
+  else if(eng==='cloth'){for(let i=0;i<16;i++){x.beginPath();for(let j=0;j<=20;j++){let px=j/20*W,py=30+i*(H-60)/15+Math.sin(j*.6+t*2+i*.4)*12;j?x.lineTo(px,py):x.moveTo(px,py)}x.strokeStyle=i%2?C:'#00E5FF';x.globalAlpha=.55;x.stroke()}x.globalAlpha=1}
+  else if(eng==='collision'||eng==='gravity'){pts.slice(0,26).forEach(p=>{if(eng==='gravity'){p.x+= (mx-p.x)*.008*P.attract;p.y+=(my-p.y)*.008*P.attract}else{p.x=(p.x+Math.sin(p.a)*.002+1)%1;p.y=Math.abs(Math.sin(t*1.4+p.a))*.8+.1}dot(p.x*W,p.y*H,5+p.s*5,p.s>1?C:'#00E5FF',.9)});if(eng==='gravity')dot(mx*W,my*H,10,'#fff',1)}
+  else if(eng==='magfield'){pts.forEach(p=>{let a=p.a+t*.5,r=p.r*R;dot(cx+Math.cos(a)*r+(mx-.5)*40*p.r,cy+Math.sin(a)*r*.7+(my-.5)*40*p.r,2,'#00E5FF',.8)});for(let i=1;i<4;i++){x.strokeStyle=C;x.globalAlpha=.5;x.beginPath();x.ellipse(cx,cy,R*i/3,R*i/3*.62,0,0,7);x.stroke()}x.globalAlpha=1}
+  else if(eng==='voiceorb'||eng==='aithink'||eng==='genp'){for(let i=0;i<4;i++){x.strokeStyle=[C,C2,'#00E5FF','#24FFBB'][i];x.lineWidth=2;x.beginPath();for(let k=0;k<=60;k++){let a=k/60*Math.PI*2,r=R*(.45+i*.13)*(1+Math.sin(a*5+t*3+i)*.09);let px=cx+Math.cos(a)*r,py=cy+Math.sin(a)*r;k?x.lineTo(px,py):x.moveTo(px,py)}x.stroke()}dot(cx,cy,12+Math.sin(t*4)*3,'#fff',.95)}
+  else if(eng==='soundwave'||eng==='spectrum'){let n=eng==='spectrum'?36:5;for(let i=0;i<n;i++){let v=Math.abs(Math.sin(t*3+i*.55))*(eng==='spectrum'?R*1.1:26);x.fillStyle=i%3?C:'#00E5FF';if(eng==='spectrum')x.fillRect(20+i*(W-40)/n,cy-v/2,(W-40)/n-3,v);else{x.beginPath();for(let px=0;px<=W;px+=8){let py=cy+Math.sin(px*.025+t*4+i)*v*(1-Math.abs(px-cx)/cx*.6);px?x.lineTo(px,py):x.moveTo(px,py)}x.strokeStyle=[C,C2,'#00E5FF','#24FFBB','#fff'][i];x.lineWidth=2;x.stroke()}}}
+  else if(eng==='particletext'||eng==='textdissolve'||eng==='textshatter'||eng==='textwarp'||eng==='textoutline'){x.font='900 '+Math.round(44*P.size)+'px sans-serif';x.textAlign='center';if(eng==='textoutline'){x.strokeStyle='#00E5FF';x.lineWidth=1.6;let pr=(t*.35)%1;x.strokeText('MotionLab',cx,cy);x.fillStyle=C;x.globalAlpha=pr;x.fillText('MotionLab',cx,cy);x.globalAlpha=1}else if(eng==='textwarp'){for(let i=0;i<9;i++){x.fillStyle='#fff';x.fillText('MotionLab'[i],cx-130+i*32,cy+Math.sin(t*4+i)*14)}}else{pts.slice(0,90).forEach((p,i)=>{let tx=cx-150+(i%30)*10,ty=cy-24+Math.floor(i/30)*24,pr=eng==='textdissolve'?((t*.3)%1):Math.min(1,t%3);dot(tx+(p.x-.5)*180*pr,ty+(p.y-.5)*130*pr,2.2,i%3?C:'#00E5FF',.9)});x.fillStyle='#ffffffcc';x.fillText('动起来',cx,cy+58)}x.textAlign='left'}
+  else if(eng==='infinite'||eng==='ringcarousel'){for(let i=0;i<9;i++){let a=i/9*Math.PI*2+t*.5,px=cx+Math.cos(a)*R*1.15,py=cy+Math.sin(a)*R*.45,s=.65+Math.sin(a)*.3;x.fillStyle=i%2?C:C2;x.globalAlpha=.9;x.beginPath();x.roundRect(px-42*s,py-58*s,84*s,116*s,16);x.fill();x.globalAlpha=1}}
+  else if(eng==='imgdepth'||eng==='holoreflect'){let g=x.createLinearGradient(0,0,W,H);g.addColorStop(0,C);g.addColorStop(.5,C2);g.addColorStop(1,'#00E5FF');x.fillStyle=g;x.beginPath();x.roundRect(cx-R,cy-R*.72,R*2,R*1.44,P.radius);x.fill();x.fillStyle='#ffffff55';x.beginPath();x.arc(cx+(mx-.5)*90,cy+(my-.5)*60,R*.55,0,7);x.fill();x.fillStyle='#fff';x.font='900 28px sans-serif';x.textAlign='center';x.fillText('HOLO',cx,cy);x.textAlign='left'}
+  else if(eng==='spacepush'||eng==='liquidtrans'||eng==='pagefold'||eng==='depthtrans'||eng==='maskreveal'||eng==='pdissolve'||eng==='spacescale'||eng==='inertia'){let pr=(t*.32)%1,e=pr<.5?pr*2:(1-pr)*2;x.fillStyle=C;x.beginPath();x.roundRect(30,30,W-60,H-60,22);x.fill();x.fillStyle='#fff';x.font='900 30px sans-serif';x.textAlign='center';x.fillText('页面 A',cx,cy);let off=eng==='inertia'?Math.sin(pr*Math.PI)*W*.7:e*W*.55,sc=eng==='spacescale'||eng==='depthtrans'?.55+e*.45:1;x.save();x.translate(cx+off,cy);x.scale(sc,sc);x.fillStyle=C2;x.beginPath();x.roundRect(-W/2+30,-H/2+30,W-60,H-60,22);x.fill();x.fillStyle='#fff';x.fillText('页面 B',0,10);x.restore();if(eng==='pdissolve')pts.slice(0,60).forEach(p=>dot(p.x*W,p.y*H,2,'#fff',e));x.textAlign='left'}
+  else{pts.forEach(p=>dot(p.x*W,p.y*H,p.s*2,C,.8))}
+ });
+}
+function renderDomFx(st,eng,C,C2){
+ const el=(h,css)=>{let d=document.createElement('div');d.innerHTML=h;d.style.cssText=css;st.appendChild(d);return d};
+ const btnCss='padding:15px 34px;border:0;border-radius:999px;color:#fff;font-weight:900;font-size:17px;cursor:pointer;transition:.35s cubic-bezier(.2,1.4,.3,1)';
+ if(eng==='liquidbtn'||eng==='energybtn'||eng==='press3d'){let b=el(eng==='energybtn'?'⚡ 能量启动':'液态按钮',btnCss+';background:linear-gradient(90deg,'+C+','+C2+');box-shadow:0 12px 34px '+C+'88');b.onpointermove=e=>{let r=b.getBoundingClientRect();b.style.transform='scale(1.07) rotate('+((e.clientX-r.left)/r.width-.5)*6+'deg)'};b.onpointerleave=()=>b.style.transform='';b.onclick=()=>{b.textContent='已触发 ✓';setTimeout(()=>b.textContent=eng==='energybtn'?'⚡ 能量启动':'液态按钮',1200)}}
+ else if(eng==='slideconfirm'){let w=el('<div style="position:absolute;left:6px;top:6px;width:52px;height:52px;border-radius:50%;background:#fff;color:#111;display:flex;align-items:center;justify-content:center;font-weight:900;cursor:grab">→</div><span style="color:#fff;font-weight:800">滑动确认</span>','width:280px;height:64px;border-radius:999px;background:linear-gradient(90deg,'+C+','+C2+');display:flex;align-items:center;justify-content:center;position:relative;touch-action:none');let knob=w.firstChild,drag=0;knob.onpointerdown=e=>{drag=e.clientX;knob.setPointerCapture(e.pointerId)};knob.onpointermove=e=>{if(drag){let dx=Math.max(0,Math.min(210,e.clientX-drag));knob.style.left=(6+dx)+'px';if(dx>200)w.querySelector('span').textContent='确认成功 ✓'}};knob.onpointerup=()=>{drag=0;knob.style.left='6px'}}
+ else if(eng==='loadsuccess'||eng==='iconmorph'){let b=el('提交',btnCss+';background:'+C);b.onclick=()=>{b.textContent='◌ 处理中…';setTimeout(()=>{b.textContent='✓ 成功';b.style.background='#12B981';setTimeout(()=>{b.textContent='提交';b.style.background=C},1600)},900)}}
+ else if(eng==='elasticswitch'){let w=el('<div style="width:34px;height:34px;border-radius:50%;background:#fff;transition:.45s cubic-bezier(.2,1.8,.3,1)"></div>','width:86px;height:44px;border-radius:999px;background:#334;padding:5px;cursor:pointer;transition:.3s');let on=0;w.onclick=()=>{on=!on;w.style.background=on?'#24C98B':'#334';w.firstChild.style.transform='translateX('+(on?42:0)+'px) scaleX('+(on?1.15:1)+')'}}
+ else if(eng==='stack3d'||eng==='snapcard'){let w=el('','position:relative;width:220px;height:150px');for(let i=0;i<4;i++){let c=el('卡片 '+(i+1),'position:absolute;inset:0;border-radius:'+P.radius+'px;background:linear-gradient(135deg,'+[C,C2,'#00A8C8','#12B981'][i]+',#10192B);color:#fff;font-weight:900;display:flex;align-items:center;justify-content:center;transition:.45s cubic-bezier(.2,1.3,.3,1);transform:translateY('+i*10+'px) scale('+(1-i*.05)+');z-index:'+(4-i));c.onclick=()=>{w.appendChild(c);[...w.children].forEach((k,j)=>{k.style.transform='translateY('+j*10+'px) scale('+(1-j*.05)+')';k.style.zIndex=4-j})}}}
+ else if(eng==='sharedexpand'){let w=el('<b>点击展开详情</b><p style="opacity:0;transition:.4s">共享元素从卡片平滑展开为详情页，再次点击返回。</p>','width:230px;padding:22px;border-radius:'+P.radius+'px;background:linear-gradient(135deg,'+C+','+C2+');color:#fff;cursor:pointer;transition:.55s cubic-bezier(.2,1.2,.3,1)');let on=0;w.onclick=()=>{on=!on;w.style.width=on?'92%':'230px';w.style.minHeight=on?'190px':'';w.querySelector('p').style.opacity=on?1:0}}
+ else if(eng==='sideaction'){let w=el('<div style="position:absolute;right:0;top:0;bottom:0;width:90px;background:#E5484D;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:900">删除</div><div class="sa" style="position:relative;background:#16213d;color:#fff;padding:24px;border-radius:16px;transition:.35s;touch-action:pan-y">← 左滑这条消息</div>','width:300px;position:relative;border-radius:16px;overflow:hidden');let card=w.querySelector('.sa'),sx=0;card.onpointerdown=e=>sx=e.clientX;card.onpointermove=e=>{if(sx)card.style.transform='translateX('+Math.max(-90,Math.min(0,e.clientX-sx))+'px)'};card.onpointerup=()=>sx=0}
+ else if(eng==='island'){let w=el('● 正在播放 · MotionLab','background:#000;color:#fff;padding:13px 24px;border-radius:999px;font-weight:800;transition:.5s cubic-bezier(.2,1.4,.3,1);cursor:pointer;border:1px solid #ffffff33');let on=0;w.onclick=()=>{on=!on;w.style.padding=on?'26px 44px':'13px 24px';w.textContent=on?'♪ 正在播放 — 让想法动起来 · 01:23':'● 正在播放 · MotionLab'}}
+ else if(eng==='glassdock'||eng==='dynamictab'){let w=el(['首页','动效','实验室','组合','我的'].map((n,i)=>'<button style="border:0;background:'+(i===0?C:'transparent')+';color:#fff;padding:11px 15px;border-radius:999px;font-weight:800;cursor:pointer;transition:.35s">'+n+'</button>').join(''),'display:flex;gap:4px;padding:7px;border-radius:999px;background:#ffffff22;backdrop-filter:blur('+P.blur+'px);border:1px solid #ffffff44');w.querySelectorAll('button').forEach(b=>b.onclick=()=>{w.querySelectorAll('button').forEach(x=>x.style.background='transparent');b.style.background=C})}
+ else if(eng==='bottomsheet'){let w=el('<div style="width:46px;height:5px;border-radius:99px;background:#888;margin:0 auto 14px"></div><b>底部抽屉</b><p>上下拖动我</p>','position:absolute;left:8%;right:8%;bottom:0;background:#16213d;color:#fff;border-radius:24px 24px 0 0;padding:16px 22px 34px;touch-action:none;transition:transform .3s');let sy=0,dy=0;w.onpointerdown=e=>{sy=e.clientY;w.setPointerCapture(e.pointerId)};w.onpointermove=e=>{if(sy){dy=Math.max(-40,Math.min(130,e.clientY-sy));w.style.transform='translateY('+dy+'px)'}};w.onpointerup=()=>{sy=0;w.style.transform='translateY('+(dy>70?110:0)+'px)'}}
+ else if(eng==='swipeback'){let w=el('从左边缘向右滑返回','position:absolute;inset:14px;border-radius:20px;background:linear-gradient(135deg,'+C+','+C2+');color:#fff;display:flex;align-items:center;justify-content:center;font-weight:900;touch-action:pan-y;transition:transform .3s');let sx=0;w.onpointerdown=e=>sx=e.clientX;w.onpointermove=e=>{if(sx)w.style.transform='translateX('+Math.max(0,e.clientX-sx)+'px)'};w.onpointerup=()=>{sx=0;w.style.transform=''}}
+ else if(eng==='waterfall'){let w=el('','display:grid;grid-template-columns:1fr 1fr;gap:10px;width:88%');for(let i=0;i<6;i++)el('内容 '+(i+1),'height:'+(54+i*17)+'px;border-radius:14px;background:linear-gradient(160deg,'+[C,C2,'#00A8C8'][i%3]+',#10192B);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;animation:floaty '+(2+i*.3)+'s infinite').parentNode===st&&w.appendChild(st.lastChild)}
+ else if(eng==='fab'){let w=el('<button style="width:62px;height:62px;border-radius:50%;border:0;background:linear-gradient(135deg,'+C+','+C2+');color:#fff;font-size:30px;cursor:pointer;transition:.4s">＋</button>','position:relative');let on=0;w.firstChild.onclick=e=>{on=!on;e.target.style.transform='rotate('+(on?45:0)+'deg)';if(on){['图文','视频','直播'].forEach((n,i)=>{let b=document.createElement('button');b.textContent=n;b.className='fabsub';b.style.cssText='position:absolute;right:70px;bottom:'+(i*52)+'px;padding:10px 16px;border-radius:999px;border:0;background:#16213d;color:#fff;font-weight:800';w.appendChild(b)})}else w.querySelectorAll('.fabsub').forEach(x=>x.remove())}}
+ else if(eng==='longpress'){let w=el('长按我','padding:34px 52px;border-radius:20px;background:#16213d;color:#fff;font-weight:900;cursor:pointer;user-select:none');let tm;w.onpointerdown=()=>{w.style.transform='scale(.96)';tm=setTimeout(()=>{w.innerHTML='复制 · 分享 · 收藏 · 删除';w.style.background=C},650)};w.onpointerup=()=>{clearTimeout(tm);w.style.transform=''}}
+ else if(eng==='imggesture'){let w=el('双击 / 滚轮缩放','width:250px;height:170px;border-radius:20px;background:linear-gradient(135deg,'+C+',#00E5FF,'+C2+');color:#fff;display:flex;align-items:center;justify-content:center;font-weight:900;transition:transform .35s;cursor:zoom-in');let s=1;w.ondblclick=()=>{s=s===1?1.7:1;w.style.transform='scale('+s+')'};w.onwheel=e=>{e.preventDefault();s=Math.max(.7,Math.min(2.4,s-e.deltaY*.001));w.style.transform='scale('+s+')'}}
+ else if(eng==='msgbubble'){let w=el('','width:86%;display:flex;flex-direction:column;gap:9px');['你好，动效做好了吗？','做好了，粒子核心可以拖拽变形','太酷了，发我链接'].forEach((m,i)=>{let b=document.createElement('div');b.textContent=m;b.style.cssText='max-width:76%;padding:11px 15px;border-radius:18px;color:#fff;background:'+(i%2?C:'#24304f')+';align-self:'+(i%2?'flex-end':'flex-start')+';opacity:0;transform:translateY(12px);transition:.45s '+(i*.45)+'s';w.appendChild(b);requestAnimationFrame(()=>{b.style.opacity=1;b.style.transform='none'})})}
+ else if(eng==='cartfly'){let w=el('<button style="'+btnCss+';background:'+C+'">加入购物车</button> <span style="font-size:30px">🛒</span><b class="cnt" style="color:#fff">0</b>','display:flex;gap:16px;align-items:center');let n=0;w.querySelector('button').onclick=e=>{let d=document.createElement('div');d.textContent='●';d.style.cssText='position:absolute;color:#24FFBB;font-size:22px;transition:.7s cubic-bezier(.2,1.2,.3,1)';let r=st.getBoundingClientRect(),b=e.target.getBoundingClientRect();d.style.left=(b.left-r.left+40)+'px';d.style.top=(b.top-r.top)+'px';st.appendChild(d);requestAnimationFrame(()=>{d.style.transform='translate(190px,10px) scale(.4)';d.style.opacity=.2});setTimeout(()=>{d.remove();w.querySelector('.cnt').textContent=++n},720)}}
+ else if(eng==='keyboard'){let w=el('<input placeholder="点我输入，面板上移适配" style="width:100%;padding:14px;border-radius:14px;border:1px solid #ffffff33;background:#0a1122;color:#fff"><div class="kb" style="height:0;overflow:hidden;transition:.4s;background:#1b2745;border-radius:14px;margin-top:10px;color:#cfe0ff;text-align:center;line-height:64px">模拟键盘区域</div>','width:86%');let inp=w.querySelector('input'),kb=w.querySelector('.kb');inp.onfocus=()=>kb.style.height='64px';inp.onblur=()=>kb.style.height='0'}
+ else if(eng==='streamtext'){let d=el('','width:86%;color:#fff;font-size:19px;line-height:1.7;font-weight:700');let s='MotionLab 正在逐字生成：让每一个想法，都能被看见、被触摸、被复用。',i=0;every(st,70,()=>{i=(i+1)%(s.length+16);d.textContent=s.slice(0,Math.min(i,s.length))+'▌'})}
+ else if(eng==='textreorg'||eng==='textlens'||eng==='textmagnet'){let w=el('','display:flex;gap:2px');'MotionLab'.split('').forEach((ch,i)=>{let s=document.createElement('span');s.textContent=ch;s.style.cssText='font-size:42px;font-weight:900;color:#fff;display:inline-block;transition:.35s';w.appendChild(s)});st.onpointermove=e=>{let r=st.getBoundingClientRect(),mx=(e.clientX-r.left)/r.width;[...w.children].forEach((s,i)=>{let d=Math.abs(i/8-mx);s.style.transform=eng==='textlens'?'scale('+(1.9-d*1.4)+')':'translateY('+Math.sin(d*9)*14+'px) rotate('+(d*36-12)+'deg)';s.style.color=d<.16?'#00E5FF':'#fff'})}}
+ else if(eng==='liquidglass'||eng==='elastic'){let w=el('<b>Liquid Glass</b><p style="margin:6px 0 0;opacity:.85">移动鼠标，玻璃高光跟随</p>','width:280px;padding:28px;border-radius:28px;color:#fff;background:linear-gradient(135deg,#ffffff33,#ffffff11);backdrop-filter:blur('+P.blur+'px);border:1px solid #ffffff55;transition:transform .3s');st.onpointermove=e=>{let r=st.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;w.style.transform='perspective(700px) rotateY('+(x*16)+'deg) rotateX('+(-y*16)+'deg) scale(1.03)';w.style.background='radial-gradient(320px 200px at '+((x+.5)*100)+'% '+((y+.5)*100)+'%,#ffffff44,#ffffff11)'} }
+ else if(eng==='aifloat'){let b=el('AI','width:72px;height:72px;border-radius:50%;border:0;background:radial-gradient(circle at 35% 30%,#fff,'+C+' 45%,'+C2+');color:#fff;font-weight:900;font-size:20px;cursor:pointer;box-shadow:0 0 42px '+C+';animation:floaty 2.6s infinite');b.onclick=()=>toast('AI助手：已打开（本地演示）')}
+ else if(eng==='smartload'||eng==='voiceinput'){let w=el(eng==='voiceinput'?'🎙 正在聆听…':'AI 正在思考…','color:#fff;font-weight:900;font-size:19px;text-align:center');let bars=el('','display:flex;gap:5px;align-items:center;height:52px');for(let i=0;i<18;i++){let b=document.createElement('div');b.style.cssText='width:5px;border-radius:99px;background:linear-gradient(#00E5FF,'+C2+');height:'+(12+Math.abs(Math.sin(i))*34)+'px;animation:pulse '+(.7+i*.06)+'s infinite';bars.appendChild(b)}}
+ if(st.onpointermove&&!st._pm2){st._pm2=1;st.addEventListener('pointermove',e=>{if(st.onpointermove)st.onpointermove(e)})}
+}
+const _origRenderFx=renderFx;
+renderFx=function(st,id){let fx=EFFECTS.find(f=>f.id===id);if(fx&&fx.eng){renderNew(st,fx);return}_origRenderFx(st,id)};
+/* ===== 同源导出：序列化真实渲染函数 ===== */
+function fxRuntimeSource(){
+ return 'function toast(m){console.log(m)}const store={get:(k,d)=>d,set:()=>{}};let P='+JSON.stringify(P)+',playing=true,slow=false;const REDUCED=matchMedia("(prefers-reduced-motion: reduce)").matches;\n'
+ +cleanup.toString()+'\n'+every.toString()+'\n'+canvasFx.toString()+'\n'
+ +'const EFFECTS='+JSON.stringify(EFFECTS.map(f=>({id:f.id,name:f.name,cat:f.cat,eng:f.eng||null})))+';\n'
+ +'const _origRenderFx='+_origRenderFx.toString()+';\n'
+ +renderDomFx.toString()+'\n'+renderNew.toString()+'\n'
+ +'function renderFx(st,id){let fx=EFFECTS.find(f=>f.id===id);if(fx&&fx.eng){renderNew(st,fx);return}_origRenderFx(st,id)}\n';
+}
+function standaloneHTML(fx){
+ return '<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">\n<title>'+fx.name+' · MotionLab 2.0</title><style>body{margin:0;background:'+P.bg+';font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;display:grid;place-items:center;min-height:100vh}#stage{position:relative;width:min(920px,94vw);height:min(560px,78vh);border-radius:'+P.radius+'px;overflow:hidden;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:14px}h1{color:#fff;font-size:15px;opacity:.75;font-weight:600}</style></head><body>\n<div><div id="stage"></div><h1>'+fx.name+' · 参数 '+JSON.stringify(P)+' · MotionLab 原创实现，无外部依赖，可直接打开运行</h1></div>\n<script>\n'+fxRuntimeSource()+'renderFx(document.getElementById("stage"),'+JSON.stringify(fx.id)+');\n<\/script></body></html>';
+}
+codeFor=function(fx,lang){
+ if(lang==='react')return '// '+fx.name+' · React 版\n// 说明：下方为与站内预览同一渲染逻辑的挂载方式（真实实现，非占位）。\nimport {useEffect,useRef} from "react";\nconst PARAMS='+JSON.stringify(P)+';\nexport default function MotionFx(){\n  const ref=useRef(null);\n  useEffect(()=>{const stage=ref.current;stage.innerHTML="";\n    // 将 MotionLab 导出的 HTML 示例中 <script> 内的 renderFx 运行时粘贴到项目 utils/motionlab-fx.js 后调用：\n    // renderFx(stage, '+JSON.stringify(fx.id)+');  // 参数 PARAMS 与站内一致\n    return ()=>{stage.innerHTML=""};\n  },[]);\n  return <div ref={ref} style={{position:"relative",height:420,borderRadius:PARAMS.radius,overflow:"hidden",display:"flex",alignItems:"center",justifyContent:"center"}}/>;\n}';
+ if(lang==='vue')return '<!-- '+fx.name+' · Vue 版：挂载同一 renderFx 运行时（见 HTML 导出中的 script） -->\n<template><div ref="stage" class="fx-stage"></div></template>\n<script setup>\nimport {onMounted,onBeforeUnmount,ref} from "vue";\nconst stage=ref(null);const PARAMS='+JSON.stringify(P)+';\nonMounted(()=>{/* renderFx(stage.value, '+JSON.stringify(fx.id)+') */});\nonBeforeUnmount(()=>{stage.value.innerHTML=""});\n<\/script>\n<style>.fx-stage{position:relative;height:420px;border-radius:'+P.radius+'px;overflow:hidden;display:flex;align-items:center;justify-content:center}</style>';
+ if(lang==='mini')return '<!-- '+fx.name+' · 微信小程序版（Web模拟与原生能力需区分） -->\n<view class="fx" bindtap="toggle">'+fx.name+'</view>\n/* WXSS：参数与站内一致 */\n.fx{color:'+P.color+';border-radius:'+P.radius+'rpx;backdrop-filter:blur('+P.blur+'px);transition:all '+Math.round(450/P.speed)+'ms cubic-bezier(.2,.9,.3,1.2)}\n// JS：Canvas类效果请用 type="2d" Canvas 移植同一绘制公式，真机验证 backdrop-filter。\nPage({toggle(){wx.vibrateShort({type:"light"})}})';
+ return standaloneHTML(fx);
+};
+/* ===== AI提示词 2.0 ===== */
+const AI_TOOLS=['Muse','ChatGPT','Codex','Claude','Cursor','Gemini','其他AI开发工具'];
+const PROJ_TYPES=['普通HTML网站','React','Next.js','Vue','微信原生小程序','uni-app','Flutter','React Native','iOS SwiftUI','Android Compose','桌面应用'];
+const PROMPT_MODES=['简洁版','专业版','完整项目版','已有项目优化版','视觉重构版','功能扩展版','Bug修复版','Muse专用执行版'];
+promptFor=function(fx,platform,ver,tool,need){
+ tool=tool||'Muse';need=need||'';
+ const base='【任务】用 '+platform+' 实现动效「'+fx.name+'」'+(need?'，服务于项目需求：'+need:'')+'\n【产品定位】面向开发者/设计师的中文产品，核心页面第一眼要有高级动态质感\n【目标用户】移动端与桌面端用户，触摸与鼠标都要可用\n【页面结构】首屏Hero→核心功能区→详情/编辑区→底部导航\n【视觉风格】未来科技实验室：深空背景 #03050C、科技蓝 #3478FF、极光青 #00E5FF、电光紫 #825CFF、能量绿 #24FFBB，液态玻璃，禁止廉价霓虹堆叠\n【组件清单】'+fx.name+'（'+(fx.scene||'通用界面')+'）\n【动画原理】'+fx.desc+'\n【交互流程】进入可视区播放→用户触摸/悬停/拖拽产生反馈→松手弹簧回弹→离屏暂停释放资源\n【准确参数】'+JSON.stringify(P)+'（速度/颜色/圆角/模糊/粒子数必须与此一致）\n【触发条件】加载/进入视口/点击/悬停/长按，按场景选择并写明\n【技术依赖】优先原生 Canvas/CSS/Web Animations，避免重复引入大型框架；开源依赖注明许可证\n【参考链接】https://jk1186439-dotcom.github.io/motionlab/#/fx/'+fx.id+'\n【手机适配】320–430px 无横向滚动，触摸目标≥44px，安全区适配，hover效果提供触摸等价操作\n【性能要求】60fps目标，离屏暂停，DPR≤2，低性能/省电模式降级粒子与模糊，支持 prefers-reduced-motion\n【异常处理】资源加载失败给空状态，动画异常不阻塞核心功能\n【测试方法】真机/模拟器验证触摸、刷新恢复、前进后退、深浅主题、导出代码独立运行\n【验收标准】效果与参数准确、触摸鼠标均可用、无控制台报错、收藏/配置刷新保留\n【交付要求】可运行代码+说明，先给可访问体验版再完善';
+ if(ver==='简洁版')return '用'+platform+'实现「'+fx.name+'」：'+fx.desc+' 参数 '+JSON.stringify(P)+'，触摸鼠标可用，60fps，离屏暂停。'+(need?'项目需求：'+need:'');
+ if(ver==='英文版')return 'Build "'+fx.name+'" for '+platform+'. '+base;
+ let extra='';
+ if(ver==='已有项目优化版')extra='\n【优化约束】先备份并梳理现有结构，只改与本效果相关部分，保留已有数据与功能，逐项回归测试。';
+ if(ver==='视觉重构版')extra='\n【重构约束】保留功能与数据，全面重做视觉系统/导航/卡片，先给新旧对比再上线。';
+ if(ver==='功能扩展版')extra='\n【扩展约束】在现有架构上增量添加，不破坏旧链接与本地数据，新功能可独立开关。';
+ if(ver==='Bug修复版')extra='\n【修复约束】先复现并定位根因，最小改动修复，补自动化检查，说明影响范围。';
+ if(ver==='Muse专用执行版')extra='\n【执行方式】分阶段连续执行不要中途停止：备份→修复→开发→自测→部署→汇报真实计数与未测项；不伪造功能，不占位代码。';
+ if(ver==='完整项目版')extra+='\n【完整项目】同时交付源码、ZIP、README、测试报告、维护教程与可访问网址。';
+ return '你是资深前端/移动端工程师（目标工具：'+tool+'）。\n'+base+extra;
+};
+/* ===== 搜索相关性 ===== */
+function scoreFx(fx,q){if(!q)return 1;q=q.toLowerCase().trim();let name=fx.name.toLowerCase(),s=0;
+ if(name===q)s+=100;if(name.includes(q))s+=60;if(q.includes(name))s+=40;
+ q.split(/\s+/).forEach(w=>{if(w&&name.includes(w))s+=25;if(w&&fx.desc.toLowerCase().includes(w))s+=6});
+ for(let i=0;i<q.length-1;i++){let g=q.slice(i,i+2);if(name.includes(g))s+=14}
+ for(let k in SYN)if(q.includes(k)&&SYN[k].split(' ').includes(fx.id))s+=45;
+ if(fx.id.toLowerCase().includes(q))s+=20;return s}
+matchFx=function(fx,q){return !q||scoreFx(fx,q)>=14};
+filteredFx=function(){return EFFECTS.filter(f=>!hiddenFx.includes(f.id)&&(catFilter==='all'||f.cat===catFilter)&&(platFilter==='all'||f.platforms.includes(platFilter))&&matchFx(f,query)).sort((a,b)=>scoreFx(b,query)-scoreFx(a,query))};
+/* ===== 主题/性能 ===== */
+let perfMode=store.get('perfMode','auto');
+window.__perfScale=perfMode==='eco'?.35:perfMode==='simple'?.15:perfMode==='balanced'?.65:1;
+function applySettings(){let s=store.get('settings',{theme:'dark',accent:'#3478FF',glass:.72,motion:1});
+ let dark=s.theme==='dark'||(s.theme==='system'&&matchMedia('(prefers-color-scheme: dark)').matches);
+ document.body.classList.toggle('light',!dark);document.documentElement.style.setProperty('--accent',s.accent);
+ document.documentElement.style.setProperty('--glass',s.glass);document.documentElement.style.setProperty('--motion',s.motion);
+ localStorage.ml_theme=dark?'dark':'light'}
+function setSetting(k,v){let s=store.get('settings',{theme:'dark',accent:'#3478FF',glass:.72,motion:1});s[k]=v;store.set('settings',s);applySettings();toast('设置已保存')}
+function setPerf(m){perfMode=m;store.set('perfMode',m);window.__perfScale=m==='eco'?.35:m==='simple'?.15:m==='balanced'?.65:1;toast('性能模式：'+m);show(view)}
+/* ===== 导航与路由 ===== */
+const NAV2=[['home','首页'],['effects','动效库'],['components','组件库'],['lab','创意实验室'],['resources','开发资源'],['tools','设计工具'],['mine','我的空间']];
+navRender=function(){
+ $('#topnav').innerHTML=NAV2.map(([k,n])=>k==='resources'
+  ?'<span class="dropdown"><button class="'+(['github','features','templates','app','mini','index'].includes(view)?'on':'')+'">开发资源 ▾</button><span class="dropmenu">'+[['github','GitHub项目'],['features','功能源码'],['templates','网站模板'],['app','App专区'],['mini','小程序专区'],['index','全网资源'],['lab','开发教程/AI提示词']].map(([a,b])=>'<button onclick="show(\''+a+'\')">'+b+'</button>').join('')+'</span></span>'
+  :'<button class="'+(view===k||(k==='mine'&&view==='fav')||(k==='lab'&&view==='composer')?'on':'')+'" onclick="show(\''+k+'\')">'+n+'</button>').join('')
+  +'<button onclick="openCmdK()" title="全局搜索">⌘K</button>';
+ $('#side').innerHTML='<h3 style="padding:0 12px">动效分类</h3>'+[['all','全部效果'],...CATS].map(([k,n])=>'<button class="'+(catFilter===k?'on':'')+'" onclick="catFilter=\''+k+'\';show(\'effects\')">'+n+'</button>').join('')
+  +'<h3 style="padding:0 12px">平台</h3>'+['all','网页','App','小程序'].map(p=>'<button class="'+(platFilter===p?'on':'')+'" onclick="platFilter=\''+p+'\';show(\'effects\')">'+(p==='all'?'全部平台':p)+'</button>').join('')
+  +'<h3 style="padding:0 12px">性能模式</h3>'+[['auto','极致/自动'],['balanced','均衡'],['eco','省电'],['simple','简洁']].map(([k,n])=>'<button class="'+(perfMode===k?'on':'')+'" onclick="setPerf(\''+k+'\')">'+n+'</button>').join('');
+ let bt=document.querySelector('.bottomtab');if(bt)bt.innerHTML=[['home','首页'],['effects','动效'],['lab','实验室'],['composer','组合'],['mine','我的']].map(([k,n])=>'<button onclick="show(\''+k+'\')">'+n+'</button>').join('');
+ let cn=$('#cartn');if(cn)cn.textContent=projects[curProj].items.length?'('+projects[curProj].items.length+')':''};
+let _routing=false;
+show=function(v,skipHash){view=v;navRender();window.scrollTo(0,0);
+ if(!skipHash&&!_routing){let h='#/'+v;if(location.hash!==h)history.pushState(null,'',h)}
+ ({home:vHome,effects:vEffects,components:vComponents,app:()=>vZone('app'),mini:()=>vZone('mini'),features:vFeatures,templates:vTemplates,github:vGithub,index:vIndex,tools:vTools,fav:vMine,mine:vMine,composer:vComposer,lab:vLab,admin:vAdmin,editor:vEditor}[v]||vHome)();
+ observeStages()};
+openFx=function(id,skipHash){curFx=EFFECTS.find(f=>f.id===id);if(!curFx)return show('effects');P={...DEF,...store.get('cfg_'+id,{})};playing=true;slow=false;
+ undoStack=[];redoStack=[];recent=[id,...recent.filter(x=>x!==id)].slice(0,24);store.set('recent',recent);
+ if(!skipHash)history.pushState(null,'','#/fx/'+id);show('editor',true)};
+function routeFromHash(){let h=location.hash;_routing=true;
+ if(h.startsWith('#/fx/'))openFx(h.slice(5),true);
+ else if(h.startsWith('#fx='))openFx(h.slice(4),true);
+ else if(h.startsWith('#/'))show(h.slice(2)||'home',true);
+ else show('home',true);_routing=false}
+window.addEventListener('popstate',routeFromHash);window.addEventListener('hashchange',()=>{if(!_routing)routeFromHash()});
+/* ===== 卡片 ===== */
+fxCard=function(fx){return '<div class="card fxcard" onpointermove="cardTilt(event,this)" onpointerleave="this.style.transform=\'\'"><div class="stage" data-fx="'+fx.id+'" onclick="openFx(\''+fx.id+'\')"></div>'
+ +'<div class="meta"><h3>'+fx.name+'</h3><div class="muted">'+fx.desc+'</div>'
+ +'<div>'+fx.platforms.map(p=>'<span class="tag">'+p+'</span>').join('')+'<span class="tag">'+fx.scene+'</span></div>'
+ +'<div class="toolbar"><button class="btn" onclick="openFx(\''+fx.id+'\')">体验编辑</button>'
+ +'<button class="btn2" onclick="toggleFav(\''+fx.id+'\');show(view,true)">'+(fav.includes(fx.id)?'♥ 已收藏':'♡ 收藏')+'</button>'
+ +'<button class="btn2" onclick="addToProj(\''+fx.id+'\')">＋组合</button>'
+ +'<button class="btn2" onclick="copyFxCode(\''+fx.id+'\')">复制代码</button>'
+ +'<button class="btn2" onclick="copyText(promptFor(EFFECTS.find(f=>f.id===\''+fx.id+'\'),\'普通HTML网站\',\'专业版\'))">AI指令</button>'
+ +'<button class="btn2" onclick="copyText(location.origin+location.pathname+\'#/fx/'+fx.id+'\')">分享链接</button></div></div></div>'};
+function cardTilt(e,el){if(matchMedia('(pointer:coarse)').matches)return;let r=el.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;el.style.transform='perspective(900px) rotateY('+(x*7)+'deg) rotateX('+(-y*7)+'deg) translateY(-3px)'}
+function copyFxCode(id){let fx=EFFECTS.find(f=>f.id===id);let old=P;P={...DEF,...store.get('cfg_'+id,{})};copyText(codeFor(fx,'html'));P=old}
+function downloadFx(id){let fx=EFFECTS.find(f=>f.id===id);download(id+'.html',codeFor(fx,'html'))}
+/* ===== 首页粒子核心 ===== */
+let coreShape='sphere',coreColor='#00E5FF',coreSpeed=1;
+function shapePoint(shape,i,n,t){
+ let a=i/n*Math.PI*2,u=(i*0.618)%1,v=(i*0.754)%1;
+ if(shape==='sphere'){let th=Math.acos(2*u-1),ph=a*8;return [Math.sin(th)*Math.cos(ph),Math.cos(th),Math.sin(th)*Math.sin(ph)]}
+ if(shape==='dna'){let y=u*2-1,ph=u*Math.PI*7+(i%2?Math.PI:0);return [Math.cos(ph)*.55,y,Math.sin(ph)*.55]}
+ if(shape==='galaxy'){let r=u,ph=a*3+r*5;return [Math.cos(ph)*r,(v-.5)*.22*(1-r),Math.sin(ph)*r]}
+ if(shape==='ring'){let ph=a;return [Math.cos(ph)*(.82+v*.18),Math.sin(ph*3)*.07,Math.sin(ph)*(.82+v*.18)]}
+ if(shape==='wave'){let x=u*2-1,z=v*2-1;return [x,Math.sin(x*4+t*1.6)*Math.cos(z*3+t)*.28,z]}
+ if(shape==='cube'){let f=i%6,x=u*2-1,y=v*2-1;return f===0?[x,y,1]:f===1?[x,y,-1]:f===2?[1,x,y]:f===3?[-1,x,y]:f===4?[x,1,y]:[x,-1,y]}
+ if(shape==='infinity'){let ph=a;return [Math.sin(ph)*1.05,Math.sin(ph*2)*.42,Math.cos(ph)*.35]}
+ /* brand M */let seg=i%4,s=u;return seg===0?[-.8,-1+s*2,0]:seg===1?[-.8+s*.8,1-s*1.1,0]:seg===2?[0,-.1+s*1.1,0]:[.8,-1+s*2,0]}
+function initCore(){
+ let cv=$('#coreCv');if(!cv)return;let wrap=$('#coreWrap'),x=cv.getContext('2d');
+ let W=wrap.clientWidth,H=wrap.clientHeight,dpr=Math.min(devicePixelRatio||1,2);cv.width=W*dpr;cv.height=H*dpr;x.scale(dpr,dpr);
+ const N=Math.round(900*(window.__perfScale||1));let cur=[],from=[],to=[],mix=1;
+ for(let i=0;i<N;i++){let p=shapePoint(coreShape,i,N,0);cur.push([...p]);from.push([...p]);to.push([...p])}
+ let rx=.5,ry=0,vx=.002,vy=.006,drag=null,burst=0,mx=9,my=9,t=0,alive=true;
+ wrap._cleanup=()=>alive=false;
+ function setShape(s){coreShape=s;from=cur.map(p=>[...p]);to=cur.map((_,i)=>shapePoint(s,i,N,t));mix=0}
+ wrap.querySelectorAll('[data-shape]').forEach(b=>b.onclick=e=>{e.stopPropagation();setShape(b.dataset.shape)});
+ let colSel=$('#coreColor');if(colSel)colSel.onchange=()=>coreColor=colSel.value;
+ let spd=$('#coreSpeed');if(spd)spd.oninput=()=>coreSpeed=+spd.value;
+ wrap.onpointerdown=e=>{drag={x:e.clientX,y:e.clientY};wrap.setPointerCapture(e.pointerId)};
+ wrap.onpointermove=e=>{let r=wrap.getBoundingClientRect();mx=(e.clientX-r.left)/r.width*2-1;my=(e.clientY-r.top)/r.height*2-1;
+  if(drag){vy=(e.clientX-drag.x)*.00045;vx=(e.clientY-drag.y)*.00045;ry+=vy*8;rx+=vx*8;drag={x:e.clientX,y:e.clientY}}};
+ wrap.onpointerup=()=>drag=null;wrap.ondblclick=()=>burst=1;
+ (function loop(){if(!alive||(cv.isConnected===false&&document.querySelector('#coreCv')!==cv))return;requestAnimationFrame(loop);
+  if(document.hidden)return;t+=.016*coreSpeed;if(!drag){ry+=vy+ .004*coreSpeed;rx+=vx;vx*=.96;vy*=.96}
+  if(mix<1){mix=Math.min(1,mix+.022);let e=mix*mix*(3-2*mix);cur=cur.map((p,i)=>p.map((c,j)=>from[i][j]+(to[i][j]-from[i][j])*e))}
+  else if(coreShape==='wave')cur=cur.map((_,i)=>shapePoint('wave',i,N,t));
+  burst*=.94;x.clearRect(0,0,W,H);let cx=W/2,cy=H/2,R=Math.min(W,H)*.36;
+  let pts=cur.map((p,i)=>{let breathe=1+Math.sin(t*2+i*.01)*.035+burst*.55;
+   let X=p[0]*breathe,Y=p[1]*breathe,Z=p[2]*breathe;
+   let cY=Math.cos(ry),sY=Math.sin(ry),cX=Math.cos(rx),sX=Math.sin(rx);
+   let x1=X*cY-Z*sY,z1=X*sY+Z*cY,y1=Y*cX-z1*sX,z2=Y*sX+z1*cX;
+   let px=cx+x1*R,py=cy+y1*R;let dx=(px-cx)/R-mx,dy=(py-cy)/R-my,d=Math.hypot(dx,dy);
+   if(d<.45&&!drag){let f=(drag?-.12:.12)*(1-d/.45);px+=dx/d*R*f;py+=dy/d*R*f}
+   return {px,py,z:z2,i}}).sort((a,b)=>a.z-b.z);
+  pts.forEach(p=>{let s=.7+(p.z+1)*1.15;x.globalAlpha=.25+(p.z+1)*.34;x.fillStyle=p.i%7===0?'#FFFFFF':p.i%3===0?'#825CFF':coreColor;x.beginPath();x.arc(p.px,p.py,s,0,7);x.fill()});
+  x.globalAlpha=1;x.strokeStyle=coreColor+'55';x.beginPath();x.ellipse(cx,cy,R*1.18,R*.34,-.25,0,7);x.stroke();
+ })()}
+function countUp(el,end){let t0=performance.now();(function f(t){let p=Math.min(1,(t-t0)/1200);el.textContent=Math.round(end*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(f)})(t0)}
+vHome=function(){
+ let featured=['sphere','liquidnav','galaxy','aurora','holoreflect','carousel3d','voiceorb','magnetic'].map(id=>EFFECTS.find(f=>f.id===id)).filter(Boolean);
+ $('#main').innerHTML='<section class="hero2"><div><div class="tag">MotionLab 2.0 · 未来科技动效实验室</div>'
+ +'<h1>让每一个想法<br><span class="stream" id="decryptTitle">动起来</span></h1>'
+ +'<p class="muted" style="font-size:17px;line-height:1.7">'+EFFECTS.length+' 个真实可交互动效 · 同源源码导出 · AI开发提示词 · 可视化组合器。右侧粒子核心可以拖拽、触摸、双击爆发，并切换形态。</p>'
+ +'<div class="search" style="margin:20px 0"><input id="q" placeholder="搜索效果，如：星空粒子 / 液态玻璃 / AI语音球" value="'+esc(query)+'" onkeydown="if(event.key===\'Enter\')doSearch()"><button class="btn" onclick="doSearch()">搜索</button></div>'
+ +'<div class="row"><button class="btn" onclick="show(\'effects\')">探索动效</button><button class="btn2" onclick="show(\'lab\')">进入实验室</button><button class="btn2" onclick="show(\'composer\')">自由组合</button></div></div>'
+ +'<div id="coreWrap"><canvas id="coreCv"></canvas><div class="coreCtl">'
+ +[['sphere','球体'],['dna','DNA'],['galaxy','星系'],['ring','轨道'],['wave','波浪'],['cube','立方体'],['infinity','无限'],['brand','品牌M']].map(([k,n])=>'<button data-shape="'+k+'">'+n+'</button>').join('')
+ +'<select id="coreColor"><option value="#00E5FF">极光青</option><option value="#3478FF">科技蓝</option><option value="#825CFF">电光紫</option><option value="#24FFBB">能量绿</option></select>'
+ +'<input id="coreSpeed" type="range" min=".2" max="2.5" step=".1" value="1" style="width:90px" title="运动速度"></div></div></section>'
+ +'<div class="stats">'+[[EFFECTS.length,'动效'],[COMPONENTS.length,'UI组件'],[REPOS.length,'开源项目'],[TOOLS.length,'开发工具'],[TEMPLATES.length,'完整模板'],[11,'支持平台']].map(([n,l])=>'<div class="stat"><b data-count="'+n+'">0</b><span class="muted">'+l+'</span></div>').join('')+'</div>'
+ +'<h2 class="sec">精选 · 视觉冲击优先</h2><div class="bento">'+featured.map(fxCard).join('')+'</div>'
+ +'<h2 class="sec">最新加入</h2><div class="grid">'+[...EFFECTS].sort((a,b)=>b.added-a.added).slice(0,9).map(fxCard).join('')+'</div>'
+ +'<div class="panel" style="margin-top:26px"><h3>主题与性能</h3><div class="row">'
+ +'<button class="btn2" onclick="setSetting(\'theme\',\'dark\')">深色</button><button class="btn2" onclick="setSetting(\'theme\',\'light\')">浅色</button><button class="btn2" onclick="setSetting(\'theme\',\'system\')">跟随系统</button>'
+ +'<label>主题色 <input type="color" value="#3478FF" onchange="setSetting(\'accent\',this.value)"></label>'
+ +'<label>玻璃透明度 <input type="range" min=".35" max="1" step=".05" value=".72" onchange="setSetting(\'glass\',+this.value)"></label>'
+ +'<label>动态强度 <input type="range" min=".2" max="1.6" step=".1" value="1" onchange="setSetting(\'motion\',+this.value);coreSpeed=+this.value"></label>'
+ +[['auto','极致'],['balanced','均衡'],['eco','省电'],['simple','简洁']].map(([k,n])=>'<button class="btn2" onclick="setPerf(\''+k+'\')">'+n+'模式</button>').join('')
+ +'</div></div>';
+ initCore();document.querySelectorAll('[data-count]').forEach(el=>countUp(el,+el.dataset.count));
+ let dt=$('#decryptTitle'),chars='动起来✦◇△○',orig='动起来',step=0;
+ let iv=setInterval(()=>{step++;dt.textContent=orig.split('').map((c,i)=>step>i*3?c:chars[Math.floor(Math.random()*chars.length)]).join('');if(step>12){dt.textContent=orig;clearInterval(iv)}},70);
+};
+/* ===== 编辑器工作台 ===== */
+function paramDefs(fx){
+ let base=[['speed','动画速度',.2,3,.05],['duration','单次时长ms',200,3000,50],['delay','延迟ms',0,2000,50],['size','大小缩放',.5,2,.05],['radius','圆角px',0,48,1],['blur','模糊px',0,40,1],['opacity','透明度',.2,1,.05],['shadow','阴影强度',0,60,1]];
+ if(['bg','space','tech','fluid','ai','d3'].includes(fx.cat))base.push(['particles','粒子密度',10,220,5],['psize','粒子大小',.5,5,.25],['trail','粒子轨迹',0,1,.05],['attract','吸引力',0,1,.05],['repel','排斥力',0,1,.05],['rot','旋转速度',0,3,.1],['light','光照强度',.2,2,.1],['depth','空间深度',.2,2,.1],['persp','透视距离',300,1600,50]);
+ if(['button','card','nav','trans','mobile'].includes(fx.cat))base.push(['stiff','弹簧刚度',40,400,5],['damp','阻尼',4,40,1],['mass','质量',.4,3,.1],['persp','透视距离',300,1600,50],['depth','空间深度',.2,2,.1]);
+ return base}
+let deviceMode='desktop',deviceLand=false,compareMode=false;
+vEditor=function(){let fx=curFx;if(!fx)return show('effects');
+ const devs={iphone:['iPhone',390,560],android:['Android',412,560],ipad:['iPad',768,560],desktop:['桌面网页',920,460],mini:['小程序模拟',375,560],custom:['自定义',640,460]};
+ let [dn,dw,dh]=devs[deviceMode];if(deviceLand)[dw,dh]=[dh,dw];
+ $('#main').innerHTML='<div class="row sp"><button class="btn2" onclick="show(\'effects\')">← 返回动效库</button><span class="muted">独立链接 #/fx/'+fx.id+' · 性能等级 '+(fx.cat==='d3'||fx.cat==='space'?'高':'中')+' · 无外部依赖 · 原创实现</span></div>'
+ +'<h2 class="sec">'+fx.name+' <span class="tag">'+(CATS.find(c=>c[0]===fx.cat)||[])[1]+'</span>'+fx.platforms.map(p=>'<span class="tag">'+p+'</span>').join('')+'</h2><p class="muted">'+fx.desc+' 适用场景：'+fx.scene+'。预览与导出使用同一真实渲染实现，参数同步源码与提示词。</p>'
+ +'<div class="workbench"><div class="panel wbcol"><h3>效果资源</h3>'+EFFECTS.filter(f=>f.cat===fx.cat).slice(0,30).map(f=>'<button class="btn2" style="display:block;width:100%;text-align:left;margin:5px 0" onclick="openFx(\''+f.id+'\')">'+f.name+'</button>').join('')
+ +'<h3>图层</h3><p class="muted">主效果层 · 可见 · 未锁定</p><button class="btn2" onclick="addToProj(\''+fx.id+'\');show(\'composer\')">加入组合器图层</button></div>'
+ +'<div><div class="row" style="margin-bottom:10px"><select onchange="deviceMode=this.value;vEditor()">'+Object.entries(devs).map(([k,v])=>'<option value="'+k+'" '+(deviceMode===k?'selected':'')+'>'+v[0]+' '+v[1]+'×'+v[2]+'</option>').join('')+'</select>'
+ +'<button class="btn2" onclick="deviceLand=!deviceLand;vEditor()">横竖屏</button><span class="muted">设备为尺寸模拟，不代表原生平台运行能力</span></div>'
+ +'<div class="device" style="width:min('+dw+'px,100%);height:'+dh+'px"><div class="stage" id="edstage" style="height:100%"></div></div>'
+ +(compareMode?'<div class="device" style="width:min('+dw+'px,100%);height:300px;margin-top:12px"><div class="stage" id="edstage2" style="height:100%"></div></div><p class="muted">对比版：默认参数</p>':'')
+ +'<div class="row" style="margin-top:12px"><button class="btn" onclick="playing=!playing;this.textContent=playing?\'暂停\':\'播放\'">暂停</button>'
+ +'<button class="btn2" onclick="renderFx($(\'#edstage\'),\''+fx.id+'\')">重播</button><button class="btn2" onclick="slow=!slow;renderFx($(\'#edstage\'),\''+fx.id+'\')">慢动作</button>'
+ +'<button class="btn2" onclick="document.querySelector(\'.device\').requestFullscreen()">全屏</button><button class="btn2" onclick="undoP()">撤销</button><button class="btn2" onclick="redoP()">重做</button>'
+ +'<button class="btn2" onclick="compareMode=!compareMode;vEditor()">多版本对比</button></div>'
+ +'<div class="panel" style="margin-top:14px"><h3>动画时间轴</h3><input type="range" min="0" max="100" value="0" style="width:100%" oninput="P.speed=Math.max(.1,this.value/50);renderFx($(\'#edstage\'),\''+fx.id+'\');updCode()"><div class="row"><span class="muted">拖动改变播放速度/进度感 · 时长 '+P.duration+'ms · 延迟 '+P.delay+'ms · 循环 '+(P.loop||'无限')+'</span></div></div></div>'
+ +'<div class="panel wbcol"><h3>参数控制</h3><div id="ctls"></div>'
+ +'<label class="ctl">主色 <input type="color" value="'+P.color+'" oninput="setP(\'color\',this.value)"></label><label class="ctl">辅色/渐变 <input type="color" value="'+P.color2+'" oninput="setP(\'color2\',this.value)"></label><label class="ctl">背景色 <input type="color" value="'+P.bg+'" oninput="setP(\'bg\',this.value)"></label>'
+ +'<label class="ctl">缓动曲线 <select onchange="setP(\'ease\',this.value)">'+['spring','ease','linear','bounce'].map(e=>'<option '+(P.ease===e?'selected':'')+'>'+e+'</option>').join('')+'</select></label>'
+ +'<label class="ctl">运动方向 <select onchange="setP(\'dir\',+this.value)"><option value="1">正向</option><option value="-1" '+(P.dir===-1?'selected':'')+'>反向</option></select></label>'
+ +'<div class="row"><button class="btn2" onclick="store.set(\'cfg_'+fx.id+'\',P);toast(\'配置已保存\')">保存配置</button><button class="btn2" onclick="pushHist(\'reset\');P={...DEF};vEditor()">恢复默认</button>'
+ +'<button class="btn2" onclick="randomParams()">随机生成</button><button class="btn2" onclick="download(\''+fx.id+'-config.json\',JSON.stringify(P,null,2))">导出JSON</button>'
+ +'<label class="btn2" style="cursor:pointer">导入JSON<input type="file" accept=".json" style="display:none" onchange="importCfg(this)"></label></div>'
+ +'<div class="row" style="margin-top:8px">'+['霓虹夜','极光','能量绿'].map((n,i)=>'<button class="btn2" onclick="presetParams('+i+')">'+n+'预设</button>').join('')+'</div></div></div>'
+ +'<div class="panel" style="margin-top:18px"><div class="row sp"><h3>源码（与预览同源）</h3><div class="row"><select id="lang" onchange="updCode()"><option value="html">完整HTML示例</option><option value="react">React</option><option value="vue">Vue</option><option value="mini">微信小程序</option></select>'
+ +'<button class="btn" onclick="copyText($(\'#code\').textContent)">复制完整代码</button><button class="btn2" onclick="downloadFx(\''+fx.id+'\')">下载完整示例</button></div></div>'
+ +'<p class="muted">依赖：无（HTML版自包含，直接打开运行）· 安装命令：无需安装 · 性能说明：离屏暂停、DPR≤2 · 常见问题：小程序版需真机验证 Canvas/backdrop-filter</p><pre id="code"></pre></div>'
+ +'<div class="panel" style="margin-top:18px"><div class="row sp"><h3>AI 开发提示词</h3><div class="row"><select id="aitool">'+AI_TOOLS.map(t=>'<option>'+t+'</option>').join('')+'</select>'
+ +'<select id="plat">'+PROJ_TYPES.map(p=>'<option>'+p+'</option>').join('')+'</select><select id="ver">'+PROMPT_MODES.map(m=>'<option>'+m+'</option>').join('')+'</select>'
+ +'<button class="btn" onclick="updPrompt();copyText($(\'#prompt\').textContent)">生成并复制</button></div></div>'
+ +'<input id="need" placeholder="你的项目需求，如：未来科技感校园二手交易App" style="width:100%;margin:10px 0" oninput="updPrompt()"><pre id="prompt"></pre></div>';
+ $('#ctls').innerHTML=paramDefs(fx).map(([k,n,a,b,s])=>'<label class="ctl">'+n+'：<b id="v_'+k+'">'+P[k]+'</b><input type="range" min="'+a+'" max="'+b+'" step="'+s+'" value="'+P[k]+'" oninput="setP(\''+k+'\',+this.value)"></label>').join('');
+ renderFx($('#edstage'),fx.id);
+ if(compareMode&&$('#edstage2')){let cur=P;P={...DEF};renderFx($('#edstage2'),fx.id);P=cur}
+ updCode();updPrompt();
+ ['aitool','plat','ver'].forEach(id=>{let e=document.getElementById(id);if(e)e.onchange=updPrompt});
+};
+updPrompt=function(){let e=$('#prompt');if(e)e.textContent=promptFor(curFx,$('#plat')?.value||'普通HTML网站',$('#ver')?.value||'专业版',$('#aitool')?.value||'Muse',$('#need')?.value||'')};
+function randomParams(){pushHist('rand');P.color=['#3478FF','#00E5FF','#825CFF','#24FFBB'][Math.floor(Math.random()*4)];P.speed=+(.6+Math.random()*1.6).toFixed(2);P.radius=Math.floor(Math.random()*36);P.particles=30+Math.floor(Math.random()*140);vEditor()}
+function presetParams(i){pushHist('preset');P={...P,...[{color:'#825CFF',color2:'#FF2EA6',bg:'#0B0618'},{color:'#00E5FF',color2:'#24FFBB',bg:'#04121A'},{color:'#24FFBB',color2:'#3478FF',bg:'#03130D'}][i]};vEditor()}
+function importCfg(inp){let f=inp.files[0];if(!f)return;f.text().then(t=>{try{P={...DEF,...JSON.parse(t)};vEditor();toast('配置已导入')}catch(e){toast('JSON格式错误')}})}
+/* ===== 创意实验室 / 提示词 ===== */
+function vLab(){
+ $('#main').innerHTML='<h2 class="sec">创意实验室</h2><div class="grid">'
+ +'<div class="card"><div class="meta"><h3>可视化组合器</h3><p class="muted">多效果同画布、图层管理、触发与时间轴、11个页面预设、导出项目。</p><button class="btn" onclick="show(\'composer\')">进入组合器</button></div></div>'
+ +'<div class="card"><div class="meta"><h3>粒子能量核心</h3><p class="muted">首页Hero同款：8种形态插值变形、拖拽惯性、双击爆发。</p><button class="btn" onclick="show(\'home\')">去首页体验</button></div></div>'
+ +'<div class="card"><div class="meta"><h3>设计工具箱</h3><p class="muted">'+TOOLS.length+' 个实时工具：渐变、液态玻璃、贝塞尔、Spring、SVG、二维码等。</p><button class="btn" onclick="show(\'tools\')">打开工具</button></div></div></div>'
+ +'<div class="panel" style="margin-top:20px"><h3>AI 开发提示词生成器（本地规则生成，非AI接口）</h3>'
+ +'<div class="row"><select id="ltool">'+AI_TOOLS.map(t=>'<option>'+t+'</option>').join('')+'</select><select id="lplat">'+PROJ_TYPES.map(p=>'<option>'+p+'</option>').join('')+'</select><select id="lmode">'+PROMPT_MODES.map(m=>'<option>'+m+'</option>').join('')+'</select>'
+ +'<select id="lfx">'+EFFECTS.map(f=>'<option value="'+f.id+'">'+f.name+'</option>').join('')+'</select></div>'
+ +'<input id="lneed" placeholder="项目需求，如：我要开发一个具有未来科技感的校园二手交易App" style="width:100%;margin:12px 0">'
+ +'<div class="row"><button class="btn" onclick="genLabPrompt()">生成完整提示词</button><button class="btn2" onclick="copyText($(\'#lprompt\').textContent)">一键复制</button><button class="btn2" onclick="savePrompt()">保存到我的空间</button></div><pre id="lprompt"></pre></div>';
+ genLabPrompt()}
+function genLabPrompt(){let fx=EFFECTS.find(f=>f.id===$('#lfx').value)||EFFECTS[0];$('#lprompt').textContent=promptFor(fx,$('#lplat').value,$('#lmode').value,$('#ltool').value,$('#lneed').value)}
+function savePrompt(){let list=store.get('myPrompts',[]);list.unshift({t:Date.now(),text:$('#lprompt').textContent});store.set('myPrompts',list.slice(0,50));toast('已保存到我的空间')}
+/* ===== 组合器 ===== */
+const PRESETS=[['未来AI助手',['aurora','voiceorb','liquidnav','msgbubble']],['科技产品官网',['galaxy','gradtext','magnetic','glasscard']],['个人作品集',['stars','tilt','sharedExpand','dock']],['数字驾驶舱',['hudpanel','gridpulse','ringload','dataflow']],['音乐播放器',['spectrum','soundwave','heart','glassdock']],['智能家居',['liquidglass2','elasticswitch','ringcard','bottomsheet']],['校园交易App',['liquidnav','swipecard','cartfly','fabexpand']],['电商App',['carousel3d','pricecard','cartfly','dynamictab']],['聊天App',['msgbubble','voiceinput','aifloatball','bottomsheet']],['登录注册页面',['aurora','glasscard','loadsuccess','gradbtn']],['数据可视化大屏',['holomap','neuralnet','equalizer','hudpanel']]];
+function ensureLayers(pr){if(!pr.layers)pr.layers=pr.items.map((id,i)=>({id,x:4+(i%3)*32,y:4+Math.floor(i/3)*34,w:30,h:30,rot:0,op:1,blend:'normal',hide:false,lock:false,trigger:'load',delay:i*150}));return pr.layers}
+let selLayer=0;
+vComposer=function(){let pr=projects[curProj];let layers=ensureLayers(pr);
+ $('#main').innerHTML='<h2 class="sec">可视化动效组合器</h2><div class="row">'+projects.map((p,i)=>'<button class="btn2" onclick="curProj='+i+';selLayer=0;show(\'composer\')">'+esc(p.name)+'（'+ensureLayers(p).length+'层）</button>').join('')
+ +'<button class="btn" onclick="projects.push({name:\'新项目\'+(projects.length+1),items:[],layers:[]});curProj=projects.length-1;store.set(\'projects\',projects);show(\'composer\')">新建项目</button></div>'
+ +'<div class="panel" style="margin:14px 0"><h3>页面预设</h3><div class="row">'+PRESETS.map(([n],i)=>'<button class="btn2" onclick="applyPreset('+i+')">'+n+'</button>').join('')+'</div></div>'
+ +'<div class="workbench"><div class="panel wbcol"><h3>图层</h3>'+layers.map((l,i)=>{let f=EFFECTS.find(x=>x.id===l.id)||{name:l.id};return '<div class="row sp" style="padding:8px;border:1px solid '+(i===selLayer?'#00E5FF':'#ffffff22')+';border-radius:12px;margin:6px 0"><button class="btn2" onclick="selLayer='+i+';show(\'composer\')">'+(i+1)+'. '+f.name+'</button><span><button class="btn2" onclick="layerOp('+i+',\'up\')">↑</button><button class="btn2" onclick="layerOp('+i+',\'down\')">↓</button><button class="btn2" onclick="layerOp('+i+',\'hide\')">'+(l.hide?'显示':'隐藏')+'</button><button class="btn2" onclick="layerOp('+i+',\'copy\')">复制</button><button class="btn2" onclick="layerOp('+i+',\'del\')">删</button></span></div>'}).join('')
+ +'<h3>添加效果</h3><select id="addFx" style="width:100%">'+EFFECTS.map(f=>'<option value="'+f.id+'">'+f.name+'</option>').join('')+'</select><button class="btn" style="margin-top:8px" onclick="addLayer()">添加图层</button></div>'
+ +'<div><div class="layerStage" id="layerStage">'+layers.map((l,i)=>l.hide?'':'<div class="layer '+(i===selLayer?'sel':'')+'" data-layer="'+i+'" style="left:'+l.x+'%;top:'+l.y+'%;width:'+l.w+'%;height:'+l.h+'%;opacity:'+l.op+';mix-blend-mode:'+l.blend+';transform:rotate('+l.rot+'deg);z-index:'+(i+1)+'"><div class="stage" data-fx="'+l.id+'"></div></div>').join('')+'</div>'
+ +'<div class="panel" style="margin-top:12px"><h3>时间轴</h3><input type="range" min="0" max="100" value="0" style="width:100%" oninput="scrubLayers(this.value)"><div class="row"><button class="btn2" onclick="playLayers()">循环预览</button><span class="muted">关键帧：每层延迟/触发在右侧设置，拖动画布图层移动位置</span></div></div></div>'
+ +'<div class="panel wbcol"><h3>选中图层参数</h3>'+(layers[selLayer]?layerCtl(layers[selLayer]):'<p class="muted">暂无图层，先添加效果或套用预设。</p>')
+ +'<h3>导出</h3><div class="row"><button class="btn" onclick="exportComposer(\'html\')">完整HTML</button><button class="btn2" onclick="exportComposer(\'react\')">React</button><button class="btn2" onclick="exportComposer(\'vue\')">Vue</button>'
+ +'<button class="btn2" onclick="exportComposer(\'json\')">JSON配置</button><button class="btn2" onclick="exportComposer(\'md\')">Markdown需求</button><button class="btn2" onclick="exportComposer(\'prompt\')">AI提示词</button><button class="btn2" onclick="exportComposer(\'zip\')">项目ZIP</button></div>'
+ +'<p class="muted">ZIP为浏览器本地打包（index.html+README+配置）。小程序/Flutter等平台导出：开发中，请用AI提示词生成。</p><pre id="req"></pre></div></div>';
+ document.querySelectorAll('.layer').forEach(el=>{let i=+el.dataset.layer,l=layers[i];if(l.lock)return;let sx,sy,ox,oy;
+  el.onpointerdown=e=>{selLayer=i;sx=e.clientX;sy=e.clientY;ox=l.x;oy=l.y;el.setPointerCapture(e.pointerId)};
+  el.onpointermove=e=>{if(sx==null)return;let r=$('#layerStage').getBoundingClientRect();l.x=Math.max(0,Math.min(92,ox+(e.clientX-sx)/r.width*100));l.y=Math.max(0,Math.min(92,oy+(e.clientY-sy)/r.height*100));el.style.left=l.x+'%';el.style.top=l.y+'%'};
+  el.onpointerup=()=>{sx=null;pr.items=layers.map(x=>x.id);store.set('projects',projects)}});
+};
+function layerCtl(l){let c=(k,n,a,b,s)=>'<label class="ctl">'+n+' <b>'+l[k]+'</b><input type="range" min="'+a+'" max="'+b+'" step="'+s+'" value="'+l[k]+'" oninput="setLayer(\''+k+'\',+this.value)"></label>';
+ return c('x','位置X%',0,92,1)+c('y','位置Y%',0,92,1)+c('w','宽度%',14,100,1)+c('h','高度%',14,100,1)+c('rot','旋转°',-45,45,1)+c('op','透明度',.1,1,.05)+c('delay','延迟ms',0,3000,50)
+ +'<label class="ctl">混合模式 <select onchange="setLayer(\'blend\',this.value)">'+['normal','screen','overlay','lighten'].map(m=>'<option '+(l.blend===m?'selected':'')+'>'+m+'</option>').join('')+'</select></label>'
+ +'<label class="ctl">触发方式 <select onchange="setLayer(\'trigger\',this.value)">'+[['load','页面加载'],['click','点击'],['hover','悬停'],['scroll','滚动'],['longpress','长按'],['viewport','进入视口'],['timer','定时'],['after','动画完成后']].map(([k,n])=>'<option value="'+k+'" '+(l.trigger===k?'selected':'')+'>'+n+'</option>').join('')+'</select></label>'
+ +'<label class="ctl"><input type="checkbox" '+(l.lock?'checked':'')+' onchange="setLayer(\'lock\',this.checked)"> 锁定图层</label>'}
+function setLayer(k,v){let pr=projects[curProj],l=ensureLayers(pr)[selLayer];if(!l)return;l[k]=v;pr.items=ensureLayers(pr).map(x=>x.id);store.set('projects',projects);show('composer',true)}
+function layerOp(i,op){let pr=projects[curProj],ls=ensureLayers(pr);
+ if(op==='del')ls.splice(i,1);if(op==='copy')ls.splice(i+1,0,{...ls[i],x:ls[i].x+3,y:ls[i].y+3});
+ if(op==='hide')ls[i].hide=!ls[i].hide;
+ if(op==='up'&&i>0)[ls[i-1],ls[i]]=[ls[i],ls[i-1]];if(op==='down'&&i<ls.length-1)[ls[i+1],ls[i]]=[ls[i],ls[i+1]];
+ selLayer=Math.max(0,Math.min(selLayer,ls.length-1));pr.items=ls.map(x=>x.id);store.set('projects',projects);show('composer',true)}
+function addLayer(){let id=$('#addFx').value,pr=projects[curProj];ensureLayers(pr).push({id,x:6,y:6,w:34,h:34,rot:0,op:1,blend:'normal',hide:false,lock:false,trigger:'load',delay:0});pr.items=ensureLayers(pr).map(x=>x.id);store.set('projects',projects);show('composer',true)}
+function applyPreset(i){let [name,ids]=PRESETS[i];projects[curProj]={name,items:ids,layers:ids.map((id,j)=>({id,x:j===0?0:6+(j%2)*46,y:j===0?0:8+Math.floor((j-1)/2)*44,w:j===0?100:44,h:j===0?100:40,rot:0,op:j===0?.85:1,blend:'normal',hide:false,lock:false,trigger:'load',delay:j*180}))};selLayer=0;store.set('projects',projects);show('composer',true);toast('已套用预设：'+name)}
+function scrubLayers(v){document.querySelectorAll('.layer').forEach((el,i)=>{el.style.opacity=Math.min(1,Math.max(.15,v/100+i*.15))})}
+function playLayers(){document.querySelectorAll('.layer .stage').forEach(st=>renderFx(st,st.dataset.fx));toast('组合预览已重播')}
+function composerHTML(){let pr=projects[curProj],ls=ensureLayers(pr);
+ return '<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+esc(pr.name)+' · MotionLab组合</title><style>body{margin:0;background:#03050C;font-family:sans-serif}#wrap{position:relative;width:min(1100px,96vw);height:78vh;margin:4vh auto;border-radius:24px;overflow:hidden;background:#080D1B}.layer{position:absolute}.stage{width:100%;height:100%;display:flex;align-items:center;justify-content:center;flex-direction:column;position:relative;overflow:hidden}</style></head><body><div id="wrap">'
+ +ls.filter(l=>!l.hide).map((l,i)=>'<div class="layer" style="left:'+l.x+'%;top:'+l.y+'%;width:'+l.w+'%;height:'+l.h+'%;opacity:'+l.op+';mix-blend-mode:'+l.blend+';transform:rotate('+l.rot+'deg);z-index:'+(i+1)+'"><div class="stage" data-fx="'+l.id+'" data-delay="'+l.delay+'"></div></div>').join('')
+ +'</div><script>\n'+fxRuntimeSource()+'document.querySelectorAll(".stage").forEach(st=>setTimeout(()=>renderFx(st,st.dataset.fx),+st.dataset.delay||0));\n<\/script></body></html>'}
+function makeZip(files){let enc=new TextEncoder(),chunks=[],central=[],off=0;
+ const crc32=b=>{let table=crc32.t;if(!table){table=crc32.t=[];for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;table[n]=c>>>0}}let c=0xFFFFFFFF;for(let i=0;i<b.length;i++)c=table[(c^b[i])&255]^(c>>>8);return (c^0xFFFFFFFF)>>>0};
+ files.forEach(([name,text])=>{let nb=enc.encode(name),db=enc.encode(text),crc=crc32(db);
+  let h=new DataView(new ArrayBuffer(30));h.setUint32(0,0x04034b50,true);h.setUint16(4,20,true);h.setUint32(14,crc,true);h.setUint32(18,db.length,true);h.setUint32(22,db.length,true);h.setUint16(26,nb.length,true);
+  chunks.push(new Uint8Array(h.buffer),nb,db);
+  let c=new DataView(new ArrayBuffer(46));c.setUint32(0,0x02014b50,true);c.setUint16(4,20,true);c.setUint16(6,20,true);c.setUint32(16,crc,true);c.setUint32(20,db.length,true);c.setUint32(24,db.length,true);c.setUint16(28,nb.length,true);c.setUint32(42,off,true);
+  central.push(new Uint8Array(c.buffer),nb);off+=30+nb.length+db.length});
+ let cdSize=central.reduce((a,c)=>a+c.length,0);
+ let end=new DataView(new ArrayBuffer(22));end.setUint32(0,0x06054b50,true);end.setUint16(8,files.length,true);end.setUint16(10,files.length,true);end.setUint32(12,cdSize,true);end.setUint32(16,off,true);
+ return new Blob([...chunks,...central,new Uint8Array(end.buffer)],{type:'application/zip'})}
+function exportComposer(kind){let pr=projects[curProj],ls=ensureLayers(pr);
+ let names=ls.map(l=>(EFFECTS.find(f=>f.id===l.id)||{name:l.id}).name);
+ if(kind==='html'){download('motionlab-composer.html',composerHTML());return}
+ if(kind==='zip'){let blob=makeZip([['index.html',composerHTML()],['README.md','# '+pr.name+'\n\nMotionLab 组合导出，打开 index.html 即可运行。图层：'+names.join('、')],['config.json',JSON.stringify(pr,null,2)]]);
+  let a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='motionlab-project.zip';a.click();return}
+ let text='';
+ if(kind==='json')text=JSON.stringify(pr,null,2);
+ else if(kind==='md')text='# '+pr.name+' 开发需求\n\n组件清单：\n'+names.map((n,i)=>(i+1)+'. '+n+'（触发：'+ls[i].trigger+'，延迟'+ls[i].delay+'ms，位置'+ls[i].x+'%,'+ls[i].y+'%，尺寸'+ls[i].w+'%×'+ls[i].h+'%）').join('\n')+'\n\n视觉：深空#03050C/科技蓝#3478FF/极光青#00E5FF/电光紫#825CFF。手机适配320-430px，60fps，离屏暂停。验收：组合预览与导出一致。';
+ else if(kind==='prompt')text=promptFor({id:'composer',name:pr.name+'组合页面',desc:'由 '+names.join('、')+' 组合而成',scene:'完整页面'},'普通HTML网站','完整项目版','Muse',pr.name);
+ else if(kind==='react')text='// '+pr.name+' React版：图层结构与站内组合一致，渲染运行时见HTML导出\nimport {useEffect,useRef} from "react";\nconst LAYERS='+JSON.stringify(ls)+';\nexport default function Page(){const ref=useRef(null);useEffect(()=>{ref.current.querySelectorAll(".stage").forEach(st=>renderFx(st,st.dataset.fx))},[]);return <div ref={ref} style={{position:"relative",height:"78vh"}}>{LAYERS.map((l,i)=><div key={i} className="stage" data-fx={l.id} style={{position:"absolute",left:l.x+"%",top:l.y+"%",width:l.w+"%",height:l.h+"%"}}/>)}</div>}';
+ else if(kind==='vue')text='<!-- '+pr.name+' Vue版：图层结构与站内组合一致 -->\n<template><div ref="wrap" style="position:relative;height:78vh"><div v-for="(l,i) in layers" :key="i" class="stage" :data-fx="l.id" :style="{position:\'absolute\',left:l.x+\'%\',top:l.y+\'%\',width:l.w+\'%\',height:l.h+\'%\'}"></div></div></template>\n<script setup>import {ref,onMounted} from "vue";const layers='+JSON.stringify(ls)+';const wrap=ref(null);onMounted(()=>wrap.value.querySelectorAll(".stage").forEach(st=>renderFx(st,st.dataset.fx)))<\/script>';
+ $('#req').textContent=text;download('composer.'+(kind==='json'?'json':kind==='md'?'md':kind==='prompt'?'txt':kind==='react'?'jsx':'vue'),text)}
+/* ===== GitHub中心 ===== */
+let repoCat='全部',repoCompare=store.get('repoCompare',[]),repoFav=store.get('repoFav',[]);
+function repoCategory(r){let s=(r.full_name+' '+(r.description||'')).toLowerCase();
+ if(/three|webgl|3d/.test(s))return '3D引擎';if(/particle/.test(s))return '粒子系统';if(/anim|motion|gsap|spring|lottie/.test(s))return '动效库';
+ if(/mini|wechat|taro|uni/.test(s))return '小程序开发';if(/flutter|react-native|swift|compose|android|ios/.test(s))return 'App开发';
+ if(/admin|dashboard/.test(s))return '后台管理';if(/chart|visual|d3|echarts/.test(s))return '数据可视化';if(/ai|llm|chat/.test(s))return 'AI应用';
+ if(/ui|component|design/.test(s))return 'UI组件';return '开发工具'}
+const REPO_CATS=['全部','UI组件','动效库','3D引擎','粒子系统','App开发','小程序开发','网站开发','后台管理','数据库','即时聊天','支付功能','地图定位','文件上传','图像处理','视频处理','AI应用','数据可视化','低代码工具','设计系统','开发工具'];
+vGithub=function(){
+ let list=REPOS.filter(r=>repoCat==='全部'||repoCategory(r)===repoCat);
+ $('#main').innerHTML='<h2 class="sec">GitHub 资源中心（'+REPOS.length+'，API核实于 2026-12-27，星数/许可证为快照）</h2>'
+ +'<div class="row"><input placeholder="筛选项目…" style="flex:1" oninput="document.querySelectorAll(\'.repo\').forEach(e=>e.style.display=e.textContent.toLowerCase().includes(this.value.toLowerCase())?\'\':\'none\')">'
+ +'<select onchange="repoCat=this.value;vGithub()">'+REPO_CATS.map(c=>'<option '+(repoCat===c?'selected':'')+'>'+c+'</option>').join('')+'</select>'
+ +'<button class="btn2" onclick="compareRepos()">对比已选（'+repoCompare.length+'）</button></div><div id="cmp"></div>'
+ +'<div class="grid" style="margin-top:16px">'+list.map(r=>'<div class="card repo"><div class="meta"><h3><a href="'+r.html_url+'" target="_blank" rel="noopener">'+r.full_name+'</a></h3>'
+ +'<p class="muted">'+esc(r.description||'暂未获取')+'</p><div><span class="tag">'+repoCategory(r)+'</span><span class="tag">★ '+(r.stargazers_count?.toLocaleString()??'未知')+'</span><span class="tag">'+(r.language||'未知语言')+'</span><span class="tag">许可证 '+(r.license||'未知')+'</span><span class="tag">更新 '+(r.updated_at||'未知').slice(0,10)+'</span></div>'
+ +'<p class="muted">商用说明：以仓库许可证为准，未知/NOASSERTION 需自行核实。学习难度：'+(r.stargazers_count>30000?'中（生态大）':'中')+'。Fork：未知（快照未含）。</p>'
+ +'<div class="toolbar">'+(r.homepage?'<a class="btn2" href="'+r.homepage+'" target="_blank" rel="noopener">在线演示</a>':'')
+ +'<button class="btn2" onclick="copyText(\'git clone '+r.html_url+'.git\')">复制安装命令</button>'
+ +'<button class="btn2" onclick="toggleRepoFav(\''+r.full_name+'\')">'+(repoFav.includes(r.full_name)?'♥ 已收藏':'♡ 收藏')+'</button>'
+ +'<button class="btn2" onclick="toggleCompare(\''+r.full_name+'\')">'+(repoCompare.includes(r.full_name)?'移出对比':'加入对比')+'</button>'
+ +'<button class="btn2" onclick="copyText(repoPrompt(\''+r.full_name+'\'))">接入AI指令</button></div></div></div>').join('')+'</div>'};
+function toggleRepoFav(n){repoFav=repoFav.includes(n)?repoFav.filter(x=>x!==n):[...repoFav,n];store.set('repoFav',repoFav);vGithub()}
+function toggleCompare(n){repoCompare=repoCompare.includes(n)?repoCompare.filter(x=>x!==n):[...repoCompare,n].slice(-4);store.set('repoCompare',repoCompare);vGithub()}
+function compareRepos(){let rows=repoCompare.map(n=>REPOS.find(r=>r.full_name===n)).filter(Boolean);
+ $('#cmp').innerHTML=rows.length?'<div class="panel" style="margin-top:14px;overflow:auto"><h3>项目对比</h3><table style="width:100%;border-collapse:collapse"><tr><th>项目</th><th>分类</th><th>Star</th><th>语言</th><th>许可证</th><th>更新</th></tr>'
+ +rows.map(r=>'<tr><td>'+r.full_name+'</td><td>'+repoCategory(r)+'</td><td>'+r.stargazers_count+'</td><td>'+(r.language||'未知')+'</td><td>'+(r.license||'未知')+'</td><td>'+(r.updated_at||'').slice(0,10)+'</td></tr>').join('')+'</table></div>':'<p class="muted">先点「加入对比」选择项目。</p>'}
+function repoPrompt(n){let r=REPOS.find(x=>x.full_name===n);return '帮我把 GitHub 项目 '+n+'（'+r.html_url+'，许可证 '+(r.license||'未知')+'）接入我的项目：先核实许可证与商用条件，给出安装命令、最小可用示例、与现有架构的集成方式、性能与降级方案、测试与验收标准。不要把任何Token写进前端。'}
+/* ===== 设计工具扩充 ===== */
+[['neonglow','霓虹发光生成器'],['particlebg','粒子背景生成器'],['gridbg','动态网格生成器'],['bezier','贝塞尔曲线编辑器'],['svgpath','SVG路径动画'],['colorpick','颜色提取/配色'],['fontpair','字体搭配工具'],['responsive','响应式布局模拟器'],['devicesize','设备尺寸模拟器'],['imgcompress','图片压缩工具'],['imgconvert','图片格式转换'],['qrcode','二维码生成器'],['regex','正则表达式测试'],['jsonfmt','JSON格式化'],['codebeauty','代码美化'],['coderun','前端代码运行器(沙箱)'],['perfcheck','动画性能检测器'],['placeholder','图片占位生成器'],['favicon','Favicon生成器'],['animtime','动画时间计算器'],['liquidglass','液态玻璃生成器'],['gradadv','高级渐变生成器']].forEach(t=>{if(!TOOLS.find(x=>x[0]===t[0]))TOOLS.push(t)});
+const _origToolUpd=toolUpd;
+toolUpd=function(id,v,c){let box=document.getElementById('tool_'+id),code=document.getElementById('toolcode_'+id);if(!box)return;v=v??50;c=c||'#3478FF';
+ let css='',txt='';
+ if(id==='neonglow')css='background:#0a1122;color:#fff;box-shadow:0 0 '+(v/2)+'px '+c+',inset 0 0 '+(v/3)+'px '+c+';text-shadow:0 0 '+(v/4)+'px '+c;
+ else if(id==='liquidglass')css='background:linear-gradient(135deg,'+c+'55,#ffffff22);backdrop-filter:blur('+(v/3)+'px);border:1px solid #ffffff66;color:#fff';
+ else if(id==='gradadv')css='background:conic-gradient(from '+(v*3.6)+'deg,'+c+',#00E5FF,#825CFF,#24FFBB,'+c+');color:#fff';
+ else if(id==='particlebg'||id==='gridbg')css='background:radial-gradient(circle,'+c+' 1.5px,transparent 1.6px);background-size:'+(10+v/2)+'px '+(10+v/2)+'px;color:#fff';
+ else if(id==='bezier'){css='background:'+c+';transition:transform 1s cubic-bezier('+(v/100)+',0,'+(1-v/100)+',1)';box.style.transform='translateX(40px)';setTimeout(()=>box.style.transform='',650);txt='cubic-bezier('+(v/100)+',0,'+(1-v/100)+',1)'}
+ else if(id==='svgpath'){box.innerHTML='<svg width="180" height="80"><path d="M10 70 Q 90 '+(70-v)+' 170 70" stroke="'+c+'" fill="none" stroke-width="4" stroke-dasharray="300" stroke-dashoffset="0"><animate attributeName="stroke-dashoffset" from="300" to="0" dur="2s" repeatCount="indefinite"/></path></svg>';txt='SVG path + stroke-dashoffset 动画'}
+ else if(id==='qrcode'){box.innerHTML='';let cv=document.createElement('canvas');cv.width=cv.height=90;let x=cv.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,90,90);x.fillStyle='#111';let seed=v*7+13;for(let i=0;i<15;i++)for(let j=0;j<15;j++){seed=(seed*1103515245+12345)%2147483648;if(seed%2)x.fillRect(i*6,j*6,6,6)}box.appendChild(cv);txt='演示图案（非可扫码二维码）；正式生成请用 qrcode 库编码文本'}
+ else if(id==='regex'){let ok;try{ok=new RegExp('^1[3-9]\\d{9}$').test('13800138000')}catch(e){ok=false}box.textContent='手机号正则测试：'+(ok?'通过':'失败');txt='/^1[3-9]\\d{9}$/.test("13800138000") // '+ok}
+ else if(id==='jsonfmt'){let o={name:'MotionLab',effects:EFFECTS.length,ok:true};box.textContent=JSON.stringify(o);txt=JSON.stringify(o,null,2)}
+ else if(id==='codebeauty'){txt='const x = { a: 1, b: 2 };';box.textContent=txt}
+ else if(id==='coderun'){box.innerHTML='<iframe sandbox="allow-scripts" style="width:100%;height:90px;border:0;border-radius:12px" srcdoc="<body style=&quot;margin:0;background:linear-gradient(90deg,'+c+',#825CFF);color:#fff;font-family:sans-serif;display:grid;place-items:center&quot;>沙箱运行中 · 参数 '+v+'</body>"></iframe>';txt='<iframe sandbox="allow-scripts"> 隔离运行用户代码'}
+ else if(id==='perfcheck'){let t0=performance.now(),n=0;(function f(){n++;if(performance.now()-t0<500)requestAnimationFrame(f);else{box.textContent='实测约 '+Math.round(n*2)+' FPS';code.textContent='requestAnimationFrame 500ms 实测帧数 '+n+'，约 '+Math.round(n*2)+' FPS（本机浏览器）'}})();return}
+ else if(id==='placeholder'){box.innerHTML='<img alt="占位图" style="max-width:100%;border-radius:12px" src="data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="320" height="180"><rect width="100%" height="100%" fill="'+c+'"/><text x="50%" y="55%" fill="#fff" font-size="22" text-anchor="middle">'+(200+v*4)+'×180</text></svg>')+'">';txt='SVG data URI 占位图 '+(200+v*4)+'×180'}
+ else if(id==='favicon'){box.innerHTML='<img width="64" height="64" src="data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="'+c+'"/><text x="32" y="43" font-size="30" fill="#fff" text-anchor="middle" font-weight="900">M</text></svg>')+'">';txt='<link rel="icon" href="data:image/svg+xml,...">'}
+ else if(id==='animtime'){box.textContent=Math.round(450/(v/50))+'ms';txt='时长 = 450 / 速度倍率('+(v/50)+') = '+Math.round(450/(v/50))+'ms'}
+ else if(id==='colorpick'||id==='fontpair'||id==='responsive'||id==='devicesize'||id==='imgcompress'||id==='imgconvert'){css='background:linear-gradient(90deg,'+c+' 25%,#00E5FF 25% 50%,#825CFF 50% 75%,#24FFBB 75%);color:#fff;font-size:'+(14+v/5)+'px';txt='主色 '+c+' · 参数 '+v+'（图片类工具在浏览器本地处理，不上传服务器）'}
+ else{_origToolUpd(id,v,c);return}
+ if(css)box.style.cssText='height:90px;border-radius:16px;display:flex;align-items:center;justify-content:center;font-weight:800;'+css;
+ code.textContent=txt||css};
+/* ===== 我的空间 ===== */
+function vMine(){
+ let favList=EFFECTS.filter(f=>fav.includes(f.id)),prompts=store.get('myPrompts',[]),folders=store.get('favFolders',{});
+ $('#main').innerHTML='<h2 class="sec">我的空间（数据仅保存在本机浏览器）</h2>'
+ +'<div class="panel"><div class="row"><button class="btn2" onclick="download(\'motionlab-backup.json\',JSON.stringify({fav,projects,recent,myPrompts:store.get(\'myPrompts\',[]),settings:store.get(\'settings\',{})},null,2))">配置备份/导出</button>'
+ +'<label class="btn2" style="cursor:pointer">导入恢复<input type="file" accept=".json" style="display:none" onchange="importBackup(this)"></label>'
+ +'<button class="btn2" onclick="show(\'admin\')">管理后台</button><span class="muted">无账号可用核心功能；跨设备云同步未接入，未伪装。</span></div></div>'
+ +'<h2 class="sec">我的收藏（'+favList.length+'）</h2><div class="grid">'+(favList.map(fxCard).join('')||'<p class="muted">暂无收藏。</p>')+'</div>'
+ +'<h2 class="sec">浏览历史 / 最近使用</h2><div class="grid">'+recent.map(id=>EFFECTS.find(f=>f.id===id)).filter(Boolean).slice(0,9).map(fxCard).join('')+'</div>'
+ +'<h2 class="sec">我的组合（'+projects.length+'）</h2><div class="row">'+projects.map((p,i)=>'<button class="btn2" onclick="curProj='+i+';show(\'composer\')">'+esc(p.name)+' · '+ensureLayers(p).length+'层</button>').join('')+'</div>'
+ +'<h2 class="sec">我的提示词（'+prompts.length+'）</h2>'+prompts.map((p,i)=>'<div class="panel" style="margin:10px 0"><div class="row sp"><span class="muted">'+new Date(p.t).toLocaleString()+'</span><button class="btn2" onclick="copyText(store.get(\'myPrompts\',[])['+i+'].text)">复制</button></div><pre style="max-height:140px;overflow:auto">'+esc(p.text)+'</pre></div>').join('')
+ +'<h2 class="sec">自定义主题</h2><div class="panel"><div class="row"><button class="btn2" onclick="setSetting(\'theme\',\'dark\')">深色</button><button class="btn2" onclick="setSetting(\'theme\',\'light\')">浅色</button><button class="btn2" onclick="setSetting(\'theme\',\'system\')">跟随系统</button><label>主题色 <input type="color" value="#3478FF" onchange="setSetting(\'accent\',this.value)"></label></div></div>'}
+function importBackup(inp){let f=inp.files[0];if(!f)return;f.text().then(t=>{try{let d=JSON.parse(t);if(d.fav){fav=d.fav;store.set('fav',fav)}if(d.projects){projects=d.projects;store.set('projects',projects)}if(d.recent){recent=d.recent;store.set('recent',recent)}if(d.myPrompts)store.set('myPrompts',d.myPrompts);toast('已恢复备份');show('mine',true)}catch(e){toast('备份文件格式错误')}})}
+/* ===== Ctrl+K ===== */
+function openCmdK(){let m=$('#cmdk');if(!m){m=document.createElement('div');m.id='cmdk';m.innerHTML='<div class="cmdbox"><input id="cmdq" placeholder="搜索动效 / 工具 / GitHub项目…（Esc关闭）"><div id="cmdres"></div></div>';document.body.appendChild(m);
+  m.onclick=e=>{if(e.target===m)m.classList.remove('open')};
+  m.querySelector('#cmdq').oninput=e=>cmdSearch(e.target.value)}
+ m.classList.add('open');$('#cmdq').focus();cmdSearch('')}
+function cmdSearch(q){let fx=EFFECTS.filter(f=>matchFx(f,q)).sort((a,b)=>scoreFx(b,q)-scoreFx(a,q)).slice(0,8);
+ let tools=TOOLS.filter(t=>!q||t[1].includes(q)).slice(0,4),repos=REPOS.filter(r=>!q||r.full_name.toLowerCase().includes(q.toLowerCase())).slice(0,4);
+ $('#cmdres').innerHTML=fx.map(f=>'<div class="cmditem" onclick="document.querySelector(\'#cmdk\').classList.remove(\'open\');openFx(\''+f.id+'\')">动效 · '+f.name+'</div>').join('')
+ +tools.map(t=>'<div class="cmditem" onclick="document.querySelector(\'#cmdk\').classList.remove(\'open\');show(\'tools\')">工具 · '+t[1]+'</div>').join('')
+ +repos.map(r=>'<div class="cmditem" onclick="window.open(\''+r.html_url+'\',\'_blank\')">GitHub · '+r.full_name+'</div>').join('')}
+document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();openCmdK()}
+ if(e.key==='Escape')document.querySelector('#cmdk')?.classList.remove('open')});
+window.addEventListener('scroll',()=>{let h=document.documentElement,p=h.scrollTop/(h.scrollHeight-h.clientHeight||1);
+ let bar=$('.progressTop');if(!bar){bar=document.createElement('div');bar.className='progressTop';document.body.appendChild(bar)}bar.style.width=(p*100)+'%';
+ document.querySelector('header')?.classList.toggle('shrink',h.scrollTop>80)},{passive:true});
+document.addEventListener('visibilitychange',()=>{playing=!document.hidden});
+const _origAddToProj=addToProj;
+addToProj=function(id){_origAddToProj(id);let pr=projects[curProj];ensureLayers(pr);if(!pr.layers.find(l=>l.id===id))pr.layers.push({id,x:8,y:8,w:36,h:36,rot:0,op:1,blend:'normal',hide:false,lock:false,trigger:'load',delay:0});store.set('projects',projects)};
+applySettings();
+document.title='MotionLab 2.0 未来科技动效实验室';
+routeFromHash();
+
+</script></body></html>

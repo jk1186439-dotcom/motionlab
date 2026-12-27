@@ -23,3 +23,11 @@
 - 管理后台为本地版（localStorage），无服务端权限/统计；资源数据库为前端数据结构
 - ZIP导出为单文件示例下载，非整包示例工程
 - GitHub数据为核实日快照，非实时API刷新；外部索引链接可能随时间失效
+
+## MotionLab 2.0 测试（2026-12-27）
+- Node假DOM全量：213动效逐个渲染 0失败；213个导出HTML逐个语法检查+含renderFx与效果id 0失败。
+- 重点导出独立运行（假DOM执行导出script）：sphere粒子球/aurora极光/liquidnav液态玻璃导航/shared共享元素/galaxy星系/voiceorb语音球 均运行ok（约86KB自包含）。
+- 搜索：星空粒子 top为 stars/plink/sphere/star3d（点赞粒子like降至第5）；液态玻璃导航 top1=liquidnav。
+- 组合器HTML导出、ZIP打包（208字节测试包）、首页粒子核心、编辑器、实验室/GitHub/我的空间/工具/组合/效果/组件视图渲染均ok。
+- 本地HTTP curl 200（252KB）。
+- 未测：真实浏览器/手机真机/录屏（环境限制）；宽度320-1920为断点代码审查（≤430/≤900/桌面三档），非截图验证。
