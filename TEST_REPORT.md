@@ -38,3 +38,12 @@
 - 新增效果导出独立执行抽查12个（pulsar/flame/attention/textcircle/btncharge/cardcompare/navpill/mobilerating/mobius/transpixel/loadbattery/agentsteps）均运行ok。
 - 搜索「星空粒子」top4仍为stars/plink/sphere/star3d，点赞粒子第5。
 - 未测：真实浏览器/手机真机（环境限制），为假DOM+断点代码审查结论。
+
+## 2.1 精修测试（2026-12-27，jsdom 真实 DOM 运行）
+- 5 个 script 语法检查全过；jsdom 加载整站 0 控制台错误。
+- 动效库：13 分组连续浏览、303 卡、侧栏 14 项、手机横栏 14 项、303 个「应用到本站」按钮；gotoSec 定位成功；setActiveSec 高亮同步。
+- 工具箱：13 分类组、47 工具卡、侧栏为工具目录（非动效分类）；渐变/玻璃/阴影/贝塞尔生成代码抽查正确；无统一「参数」滑块；参数名含单位。
+- 组件库 13 组；GitHub 10 组（11 项目录，完整项目组含全部 123）。
+- 应用到本站（极光背景类切换）、黑金主题变量、恢复默认、外观实验面板 7 主题、Ctrl+K 自然语言匹配、查看本站效果模式、编辑器应用按钮、代码工具栏均验证。
+- 搜索「星空粒子」前四：星空背景/粒子连线/3D粒子球/3D星空。
+- 未测：真实浏览器滚动手感、手机真机触摸、截图/录屏（环境无真实浏览器）；滚动联动以 IntersectionObserver 实现+jsdom 逻辑验证，未声称真机测过。
