@@ -57,3 +57,71 @@
 - [Tencent/tdesign-react](https://github.com/Tencent/tdesign-react) ★995 · MIT · 更新2026-12-27 · A React UI components lib for TDesign.
 - [arco-design/arco-design](https://github.com/arco-design/arco-design) ★5794 · MIT · 更新2026-12-27 · A comprehensive React UI components library based on Arco Design
 - [quasarframework/quasar](https://github.com/quasarframework/quasar) ★27200 · MIT · 更新2026-12-27 · Quasar Framework - Build high-performance VueJS user interfaces in record time
+
+## v2 新增（gh api 核实 2026-12-27）
+- [pmndrs/react-three-fiber](https://github.com/pmndrs/react-three-fiber) ★34715 · MIT · 更新2026-12-27 · 🇨🇭 A React renderer for Three.js
+- [pmndrs/drei](https://github.com/pmndrs/drei) ★10363 · MIT · 更新2026-12-27 · 🥉 useful helpers for react-three-fiber
+- [BabylonJS/Babylon.js](https://github.com/BabylonJS/Babylon.js) ★26829 · Apache-2.0 · 更新2026-12-27 · Babylon.js is a powerful, beautiful, simple, and open game and rendering engine packed into a friendly JavaScript framework.
+- [pixijs/pixijs](https://github.com/pixijs/pixijs) ★49358 · MIT · 更新2026-12-27 · The HTML5 Creation Engine: Create beautiful games, apps and interactive digital content with the fastest WebGPU/WebGL engine.
+- [konvajs/konva](https://github.com/konvajs/konva) ★15543 · NOASSERTION · 更新2026-12-27 · Konva.js is an HTML5 Canvas JavaScript framework for interactive graphics, design editors, whiteboards, and diagrams. Scene graph with events, drag and drop, transforms, animations, and export.
+- [fabricjs/fabric.js](https://github.com/fabricjs/fabric.js) ★31604 · MIT · 更新2026-12-27 · Javascript Canvas Library, SVG-to-Canvas (& canvas-to-SVG) Parser
+- [pmndrs/react-spring](https://github.com/pmndrs/react-spring) ★29423 · MIT · 更新2026-12-27 · ✌️ A spring physics based React animation library
+- [SortableJS/Sortable](https://github.com/SortableJS/Sortable) ★31201 · MIT · 更新2026-12-27 · Reorderable drag-and-drop lists for modern browsers and touch devices. No jQuery or framework required.
+- [barbajs/barba](https://github.com/barbajs/barba) ★13036 · MIT · 更新2026-12-27 · Create badass, fluid and smooth transitions between your website’s pages
+- [jlmakes/scrollreveal](https://github.com/jlmakes/scrollreveal) ★22472 · 许可证暂未获取 · 更新2026-12-27 · Animate elements as they scroll into view.
+- [glidejs/glide](https://github.com/glidejs/glide) ★7653 · MIT · 更新2026-12-26 · A dependency-free JavaScript ES6 slider and carousel. It’s lightweight, flexible and fast. Designed to slide. No less, no more
+- [Splidejs/splide](https://github.com/Splidejs/splide) ★5354 · MIT · 更新2026-12-25 · Splide is a lightweight, flexible and accessible slider/carousel written in TypeScript. No dependencies, no Lighthouse errors.
+- [tailwindlabs/headlessui](https://github.com/tailwindlabs/headlessui) ★28877 · MIT · 更新2026-12-26 · Completely unstyled, fully accessible UI components, designed to integrate beautifully with Tailwind CSS.
+- [chakra-ui/chakra-ui](https://github.com/chakra-ui/chakra-ui) ★40842 · MIT · 更新2026-12-26 · Chakra UI is a component system for building SaaS products with speed ⚡️
+- [mui/material-ui](https://github.com/mui/material-ui) ★99595 · MIT · 更新2026-12-27 · Material UI: Comprehensive React component library that implements Google's Material Design. Free forever.
+- [tusen-ai/naive-ui](https://github.com/tusen-ai/naive-ui) ★18653 · MIT · 更新2026-12-26 · A Vue 3 Component Library. Fairly Complete. Theme Customizable. Uses TypeScript. Fast.
+- [Tencent/tdesign-vue-next](https://github.com/Tencent/tdesign-vue-next) ★2227 · MIT · 更新2026-12-27 · A Vue3.x UI components lib for TDesign.
+- [storybookjs/storybook](https://github.com/storybookjs/storybook) ★92107 · MIT · 更新2026-12-27 · Storybook is the industry standard workshop for building, documenting, and testing UI components in isolation
+- [dept/highway](https://github.com/dept/highway) ★1412 · MIT · 更新2026-12-16 · Highway - A Modern Javascript Transitions Manager
+- [bevacqua/dragula](https://github.com/bevacqua/dragula) ★22098 · MIT · 更新2026-12-26 · :ok_hand: Drag and drop so simple it hurts
+- [vuetifyjs/vuetify](https://github.com/vuetifyjs/vuetify) ★41061 · NOASSERTION · 更新2026-12-26 · 🐉 Vue Component Framework
+- [saadeghi/daisyui](https://github.com/saadeghi/daisyui) ★43284 · MIT · 更新2026-12-27 · 🌼 🌼 🌼 🌼 🌼  The most popular, free and open-source Tailwind CSS component library
+- [twbs/bootstrap](https://github.com/twbs/bootstrap) ★175687 · MIT · 更新2026-12-27 · The most popular HTML, CSS, and JavaScript framework for developing responsive, mobile first projects on the web.
+- [jgthms/bulma](https://github.com/jgthms/bulma) ★50011 · MIT · 更新2026-12-27 · Modern CSS framework based on Flexbox
+- [primefaces/primevue](https://github.com/primefaces/primevue) ★14448 · MIT · 更新2026-12-27 · Next Generation Vue UI Component Library
+- [jd-opensource/nutui](https://github.com/jd-opensource/nutui) ★6513 · MIT · 更新2026-12-22 · 京东风格的移动端 Vue 组件库，支持多端小程序(A Vue.js UI Toolkit for Mobile Web)
+- [processing/p5.js](https://github.com/processing/p5.js) ★24626 · LGPL-2.1 · 更新2026-12-27 · p5.js is a client-side JS platform that empowers artists, designers, students, and anyone to learn to code and express themselves creatively on the web. It is based on the core principles of Processing. Looking for p5.js 1.x? https://v1.p5js.org
+- [lucide-icons/lucide](https://github.com/lucide-icons/lucide) ★26797 · NOASSERTION · 更新2026-12-27 · Beautiful & consistent icon toolkit made by the community. Lucide is an open-source icon library that provides 2000+ vector (svg) files for displaying icons and symbols in digital and non-digital projects. 
+- [tailwindlabs/heroicons](https://github.com/tailwindlabs/heroicons) ★23977 · MIT · 更新2026-12-27 · A set of free MIT-licensed high-quality SVG icons for UI development.
+- [FortAwesome/Font-Awesome](https://github.com/FortAwesome/Font-Awesome) ★77102 · NOASSERTION · 更新2026-12-27 · The iconic SVG, font, and CSS toolkit
+- [iconify/iconify](https://github.com/iconify/iconify) ★6468 · MIT · 更新2026-12-27 · Universal icon framework. One syntax for FontAwesome, Material Design Icons, DashIcons, Feather Icons, EmojiOne, Noto Emoji and many other open source icon sets (over 200 icon sets and ~300k icons). SVG framework, React, Vue and Svelte components!
+- [rive-app/rive-wasm](https://github.com/rive-app/rive-wasm) ★1085 · MIT · 更新2026-12-25 · Web runtime (JS/WASM) for Rive, the agent-native 2D and 3D engine for games, apps, and interactive UI.
+- [react-native-maps/react-native-maps](https://github.com/react-native-maps/react-native-maps) ★16022 · MIT · 更新2026-12-27 · React Native Mapview component for iOS + Android
+- [expo/expo](https://github.com/expo/expo) ★54313 · MIT · 更新2026-12-27 · An open-source framework for making universal native apps with React. Expo runs on Android, iOS, and the web.
+- [ionic-team/ionic-framework](https://github.com/ionic-team/ionic-framework) ★52894 · MIT · 更新2026-12-27 · A powerful cross-platform UI toolkit for building native-quality iOS, Android, and Progressive Web Apps with HTML, CSS, and JavaScript.
+- [framework7io/framework7](https://github.com/framework7io/framework7) ★18810 · MIT · 更新2026-12-27 · Full featured HTML framework for building iOS & Android apps
+- [OnsenUI/OnsenUI](https://github.com/OnsenUI/OnsenUI) ★8850 · 许可证暂未获取 · 更新2026-12-22 · Mobile app development framework and SDK using HTML5 and JavaScript. Create beautiful and performant cross-platform mobile apps. Based on Web Components, and provides bindings for Angular 1, 2, React and Vue.js.
+- [alibaba/weex](https://github.com/alibaba/weex) ★18485 · Apache-2.0 · 更新2026-12-26 · A framework for building Mobile cross-platform UI
+- [apache/incubator-weex](https://github.com/apache/incubator-weex) ★13569 · Apache-2.0 · 更新2026-12-25 · Apache Weex (Incubating)
+- [DioxusLabs/dioxus](https://github.com/DioxusLabs/dioxus) ★40278 · Apache-2.0 · 更新2026-12-27 · Fullstack app framework for web, desktop, and mobile.
+- [leptos-rs/leptos](https://github.com/leptos-rs/leptos) ★21667 · MIT · 更新2026-12-27 · Build fast web applications with Rust.
+- [sveltejs/svelte](https://github.com/sveltejs/svelte) ★90475 · MIT · 更新2026-12-27 · web development for the rest of us
+- [nuxt/nuxt](https://github.com/nuxt/nuxt) ★61190 · MIT · 更新2026-12-27 · The full-stack Vue framework.
+- [withastro/astro](https://github.com/withastro/astro) ★64941 · NOASSERTION · 更新2026-12-27 · The web framework for content-driven websites.
+- [remix-run/react-router](https://github.com/remix-run/react-router) ★56673 · MIT · 更新2026-12-27 · Declarative routing for React
+- [TanStack/query](https://github.com/TanStack/query) ★50891 · MIT · 更新2026-12-27 · 🤖 Powerful asynchronous state management, server-state utilities and data fetching for the web. TS/JS, React Query, Solid Query, Svelte Query and Vue Query.
+- [pmndrs/zustand](https://github.com/pmndrs/zustand) ★59172 · MIT · 更新2026-12-27 · 🐻 Bear necessities for state management in React
+- [reduxjs/redux-toolkit](https://github.com/reduxjs/redux-toolkit) ★11247 · MIT · 更新2026-12-26 · The official, opinionated, batteries-included toolset for efficient Redux development
+- [vercel/swr](https://github.com/vercel/swr) ★32502 · MIT · 更新2026-12-27 · React Hooks for Data Fetching
+- [ant-design/ant-design-mobile](https://github.com/ant-design/ant-design-mobile) ★12142 · MIT · 更新2026-12-27 · Essential UI blocks for building mobile web apps.
+- [alibaba/formily](https://github.com/alibaba/formily) ★12596 · MIT · 更新2026-12-27 · 📱🚀 🧩 Cross Device & High Performance Normal Form/Dynamic(JSON Schema) Form/Form Builder -- Support React/React Native/Vue 2/Vue 3
+- [visgl/react-map-gl](https://github.com/visgl/react-map-gl) ★8517 · NOASSERTION · 更新2026-12-27 · React friendly API wrapper around MapboxGL JS
+- [maplibre/maplibre-gl-js](https://github.com/maplibre/maplibre-gl-js) ★12425 · NOASSERTION · 更新2026-12-27 · MapLibre GL JS - Interactive vector tile maps in the browser
+- [Leaflet/Leaflet](https://github.com/Leaflet/Leaflet) ★46138 · BSD-2-Clause · 更新2026-12-27 · 🍃 number one JavaScript library for interactive maps 🇺🇦
+- [openlayers/openlayers](https://github.com/openlayers/openlayers) ★12714 · BSD-2-Clause · 更新2026-12-27 · OpenLayers
+- [CesiumGS/cesium](https://github.com/CesiumGS/cesium) ★16144 · Apache-2.0 · 更新2026-12-27 · An open-source JavaScript library for world-class 3D globes and maps :earth_americas:
+- [plotly/plotly.js](https://github.com/plotly/plotly.js) ★18436 · MIT · 更新2026-12-27 · Open-source JavaScript charting library behind Plotly and Dash
+- [recharts/recharts](https://github.com/recharts/recharts) ★27977 · MIT · 更新2026-12-27 · Redefined chart library built with React and D3
+- [airbnb/visx](https://github.com/airbnb/visx) ★21151 · MIT · 更新2026-12-27 · 🐯 visx | visualization components
+- [plouc/nivo](https://github.com/plouc/nivo) ★14149 · MIT · 更新2026-12-26 · nivo provides a rich set of dataviz components, built on top of the awesome d3 and React libraries
+- [elastic/elastic-charts](https://github.com/elastic/elastic-charts) ★401 · NOASSERTION · 更新2026-12-03 · 
+- [google/model-viewer](https://github.com/google/model-viewer) ★8485 · Apache-2.0 · 更新2026-12-27 · Easily display interactive 3D models on the web and in AR! 
+- [aframevr/aframe](https://github.com/aframevr/aframe) ★17757 · MIT · 更新2026-12-27 · :a: Web framework for building virtual reality experiences.
+- [playcanvas/engine](https://github.com/playcanvas/engine) ★17625 · MIT · 更新2026-12-27 · Open-source web graphics engine built on WebGPU and WebGL2
+- [WebGLSamples/WebGL2Samples](https://github.com/WebGLSamples/WebGL2Samples) ★1038 · NOASSERTION · 更新2026-12-15 · Short and easy to understand samples demonstrating WebGL 2 features
+- [patriciogonzalezvivo/glslEditor](https://github.com/patriciogonzalezvivo/glslEditor) ★2641 · MIT · 更新2026-12-26 · Simple WebGL Fragment Shader Editor
